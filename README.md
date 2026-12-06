@@ -9,6 +9,10 @@ Cada sessão de estudo vira um arquivo `.md` com o conteúdo estudado, um quiz p
 ```
 senior-backend-study/
 ├── README.md                    objetivo, workflow e índice das sessões
+├── AGENTS.md                    instruções para qualquer agente de IA (Codex, Cursor, Copilot)
+├── CLAUDE.md                    contexto e regras para a IA conduzir as sessões
+├── TASKS.md                     checklist de semanas e sessões, com status
+├── .claude/skills/              iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
 ├── semana-00-diagnostico/
 │   └── sessao-01.md
 ├── semana-01-redes-e-so/
@@ -95,6 +99,15 @@ Feita no modo de voz do app Claude, com este prompt:
 > Você é um engenheiro sênior entrevistando um candidato para Senior Backend Engineer (Java, Spring, AWS). Faça uma pergunta por vez e espere minha resposta. Aprofunde com follow-ups, questionando garantias, trade-offs e falhas. Não dê dicas durante a entrevista. Ao final, ou quando eu disser "encerrar", dê feedback estruturado: pontos fortes, lacunas técnicas, clareza de comunicação e nota de 1 a 5 por tema.
 
 Formatos para alternar: técnica (tema da semana), system design (um caso, começando pelos requisitos) e comportamental. Depois de cada simulação, os pontos onde travei viram exercícios para as semanas seguintes.
+
+## Workflow com IA
+
+O repositório segue o padrão de AI workflow usado com o Claude Code:
+
+- `AGENTS.md`: o mesmo contexto em formato aberto, lido por Codex, Cursor e outros agentes. O `CLAUDE.md` complementa com o que é específico do Claude Code.
+- `CLAUDE.md`: quem eu sou, o plano, as regras das sessões e de commit. A IA lê esse arquivo antes de tudo.
+- `TASKS.md`: fonte da verdade do progresso. Cada sessão é marcada aqui.
+- `.claude/skills/`: procedimentos reutilizáveis. Diga "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
 
 ## Fluxo de fim de sessão
 
