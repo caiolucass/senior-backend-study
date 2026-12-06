@@ -1,5 +1,7 @@
 # Tasks
 
+Derivado do [plan.md](../plan.md).
+
 Progresso do plano, um arquivo por semana. Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` feito.
 
 ## Como funciona

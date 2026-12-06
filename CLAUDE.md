@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e o `tasks/README.md` antes de qualquer sessão.
+Contexto para a IA que conduz os estudos neste repositório. Antes de qualquer sessão, leia este arquivo e depois, nesta ordem: `spec.md` (o quê) → `plan.md` (como) → `tasks/README.md` (passos).
 
 ## Quem estuda
 
@@ -10,7 +10,7 @@ Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e
 
 ## Plano
 
-- 18 semanas + semana 0 (diagnóstico). Cronograma completo no `README.md`, progresso em `tasks/` (um arquivo por semana).
+- 18 semanas + semana 0 (diagnóstico). Objetivo e critérios de sucesso no `spec.md`, cronograma completo no `plan.md`, progresso em `tasks/` (um arquivo por semana).
 - Sessões de seg a sex, 13:30 às 15:00 (horário de São Paulo), 1h30 cada.
 - Sábado: system design (a partir da semana 4) e simulação de entrevista por áudio.
 - Sem laboratórios de código por enquanto. Não propor projeto prático a menos que o Caio peça.
