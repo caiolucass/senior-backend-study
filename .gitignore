@@ -1,0 +1,27 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs e editores
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Build e dependências
+target/
+build/
+out/
+bin/
+node_modules/
+.gradle/
+__pycache__/
+*.class
+*.log
+
+# Ambiente e segredos
+.env
+.env.*
+*.pem
+*.key
