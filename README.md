@@ -4,17 +4,18 @@ Repositório de estudos da minha transição de **engenheiro de software pleno p
 
 Cada sessão de estudo vira um arquivo `.md` com o conteúdo estudado, um quiz para revisão e uma atualização do PDF acumulado. Com o tempo, este repositório vira o meu material de consulta e de preparação para entrevistas.
 
-## Como o repositório funciona
+## Spec-Driven Development
+
+O estudo é organizado em Spec-Driven Development, no padrão do [GitHub spec-kit](https://github.com/github/spec-kit). Antes de estudar, define-se **o quê** (spec), depois **como** (plan), depois **os passos** (tasks). Só então acontecem as sessões.
 
 ```
-AGENTS.md / CLAUDE.md (contexto e regras) → spec.md (o quê) → plan.md (como) → tasks/ (passos)
-                                  skills/ (procedimentos reutilizáveis)
+constituição  →  spec  →  plan  →  tasks  →  sessão
+(regras)        (o quê)  (como)   (passos)   (notas + quiz)
 ```
 
-- [spec.md](spec.md): objetivo, escopo e critérios de sucesso.
-- [plan.md](plan.md): cronograma de 18 semanas + semana 0, rotina, trilhas e fluxo de fim de sessão.
-- [tasks/](tasks/README.md): um arquivo por semana, com o checklist das sessões.
-- [skills/](skills/): procedimentos que a IA segue em cada comando.
+- A [constituição](.specify/memory/constitution.md) define objetivo, critérios de sucesso, princípios, rotina e convenções.
+- Cada semana é uma pasta em [specs/](specs/README.md) com `spec.md`, `plan.md` e `tasks.md`. As notas e quizzes das sessões ficam dentro da mesma pasta.
+- System design (spec 019) e simulações de entrevista (spec 020) são trilhas de sábado com a mesma estrutura.
 
 ## Estrutura
 
@@ -22,33 +23,31 @@ AGENTS.md / CLAUDE.md (contexto e regras) → spec.md (o quê) → plan.md (como
 senior-backend-study/
 ├── README.md                    visão geral e índice das sessões
 ├── AGENTS.md                    instruções para qualquer agente de IA (Codex, Cursor, Copilot)
-├── CLAUDE.md                    contexto e regras para a IA conduzir as sessões
-├── spec.md                      o quê: objetivo, escopo, critérios de sucesso
-├── plan.md                      como: cronograma, rotina, trilhas
-├── skills/                      iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
-├── tasks/                       um arquivo por semana + system-design, simulacoes e lacunas
-├── semana-00-diagnostico/
-│   └── sessao-01.md
-├── semana-01-redes-e-so/
-│   ├── sessao-01.md
-│   └── ...
-├── system-design/
-│   └── 01-url-shortener.md      um caso por sábado
-├── quizzes/
-│   └── semana-01-sessao-01.md   perguntas + gabarito
+├── CLAUDE.md                    instruções para o Claude Code
+├── .specify/
+│   ├── memory/
+│   │   ├── constitution.md      princípios e regras (fonte maior)
+│   │   └── lacunas.md           pontos fracos abertos
+│   └── templates/               spec-template, plan-template, tasks-template
+├── specs/
+│   ├── README.md                roadmap com o status de cada spec
+│   ├── 000-diagnostico/         spec.md, plan.md, tasks.md
+│   ├── 001-redes-e-so/          spec.md, plan.md, tasks.md, notas/, quizzes/
+│   ├── ...
+│   ├── 018-revisao-final/
+│   ├── 019-system-design/       spec.md, plan.md, tasks.md, casos/
+│   └── 020-simulacoes-entrevista/  spec.md, plan.md, tasks.md, registros/
+├── skills/                      preparar-semana, iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
 └── pdf/
     └── estudo-acumulado.pdf     tudo o que já foi estudado, sempre atualizado
 ```
 
 ## Workflow com IA
 
-O repositório segue o padrão de AI workflow usado com o Claude Code:
-
-- `AGENTS.md`: o mesmo contexto em formato aberto, lido por Codex, Cursor e outros agentes. O `CLAUDE.md` complementa com o que é específico do Claude Code.
-- `CLAUDE.md`: quem eu sou, o plano, as regras das sessões e de commit. A IA lê esse arquivo antes de tudo.
-- `spec.md` → `plan.md` → `tasks/`: o que entregar, como e em quais passos. A IA lê nessa ordem antes de cada sessão.
-- `tasks/`: fonte da verdade do progresso, um arquivo por semana (`tasks/semana-XX-tema.md`), mais `system-design.md`, `simulacoes.md` e `lacunas.md`. Cada sessão é marcada aqui.
-- `skills/`: procedimentos reutilizáveis. Diga "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
+- `AGENTS.md`: contexto em formato aberto, lido por Codex, Cursor e outros agentes.
+- `CLAUDE.md`: o mesmo contexto para o Claude Code.
+- `.specify/memory/constitution.md` → `specs/NNN/spec.md` → `plan.md` → `tasks.md`: a ordem em que a IA lê antes de cada sessão.
+- `skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
 
 As skills ficam em `skills/` (padrão aberto); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
 
@@ -60,4 +59,4 @@ As skills ficam em `skills/` (padrão aberto); o CLAUDE.md e o AGENTS.md apontam
 
 ## Progresso
 
-Progresso detalhado em [tasks/](tasks/README.md).
+Roadmap e status de cada spec em [specs/README.md](specs/README.md).

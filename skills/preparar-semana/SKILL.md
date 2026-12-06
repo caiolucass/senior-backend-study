@@ -1,0 +1,13 @@
+---
+name: preparar-semana
+description: Use antes da primeira sessão de uma semana, ou quando o Caio disser "preparar semana".
+---
+
+1. Leia `.specify/memory/constitution.md`, `specs/README.md` e `.specify/memory/lacunas.md`.
+2. Identifique a próxima spec em `specs/README.md` (a primeira que não está concluída). Se a pasta `specs/NNN-tema/` não existir, crie-a a partir dos templates em `.specify/templates/`.
+3. **Spec:** revise `specs/NNN-tema/spec.md` com o Caio. Ajuste escopo e critérios de domínio a partir das lacunas abertas e do que ele já domina. Não avance enquanto a spec não fizer sentido para ele.
+4. **Plan:** ajuste `plan.md` à spec revisada: abordagem, um tema por dia (sexta sempre com casos de falha e perguntas de entrevista), materiais e riscos.
+5. **Tasks:** ajuste `tasks.md` ao plano: tarefas `T001…` para cada etapa de cada sessão (revisão, conteúdo, explicação, quiz, registro) e a tabela de saídas.
+6. Mude o status da spec para **aprovada** no topo do `spec.md` e para "spec aprovada" no `specs/README.md`.
+7. Commit e push: `git add . && git commit -m "spec NNN: tema" && git push`. Sem force-push.
+8. Responda com o objetivo da semana em uma frase e o tema de cada dia.

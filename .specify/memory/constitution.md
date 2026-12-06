@@ -1,0 +1,100 @@
+# Constituição do estudo
+
+Versão 1.0.0 · ratificada em 2026-12-06
+
+Esta é a fonte maior do repositório. Specs, planos, tarefas e skills seguem o que está aqui. Em caso de conflito, a constituição vence.
+
+## Objetivo
+
+Levar o Caio de engenheiro backend pleno para **sênior**, com conhecimento e comunicação suficientes para ser aprovado em entrevistas sênior (técnica, system design e comportamental) para vagas de backend com Java, Spring e AWS.
+
+Ponto de partida: 5+ anos de experiência com Java, Spring, AWS, Redis e Kubernetes. As lacunas são confirmadas na spec 000 (diagnóstico).
+
+## Critérios de sucesso
+
+O estudo está pronto quando o Caio consegue, sem consulta:
+
+1. **Garantias e limites:** dizer o que uma solução garante e onde ela falha.
+2. **Trade-offs:** apresentar alternativas e justificar a escolha.
+3. **Operação:** explicar como detectar e recuperar falhas.
+4. **Comunicação:** responder com estrutura, em 3 a 5 minutos.
+
+E, de forma mensurável:
+
+- Nota média ≥ 4 de 5 nas simulações de entrevista das semanas 17 e 18.
+- Os casos 07 e 08 de system design resolvidos em 45 min, sem consulta.
+- 6 histórias comportamentais escritas e treinadas.
+- Quizzes com ≥ 80% de acerto nas revisões.
+
+Autoavaliação nos quatro critérios a cada 3 semanas, registrada em `.specify/memory/lacunas.md`.
+
+## Princípios
+
+1. **Do zero, ligado a falhas reais.** Todo conceito é ensinado desde a base e conectado a um incidente de produção plausível.
+2. **Explicar com as próprias palavras.** Depois de cada bloco, o Caio explica o tema. Resposta rasa é corrigida antes de avançar.
+3. **Os quatro sinais de um sênior.** Toda discussão cobra garantias, trade-offs, operação e comunicação.
+4. **Sem laboratórios.** Nada de projetos ou laboratórios de código até decisão explícita do Caio.
+5. **Tudo versionado.** Specs, notas, quizzes, casos e registros ficam neste repositório.
+6. **Português.** Todo o conteúdo e a conversa são em português, com respostas diretas.
+
+## Rotina
+
+**Seg a sex, 13:30 às 15:00 (horário de São Paulo), 1h30 por sessão:**
+
+| Tempo | Atividade |
+|---|---|
+| 10 min | Revisão ativa da sessão anterior |
+| 45 min | Conceito do zero, com exemplos e casos reais de falha |
+| 15 min | Explicar o tema em voz alta, com perguntas no estilo entrevistador |
+| 10 min | Quiz de até 10 perguntas |
+| 10 min | Gerar os arquivos da sessão e atualizar o repositório |
+
+Na sexta, no lugar do conceito novo: perguntas de entrevista e estudos de caso (uma falha é descrita e o Caio diagnostica).
+
+**Sábado:** system design (spec 019, a partir da semana 4) e/ou simulação de entrevista por áudio (spec 020: a cada 2 semanas até a semana 9, depois toda semana).
+
+**Domingo:** leve, só leitura, ou descanso.
+
+## Fluxo SDD
+
+Para cada semana: **spec → plan → tasks → sessões**.
+
+1. `spec.md`: o quê e por quê. Objetivo, escopo, critérios de domínio e perguntas de entrevista-alvo.
+2. `plan.md`: como. Abordagem, distribuição por dia, materiais e riscos.
+3. `tasks.md`: passos. Tarefas `T001…` para cada etapa de cada sessão.
+4. Sessões: executam as tarefas e geram notas e quizzes dentro da pasta da spec.
+
+Regras:
+
+- Nenhuma sessão começa sem `spec.md` e `plan.md` da semana. Se faltarem, roda-se a skill `preparar-semana` antes.
+- A spec é revisada com o Caio a partir das lacunas abertas e marcada como **aprovada** antes da primeira sessão.
+- Mudança de escopo durante a semana volta para a spec primeiro, depois para o plan e as tasks.
+
+## Convenções de arquivos
+
+- Specs: `specs/NNN-tema/` com `spec.md`, `plan.md` e `tasks.md` (NNN com três dígitos, tema em kebab-case).
+- Notas: `specs/NNN-tema/notas/sessao-YY.md`.
+- Quiz: `specs/NNN-tema/quizzes/sessao-YY.md`.
+- System design: `specs/019-system-design/casos/NN-caso.md`.
+- Simulações: `specs/020-simulacoes-entrevista/registros/NN-formato.md`.
+- Lacunas: `.specify/memory/lacunas.md`.
+- Templates: `.specify/templates/`.
+- PDF acumulado: `pdf/estudo-acumulado.pdf`, gerado a partir de todas as `specs/*/notas/` em ordem.
+- Marcadores de tarefa: `[ ]` a fazer · `[~]` em andamento · `[x]` feito (com data).
+
+## Commits
+
+- Um commit por sessão, direto na `master`.
+- Mensagem: `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`).
+- Nunca usar force-push. Nunca commitar segredos.
+
+## Governança
+
+- Mudanças nesta constituição sobem a versão: maior para mudança de objetivo ou princípio, menor para regra nova, patch para correção de texto.
+- Toda mudança é registrada no histórico abaixo, com data e motivo.
+
+## Histórico
+
+| Versão | Data | Mudança |
+|---|---|---|
+| 1.0.0 | 2026-12-06 | Ratificação: adoção do Spec-Driven Development |

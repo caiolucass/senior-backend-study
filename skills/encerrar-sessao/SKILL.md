@@ -3,11 +3,11 @@ name: encerrar-sessao
 description: Use quando o Caio disser "encerrar sessão" para registrar a sessão, gerar o quiz e publicar no GitHub.
 ---
 
-1. Crie `semana-XX-tema/sessao-YY.md` com as seções: Resumo, Conceitos-chave, Armadilhas comuns, Perguntas de entrevista (com resposta modelo curta), Dúvidas e lacunas do Caio.
-2. Crie `quizzes/semana-XX-sessao-YY.md` com até 10 perguntas (mistas: conceito, cenário de falha, trade-off) e, no fim, um gabarito comentado.
-3. Aplique o quiz ao Caio, corrija e registre os erros em `tasks/lacunas.md`.
-4. Regere `pdf/estudo-acumulado.pdf` concatenando todas as notas em ordem (ex.: `pandoc` ou outro conversor disponível). Se não houver conversor, avise e siga sem o PDF.
+1. Crie `specs/NNN-tema/notas/sessao-YY.md` com as seções: Resumo, Conceitos-chave, Armadilhas comuns, Perguntas de entrevista (com resposta modelo curta), Dúvidas e lacunas do Caio.
+2. Crie `specs/NNN-tema/quizzes/sessao-YY.md` com até 10 perguntas (mistas: conceito, cenário de falha, trade-off) e, no fim, um gabarito comentado.
+3. Aplique o quiz ao Caio, corrija e registre os erros em `.specify/memory/lacunas.md`, com a spec e a sessão de origem.
+4. Em `specs/NNN-tema/tasks.md`, marque as tarefas da sessão como `[x]` com a data. Se for a última sessão, marque os critérios de domínio atingidos no `spec.md` e mude o status em `specs/README.md` para "concluída".
 5. Atualize o "Índice das sessões" no `README.md` com links para as notas e o quiz.
-6. Em `tasks/semana-XX-tema.md`, marque a sessão como `[x]` com a data e o link das notas.
+6. Regere `pdf/estudo-acumulado.pdf` concatenando todas as `specs/*/notas/sessao-*.md`, em ordem de spec e de sessão (ex.: `pandoc` ou outro conversor disponível). Se não houver conversor, avise e siga sem o PDF.
 7. Commit e push: `git add . && git commit -m "semana XX - sessão YY: tema" && git push`. Sem force-push.
 8. Responda com um resumo de 3 linhas: o que foi estudado, a nota do quiz e a próxima sessão.

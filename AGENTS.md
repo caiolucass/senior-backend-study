@@ -6,19 +6,34 @@ Instruções para qualquer agente de IA (Claude Code, Codex, Cursor, Copilot) qu
 
 Repositório de estudos do Caio, engenheiro backend pleno (Java, Spring, AWS, Redis, Kubernetes), na preparação para nível sênior. Não há código de aplicação: o conteúdo é Markdown, quizzes e um PDF acumulado.
 
+## Spec-Driven Development
+
+O repositório segue o padrão do GitHub spec-kit. Cada semana de estudo é uma spec, e o fluxo é sempre:
+
+**constituição → spec → plan → tasks → sessão**
+
+Nenhuma sessão começa sem `spec.md` e `plan.md` da semana, e a spec precisa estar aprovada.
+
 ## Fontes da verdade
 
-Antes de uma sessão, leia nesta ordem: `spec.md` → `plan.md` → `tasks/`.
+Antes de uma sessão, leia nesta ordem:
 
-- `README.md`: visão geral, estrutura e índice das sessões.
-- `spec.md`: o quê. Objetivo, escopo, fora do escopo e critérios de sucesso.
-- `plan.md`: como. Cronograma de 18 semanas + semana 0, rotina, trilhas B e C, fluxo de fim de sessão e materiais.
-- `tasks/`: progresso, um arquivo por semana (`tasks/semana-XX-tema.md`), mais `tasks/system-design.md`, `tasks/simulacoes.md` e `tasks/lacunas.md`. Comece por `tasks/README.md`. Sempre leia antes de começar e atualize ao terminar.
-- `CLAUDE.md`: regras de condução das sessões (valem para qualquer agente).
-- `skills/*/SKILL.md`: procedimentos passo a passo. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
+1. `.specify/memory/constitution.md`: objetivo, critérios de sucesso, princípios, rotina, convenções e regras de commit. É a fonte maior; em conflito, ela vence.
+2. `specs/README.md`: roadmap com o status de cada spec.
+3. `specs/NNN-tema/spec.md`: o quê. Objetivo da semana, escopo e critérios de domínio.
+4. `specs/NNN-tema/plan.md`: como. Abordagem, tema de cada dia, materiais e riscos.
+5. `specs/NNN-tema/tasks.md`: passos. Tarefas `T001…` de cada sessão, com status.
+6. `.specify/memory/lacunas.md`: pontos fracos abertos.
+
+Templates para novas specs: `.specify/templates/`.
+
+## Comandos e skills
+
+Os procedimentos ficam em `skills/<nome>/SKILL.md`. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
 
 | Comando do Caio | Procedimento |
 |---|---|
+| "preparar semana" | `skills/preparar-semana/SKILL.md` |
 | "começar sessão" | `skills/iniciar-sessao/SKILL.md` |
 | "encerrar sessão" | `skills/encerrar-sessao/SKILL.md` |
 | "system design" | `skills/system-design/SKILL.md` |
@@ -27,7 +42,8 @@ Antes de uma sessão, leia nesta ordem: `spec.md` → `plan.md` → `tasks/`.
 ## Regras
 
 - Escreva em português.
-- Siga as convenções de nomes: `semana-XX-tema/sessao-YY.md`, `quizzes/semana-XX-sessao-YY.md`, `system-design/NN-caso.md`.
+- Siga as convenções da constituição: notas em `specs/NNN-tema/notas/sessao-YY.md`, quizzes em `specs/NNN-tema/quizzes/sessao-YY.md`, casos em `specs/019-system-design/casos/`, simulações em `specs/020-simulacoes-entrevista/registros/`.
+- Mudança de escopo volta para a spec primeiro, depois para o plan e as tasks.
 - Não crie laboratórios ou projetos de código sem pedido explícito.
 - Não apague notas antigas; corrija acrescentando.
-- Um commit por sessão na `master`, mensagem `semana XX - sessão YY: tema`. Nunca force-push, nunca commitar segredos.
+- Um commit por sessão na `master`, mensagem `semana XX - sessão YY: tema` (ou `spec NNN: tema`). Nunca force-push, nunca commitar segredos.

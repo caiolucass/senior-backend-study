@@ -1,0 +1,27 @@
+# Plano 008 — Comunicação entre serviços: REST, gRPC, filas, Kafka/SQS
+
+Deriva da [spec.md](spec.md). Sessões de seg a sex, 13:30 às 15:00, no formato da [constituição](../../.specify/memory/constitution.md).
+
+## Abordagem
+
+Do síncrono para o assíncrono: contratos REST e gRPC primeiro, depois filas e logs, e por fim os padrões de arquitetura orientada a eventos e a evolução dos contratos.
+
+## Distribuição por dia
+
+| Dia | Sessão | Tema |
+|---|---|---|
+| Seg | 01 | REST: design, versionamento e erros |
+| Ter | 02 | gRPC e Protobuf |
+| Qua | 03 | Filas vs logs: SQS e Kafka |
+| Qui | 04 | Padrões event-driven, coreografia vs orquestração e evolução de schema |
+| Sex | 05 | Casos de falha e perguntas de entrevista: consumer lag crescendo, eventos fora de ordem, breaking change em contrato |
+
+## Materiais
+
+- *Designing Data-Intensive Applications*: caps. 4 e 11
+- Documentação oficial: Apache Kafka (Design); Amazon SQS; gRPC
+
+## Riscos e pontos de atenção
+
+- Usar assíncrono para tudo e perder a visibilidade do fluxo.
+- Ignorar a evolução de schema, que é onde integrações quebram em produção.

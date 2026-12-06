@@ -1,0 +1,29 @@
+# Plano 006 — Cache e latência
+
+Deriva da [spec.md](spec.md). Sessões de seg a sex, 13:30 às 15:00, no formato da [constituição](../../.specify/memory/constitution.md).
+
+## Abordagem
+
+Começar pela medição (percentis) para justificar o cache, depois os padrões e a invalidação, Redis como implementação, e terminar nos modos de falha do próprio cache.
+
+## Distribuição por dia
+
+| Dia | Sessão | Tema |
+|---|---|---|
+| Seg | 01 | Latência, percentis e orçamento de latência |
+| Ter | 02 | Padrões de cache e invalidação |
+| Qua | 03 | Redis: estruturas, eviction, persistência e cluster |
+| Qui | 04 | Stampede, hot key e cache em vários níveis |
+| Sex | 05 | Casos de falha e perguntas de entrevista: Redis fora derrubando o banco, dado velho, hot key |
+
+## Materiais
+
+- *Designing Data-Intensive Applications*: cap. 1 (percentis)
+- *System Design Interview* (Alex Xu), vol. 1: "Scale from zero to millions of users"
+- "The Tail at Scale" (Dean e Barroso)
+- Documentação oficial: Redis; Caffeine
+
+## Riscos e pontos de atenção
+
+- Tratar o cache como fonte da verdade.
+- Esquecer o modo de falha: todo cache precisa de um plano para quando ele some.
