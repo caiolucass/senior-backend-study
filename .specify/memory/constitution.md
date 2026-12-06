@@ -6,8 +6,6 @@ Esta é a fonte maior do repositório. Specs, planos, tarefas e skills seguem o 
 
 ## Objetivo
 
-Levar o Caio de engenheiro backend pleno para **sênior**, com conhecimento e comunicação suficientes para ser aprovado em entrevistas sênior (técnica, system design e comportamental) para vagas de backend com Java, Spring e AWS.
-
 Ponto de partida: 5+ anos de experiência com Java, Spring, AWS, Redis e Kubernetes. As lacunas são confirmadas na spec 000 (diagnóstico).
 
 ## Critérios de sucesso
