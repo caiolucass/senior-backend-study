@@ -9,16 +9,16 @@ Repositório de estudos do Caio, engenheiro backend pleno (Java, Spring, AWS, Re
 ## Fontes da verdade
 
 - `README.md`: objetivo, cronograma de 18 semanas + semana 0, rotina e índice das sessões.
-- `TASKS.md`: progresso. Sempre leia antes de começar e atualize ao terminar.
+- `tasks/`: progresso, um arquivo por semana (`tasks/semana-XX-tema.md`), mais `tasks/system-design.md`, `tasks/simulacoes.md` e `tasks/lacunas.md`. Comece por `tasks/README.md`. Sempre leia antes de começar e atualize ao terminar.
 - `CLAUDE.md`: regras de condução das sessões (valem para qualquer agente).
-- `.claude/skills/*/SKILL.md`: procedimentos passo a passo. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
+- `skills/*/SKILL.md`: procedimentos passo a passo. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
 
 | Comando do Caio | Procedimento |
 |---|---|
-| "começar sessão" | `.claude/skills/iniciar-sessao/SKILL.md` |
-| "encerrar sessão" | `.claude/skills/encerrar-sessao/SKILL.md` |
-| "system design" | `.claude/skills/system-design/SKILL.md` |
-| "simulação" | `.claude/skills/simulacao-entrevista/SKILL.md` |
+| "começar sessão" | `skills/iniciar-sessao/SKILL.md` |
+| "encerrar sessão" | `skills/encerrar-sessao/SKILL.md` |
+| "system design" | `skills/system-design/SKILL.md` |
+| "simulação" | `skills/simulacao-entrevista/SKILL.md` |
 
 ## Regras
 

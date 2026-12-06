@@ -3,8 +3,8 @@ name: iniciar-sessao
 description: Use quando o Caio disser "começar sessão" para abrir a sessão de estudo do dia.
 ---
 
-1. Leia `CLAUDE.md` e `TASKS.md`. Identifique a próxima sessão `[ ]` e marque-a como `[~]`.
-2. Leia as notas da sessão anterior e as "Lacunas abertas" do `TASKS.md`.
+1. Leia `CLAUDE.md` e `tasks/README.md`. Abra o arquivo da semana atual em `tasks/semana-XX-tema.md`, identifique a próxima sessão `[ ]` e marque-a como `[~]`.
+2. Leia as notas da sessão anterior e as lacunas em `tasks/lacunas.md`.
 3. Revisão ativa (10 min): faça 3 perguntas rápidas sobre a sessão anterior, sem dar a resposta antes.
 4. Anuncie o tema do dia e o objetivo em uma frase ("no fim, você deve conseguir...").
 5. Conduza o conteúdo em blocos curtos (45 min no total). Depois de cada bloco, peça ao Caio para explicar e questione como entrevistador.

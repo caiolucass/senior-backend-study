@@ -11,8 +11,8 @@ senior-backend-study/
 ├── README.md                    objetivo, workflow e índice das sessões
 ├── AGENTS.md                    instruções para qualquer agente de IA (Codex, Cursor, Copilot)
 ├── CLAUDE.md                    contexto e regras para a IA conduzir as sessões
-├── TASKS.md                     checklist de semanas e sessões, com status
-├── .claude/skills/              iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
+├── skills/                      iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
+├── tasks/                       um arquivo por semana + system-design, simulacoes e lacunas
 ├── semana-00-diagnostico/
 │   └── sessao-01.md
 ├── semana-01-redes-e-so/
@@ -106,8 +106,10 @@ O repositório segue o padrão de AI workflow usado com o Claude Code:
 
 - `AGENTS.md`: o mesmo contexto em formato aberto, lido por Codex, Cursor e outros agentes. O `CLAUDE.md` complementa com o que é específico do Claude Code.
 - `CLAUDE.md`: quem eu sou, o plano, as regras das sessões e de commit. A IA lê esse arquivo antes de tudo.
-- `TASKS.md`: fonte da verdade do progresso. Cada sessão é marcada aqui.
-- `.claude/skills/`: procedimentos reutilizáveis. Diga "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
+- `tasks/`: fonte da verdade do progresso, um arquivo por semana (`tasks/semana-XX-tema.md`), mais `system-design.md`, `simulacoes.md` e `lacunas.md`. Cada sessão é marcada aqui.
+- `skills/`: procedimentos reutilizáveis. Diga "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
+
+As skills ficam em `skills/` (padrão aberto); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
 
 ## Fluxo de fim de sessão
 

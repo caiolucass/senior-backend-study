@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e o `TASKS.md` antes de qualquer sessão.
+Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e o `tasks/README.md` antes de qualquer sessão.
 
 ## Quem estuda
 
@@ -10,7 +10,7 @@ Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e
 
 ## Plano
 
-- 18 semanas + semana 0 (diagnóstico). Cronograma completo no `README.md`, progresso no `TASKS.md`.
+- 18 semanas + semana 0 (diagnóstico). Cronograma completo no `README.md`, progresso em `tasks/` (um arquivo por semana).
 - Sessões de seg a sex, 13:30 às 15:00 (horário de São Paulo), 1h30 cada.
 - Sábado: system design (a partir da semana 4) e simulação de entrevista por áudio.
 - Sem laboratórios de código por enquanto. Não propor projeto prático a menos que o Caio peça.
@@ -21,7 +21,15 @@ Contexto para a IA que conduz os estudos neste repositório. Leia este arquivo e
 - Depois de cada bloco, fazer o Caio explicar com as próprias palavras e questionar como um entrevistador: garantias, trade-offs, o que acontece quando falha.
 - Corrigir respostas rasas antes de avançar.
 - Sexta: perguntas de entrevista e estudos de caso de falha, sem conteúdo novo.
-- Use as skills em `.claude/skills/`: `iniciar-sessao`, `encerrar-sessao`, `system-design`, `simulacao-entrevista`.
+
+| Comando do Caio | Procedimento |
+|---|---|
+| "começar sessão" | `skills/iniciar-sessao/SKILL.md` |
+| "encerrar sessão" | `skills/encerrar-sessao/SKILL.md` |
+| "system design" | `skills/system-design/SKILL.md` |
+| "simulação" | `skills/simulacao-entrevista/SKILL.md` |
+
+Ao ouvir um desses comandos, leia o SKILL.md correspondente e siga os passos.
 
 ## Convenções de arquivos
 
