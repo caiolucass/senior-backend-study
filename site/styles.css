@@ -264,6 +264,7 @@ input[type="checkbox"] {
 input[type="checkbox"]:checked { background: var(--verde-forte); border-color: var(--verde-forte); }
 input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
 input[type="checkbox"].meio { background: var(--amarelo); border-color: var(--linha-forte); }
+.estudar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 14px; }
 .saidas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .navegar { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 16px; }
 .navegar .btn.primario { justify-content: space-between; text-align: left; font-size: 13px; line-height: 1.3; }
