@@ -37,10 +37,15 @@ senior-backend-study/
 │   ├── 018-revisao-final/
 │   ├── 019-system-design/       spec.md, plan.md, tasks.md, casos/
 │   └── 020-simulacoes-entrevista/  spec.md, plan.md, tasks.md, registros/
+├── site/                        site navegável do plano (node site/build.mjs)
 ├── skills/                      preparar-semana, iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
 └── pdf/
     └── estudo-acumulado.pdf     tudo o que já foi estudado, sempre atualizado
 ```
+
+## Site
+
+O plano também existe como site navegável em [`site/`](site/README.md): trilha por semana, sessões com tarefas, agenda com datas e feriados, perguntas de entrevista, notas e quizzes. Abra `site/index.html` ou rode `node site/build.mjs` para atualizar.
 
 ## Workflow com IA
 

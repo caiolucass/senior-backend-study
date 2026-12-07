@@ -9,5 +9,6 @@ description: Use quando o Caio disser "encerrar sessão" para registrar a sessã
 4. Em `specs/NNN-tema/tasks.md`, marque as tarefas da sessão como `[x]` com a data. Se for a última sessão, marque os critérios de domínio atingidos no `spec.md` e mude o status em `specs/README.md` para "concluída".
 5. Atualize o "Índice das sessões" no `README.md` com links para as notas e o quiz.
 6. Regere `pdf/estudo-acumulado.pdf` concatenando todas as `specs/*/notas/sessao-*.md`, em ordem de spec e de sessão (ex.: `pandoc` ou outro conversor disponível). Se não houver conversor, avise e siga sem o PDF.
-7. Commit e push: `git add . && git commit -m "semana XX - sessão YY: tema" && git push`. Sem force-push.
-8. Responda com um resumo de 3 linhas: o que foi estudado, a nota do quiz e a próxima sessão.
+7. Regere o site: `node site/build.mjs` (atualiza `site/data.js` com as notas, o quiz e o progresso). Se não houver Node, avise e siga.
+8. Commit e push: `git add . && git commit -m "semana XX - sessão YY: tema" && git push`. Sem force-push.
+9. Responda com um resumo de 3 linhas: o que foi estudado, a nota do quiz e a próxima sessão.

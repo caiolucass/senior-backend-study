@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo ao Sênior · plano de estudo</title>
+<meta name="claude:search" content="Site interativo de um plano de estudo de 18 semanas para engenheiro backend sênior (Java, Spring, AWS). Trilha por semana com sessões diárias, tarefas marcáveis, critérios de domínio, perguntas de entrevista, agenda com feriados e casos de system design. Visual de papel quente, fonte monoespaçada e blocos com sombra, no estilo de um curso interativo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='19' width='8' height='10' rx='2' fill='%23f2a36b' stroke='%231d1b18' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='17' rx='2' fill='%238fb7e3' stroke='%231d1b18' stroke-width='2'/%3E%3Crect x='21' y='4' width='8' height='25' rx='2' fill='%237cc4a4' stroke='%231d1b18' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <button class="icone-btn" id="abrir-menu" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="marca" href="#/">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="19" width="8" height="10" rx="2" fill="#f2a36b" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="8" height="17" rx="2" fill="#8fb7e3" stroke="currentColor" stroke-width="2"/><rect x="21" y="4" width="8" height="25" rx="2" fill="#7cc4a4" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Rumo ao <b>Sênior</b></span>
+  </a>
+  <div class="espaco"></div>
+  <button class="busca-btn" id="abrir-busca"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar temas, perguntas, notas…</span><kbd>Ctrl K</kbd></button>
+  <button class="icone-btn" id="tema" aria-label="Alternar tema escuro"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <a class="icone-btn" id="repo" target="_blank" rel="noopener" aria-label="Repositório no GitHub"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+</header>
+
+<aside class="lateral" id="lateral" aria-label="Navegação"></aside>
+<div class="veu" id="veu"></div>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="busca-modal" id="busca" hidden>
+  <div class="busca-caixa" role="dialog" aria-label="Buscar">
+    <input id="busca-input" placeholder="Buscar: índices, saga, N+1, kafka…" autocomplete="off">
+    <ul id="busca-res"></ul>
+    <div class="busca-rodape"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
