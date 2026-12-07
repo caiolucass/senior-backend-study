@@ -16,10 +16,9 @@ Isso regera `site/data.js`. Rode depois de cada sessão (a skill `encerrar-sessa
 
 Abra `site/index.html` no navegador. Não precisa de servidor.
 
-## Publicar (opcional)
+## Publicar
 
-- **Vercel:** importe o repositório e defina *Root Directory* = `site`, sem build command.
-- **GitHub Pages:** use uma Action que publique a pasta `site/`.
+O workflow `.github/workflows/pages.yml` roda `node site/build.mjs` e publica a pasta `site/` no GitHub Pages a cada push na master. Não precisa de Node local: o `data.js` é regerado na nuvem. Ativação única: Settings → Pages → Source: GitHub Actions. Endereço: https://caiolucass.github.io/senior-backend-study/
 
 ## Como o site lê o progresso
 

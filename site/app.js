@@ -192,6 +192,51 @@
     return html.slice(0, idx) + `<details><summary>Mostrar ${m[2].toLowerCase()}</summary>${html.slice(idx + m[0].length)}</details>`;
   }
 
+
+  /* ---------- prompt para estudar com o Claude ---------- */
+  const semMd = (t = "") => t.replace(/\*\*|`|\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  function promptSessao(s, ps, i) {
+    const p = ps[i], ant = ps[i - 1];
+    const lista = (xs) => xs.map((x) => `- ${semMd(x)}`).join("\n");
+    const crit = lista(s.criterios.map((c) => c.texto));
+    const perg = lista(s.perguntas);
+    const mat = lista(s.materiais);
+    const fim = "Responda em português, com uma etapa por vez, e espere a minha resposta antes de avançar. Quando eu disser \"encerrar sessão\", gere as notas (resumo, conceitos-chave, armadilhas, perguntas de entrevista com resposta modelo, minhas lacunas) e o quiz com gabarito, em markdown, para eu salvar no repositório.";
+    if (s.nnn === "019") {
+      return `Você é um entrevistador sênior de system design. Vou resolver o caso "${p.titulo}" em 45 minutos, seguindo um método fixo: 1) requisitos funcionais e não funcionais, 2) estimativas (QPS médio e de pico, storage, banda), 3) API e modelo de dados, 4) arquitetura de alto nível, 5) aprofundar 2 ou 3 pontos críticos, 6) falhas, gargalos e trade-offs, 7) observabilidade e evolução.\n\nTemas que este caso exercita: ${semMd(p.linha["Temas das specs que ele exercita"] || "")}.\n\nFaça perguntas de esclarecimento como um entrevistador real, cobre números e trade-offs, e não me dê a solução. No fim, dê nota de 1 a 5 em: requisitos, estimativas, arquitetura, aprofundamento, trade-offs e comunicação, com as lacunas que devo estudar.\n\n${fim}`;
+    }
+    if (s.nnn === "020") {
+      const formato = (p.linha["Formato"] || "").toLowerCase();
+      const foco = formato.includes("compor") ? "Foque em decisões técnicas, conflitos e impacto, cobrando números concretos."
+        : formato.includes("design") ? "Me peça para desenhar um sistema de backend e conduza como entrevista de system design."
+        : "Foque nos temas técnicos que já estudei no plano até esta semana.";
+      return `Você é um engenheiro sênior entrevistando um candidato para Senior Backend Engineer (Java, Spring, AWS). Esta é a simulação ${p.linha["Simulação"]} (${p.linha["Formato"]}). ${foco}\n\nFaça uma pergunta por vez e espere minha resposta. Aprofunde com follow-ups, questionando garantias, trade-offs e falhas. Não dê dicas durante a entrevista. Ao final, ou quando eu disser "encerrar", dê feedback estruturado: pontos fortes, lacunas técnicas, clareza de comunicação e nota de 1 a 5 por tema.`;
+    }
+    const sexta = p.tipo === "casos";
+    return `Você é meu tutor num plano de estudo para eu passar de engenheiro backend pleno para sênior (Java, Spring, AWS). Tenho 5+ anos de experiência; ensine do zero, mas ligado a falhas reais de produção.
+
+Hoje é a sessão ${p.num} da semana ${s.semana} (spec ${s.nnn}, ${semMd(s.titulo)}): "${p.titulo}".
+
+Conduza a sessão de 1h30 nesta ordem:
+1. 10 min: revisão ativa ${ant ? `da sessão anterior ("${ant.titulo}")` : "do que eu já sei sobre o tema"}, com perguntas curtas.
+2. 45 min: ${sexta ? "perguntas de entrevista e estudos de caso: descreva uma falha de produção e eu diagnostico" : "o conceito do zero, com exemplos e casos reais de falha"}.
+3. 15 min: eu explico o tema em voz alta e você faz perguntas no estilo entrevistador, cobrando garantias, trade-offs, operação e comunicação. Corrija respostas rasas antes de avançar.
+4. 10 min: quiz de até 10 perguntas (conceito, cenário de falha, trade-off), corrigido no fim.
+
+Objetivo da semana: ${semMd(s.objetivoCompleto)}
+
+Critérios de domínio:
+${crit}
+
+Perguntas de entrevista-alvo:
+${perg}
+
+Materiais de referência:
+${mat}
+
+${fim}`;
+  }
+
   /* ---------- barra lateral ---------- */
   function renderLateral(rota) {
     const pct = progressoGeral();
@@ -325,6 +370,7 @@
       ].filter(Boolean);
       const extra = s.nnn === "019" ? `<p class="quando">Exercita: ${esc(p.linha["Temas das specs que ele exercita"] || "")}</p>` : "";
       const proxP = ps[atual + 1];
+      const prompt = promptSessao(s, ps, atual);
       $("#passo").innerHTML = `
         <div class="cab"><span class="rotulo">${s.nnn === "019" ? "Caso" : s.nnn === "020" ? "Simulação" : "Sessão"} ${atual + 1} / ${ps.length}</span><span class="tag ${p.tipo}">${NOME_TIPO[p.tipo]}</span></div>
         <h2>${esc(p.titulo)}</h2>
@@ -333,6 +379,10 @@
         <ul class="tarefas">${p.itens.map((x, j) => `<li class="${blocoRealce === j ? "realce" : ""} ${x.feito ? "feito" : ""}"><label>
           <input type="checkbox" data-t="${x.k}" ${x.feito ? "checked" : ""} ${!x.feito && x.estado === "andamento" ? 'class="meio"' : ""}>
           <span class="txt">${inline(x.txt)}</span>${x.min ? `<span class="min">${x.min} min</span>` : ""}</label></li>`).join("")}</ul>
+        <div class="estudar">
+          <a class="btn primario" href="https://claude.ai/new?q=${encodeURIComponent(prompt)}" target="_blank" rel="noopener">✦ ${s.nnn === "019" ? "Resolver" : s.nnn === "020" ? "Simular" : "Estudar"} com o Claude</a>
+          <button class="btn" id="copiar" type="button">Copiar prompt</button>
+        </div>
         <div class="saidas">${saidas.length ? saidas.join("") : `<div class="vazio">As notas e o quiz aparecem aqui depois de “encerrar sessão”.</div>`}</div>
         <div class="navegar">
           <button class="btn" id="voltar" ${atual === 0 ? "disabled" : ""}>← Voltar</button>
@@ -340,6 +390,12 @@
         </div>
         <div class="dica"><kbd>←</kbd><kbd>→</kbd> passo · <kbd>/</kbd> buscar</div>`;
       $("#passo").querySelectorAll("[data-t]").forEach((cb) => cb.onchange = () => { E.t[cb.dataset.t] = cb.checked; salvar(); paginaSpec(nnn, atual); renderLateral(["s", nnn]); });
+      $("#copiar").onclick = async () => {
+        const b = $("#copiar");
+        try { await navigator.clipboard.writeText(prompt); b.textContent = "Copiado ✓"; }
+        catch (e) { b.textContent = "Não deu para copiar"; }
+        setTimeout(() => { if (b.isConnected) b.textContent = "Copiar prompt"; }, 2000);
+      };
       $("#voltar").onclick = () => mover(-1);
       $("#avancar").onclick = () => mover(1);
     }
