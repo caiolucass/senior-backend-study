@@ -8,7 +8,7 @@ Status: **não iniciada** · **spec aprovada** · **em andamento** · **concluí
 
 | NNN | Tema | Status | Link |
 |---|---|---|---|
-| 000 | Diagnóstico | não iniciada | [000-diagnostico](000-diagnostico/spec.md) |
+| 000 | Diagnóstico | em andamento | [000-diagnostico](000-diagnostico/spec.md) |
 | 001 | Fundamentos de redes e SO | não iniciada | [001-redes-e-so](001-redes-e-so/spec.md) |
 | 002 | Concorrência em Java | não iniciada | [002-concorrencia-java](002-concorrencia-java/spec.md) |
 | 003 | JVM, GC e virtual threads | não iniciada | [003-jvm-gc-virtual-threads](003-jvm-gc-virtual-threads/spec.md) |

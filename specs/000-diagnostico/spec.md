@@ -1,6 +1,6 @@
 # Spec 000 — Diagnóstico
 
-**Status:** rascunho · **Semana:** 0 · **Plano:** [plan.md](plan.md) · **Tarefas:** [tasks.md](tasks.md)
+**Status:** aprovada · **Semana:** 0 · **Plano:** [plan.md](plan.md) · **Tarefas:** [tasks.md](tasks.md)
 
 ## Objetivo da semana
 

@@ -60,7 +60,7 @@ As skills ficam em `skills/` (padrão aberto); o CLAUDE.md e o AGENTS.md apontam
 
 | Semana | Sessão | Tema | Notas | Quiz |
 |---|---|---|---|---|
-| — | — | Nenhuma sessão ainda | — | — |
+| 00 | 01 | Autoavaliação e lacunas principais | [notas](specs/000-diagnostico/notas/sessao-01.md) | [quiz](specs/000-diagnostico/quizzes/sessao-01.md) |
 
 ## Progresso
 
