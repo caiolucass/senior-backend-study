@@ -4,11 +4,11 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 
 ## Sessão 01 — Autoavaliação por tema (0 a 5) e lacunas principais
 
-- [ ] T001 Revisão ativa da sessão anterior (10 min)
-- [ ] T002 Conteúdo: Autoavaliação por tema (0 a 5) e lacunas principais (45 min)
-- [ ] T003 Explicação em voz alta, com perguntas de entrevistador (15 min)
-- [ ] T004 Quiz da sessão (10 min)
-- [ ] T005 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-07 T001 Revisão ativa da sessão anterior (10 min): primeira sessão, virou aquecimento com pergunta de incidente
+- [x] 2026-12-07 T002 Conteúdo: Autoavaliação por tema (0 a 5) e lacunas principais (45 min)
+- [x] 2026-12-07 T003 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [x] 2026-12-07 T004 Quiz da sessão (10 min)
+- [x] 2026-12-07 T005 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Sessão 02 — Perguntas de calibragem e ajuste do plano
 
