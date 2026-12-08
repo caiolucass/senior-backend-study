@@ -8,7 +8,7 @@ Status: **não iniciada** · **spec aprovada** · **em andamento** · **concluí
 
 | NNN | Tema | Status | Link |
 |---|---|---|---|
-| 000 | Diagnóstico | em andamento | [000-diagnostico](000-diagnostico/spec.md) |
+| 000 | Diagnóstico | concluída | [000-diagnostico](000-diagnostico/spec.md) |
 | 001 | Fundamentos de redes e SO | não iniciada | [001-redes-e-so](001-redes-e-so/spec.md) |
 | 002 | Concorrência em Java | não iniciada | [002-concorrencia-java](002-concorrencia-java/spec.md) |
 | 003 | JVM, GC e virtual threads | não iniciada | [003-jvm-gc-virtual-threads](003-jvm-gc-virtual-threads/spec.md) |
@@ -29,5 +29,14 @@ Status: **não iniciada** · **spec aprovada** · **em andamento** · **concluí
 | 018 | Revisão final e simulados | não iniciada | [018-revisao-final](018-revisao-final/spec.md) |
 | 019 | System design (sábados, a partir da semana 4) | não iniciada | [019-system-design](019-system-design/spec.md) |
 | 020 | Simulações de entrevista por áudio (sábados) | não iniciada | [020-simulacoes-entrevista](020-simulacoes-entrevista/spec.md) |
+
+## Ajustes do diagnóstico (2026-12-08)
+
+Aprovados ao fim da spec 000 (ver [notas da sessão 02](000-diagnostico/notas/sessao-02.md)):
+
+- **Mais tempo e profundidade:** 001 (redes), 007 (escala e estimativa de carga), 009 a 011 (resiliência, idempotência, consistência).
+- **Menos tempo:** 013 (AWS), com foco só em falhas e limites.
+- **Comportamental desde a semana 1:** uma história escrita toda sexta (registrada na spec 017).
+- **Aquecimento diário:** 2 minutos de estimativa de carga antes da revisão ativa.
 
 Lacunas abertas: [.specify/memory/lacunas.md](../.specify/memory/lacunas.md).

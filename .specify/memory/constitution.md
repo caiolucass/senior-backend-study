@@ -1,6 +1,6 @@
 # Constituição do estudo
 
-Versão 1.0.0 · ratificada em 2026-12-06
+Versão 1.1.0 · ratificada em 2026-12-06
 
 Esta é a fonte maior do repositório. Specs, planos, tarefas e skills seguem o que está aqui. Em caso de conflito, a constituição vence.
 
@@ -49,7 +49,9 @@ Autoavaliação nos quatro critérios a cada 3 semanas, registrada em `.specify/
 | 10 min | Quiz de até 10 perguntas |
 | 10 min | Gerar os arquivos da sessão e atualizar o repositório |
 
-Na sexta, no lugar do conceito novo: perguntas de entrevista e estudos de caso (uma falha é descrita e o Caio diagnostica).
+Na sexta, no lugar do conceito novo: perguntas de entrevista e estudos de caso (uma falha é descrita e o Caio diagnostica). Toda sexta, a partir da semana 1, o Caio também escreve e treina uma história comportamental (spec 017).
+
+Toda sessão começa com 2 minutos de estimativa de carga (ex.: requisições por dia → por segundo), dentro dos 10 min de revisão.
 
 **Sábado:** system design (spec 019, a partir da semana 4) e/ou simulação de entrevista por áudio (spec 020: a cada 2 semanas até a semana 9, depois toda semana).
 
@@ -98,3 +100,4 @@ Regras:
 | Versão | Data | Mudança |
 |---|---|---|
 | 1.0.0 | 2026-12-06 | Ratificação: adoção do Spec-Driven Development |
+| 1.1.0 | 2026-12-08 | Regras novas do diagnóstico: estimativa de carga no aquecimento e uma história comportamental por sexta |

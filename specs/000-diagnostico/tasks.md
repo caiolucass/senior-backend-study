@@ -12,11 +12,11 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 
 ## Sessão 02 — Perguntas de calibragem e ajuste do plano
 
-- [ ] T006 Revisão ativa da sessão anterior (10 min)
-- [ ] T007 Conteúdo: Perguntas de calibragem e ajuste do plano (45 min)
-- [ ] T008 Explicação em voz alta, com perguntas de entrevistador (15 min)
-- [ ] T009 Quiz da sessão (10 min)
-- [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-08 T006 Revisão ativa da sessão anterior (10 min)
+- [x] 2026-12-08 T007 Conteúdo: Perguntas de calibragem e ajuste do plano (45 min)
+- [x] 2026-12-08 T008 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [x] 2026-12-08 T009 Quiz da sessão (10 min)
+- [x] 2026-12-08 T010 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Saídas
 
