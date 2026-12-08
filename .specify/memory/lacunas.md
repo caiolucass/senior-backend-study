@@ -13,3 +13,10 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Retry em cascata, backoff + jitter, retry budget; lugar do circuit breaker | 000 · sessão 01 | 009 |
 | Virtual threads não resolvem pausa de GC | 000 · sessão 01 | 003 |
 | Histórias comportamentais: estrutura de 3 min, números consistentes | 000 · sessão 01 | 017 |
+| Estimativa de carga: dividir por 100.000 (errou 3 vezes) | 000 · sessão 02 | aquecimento diário, 007 |
+| Caminho da requisição: TCP, TLS, LB/Ingress, Tomcat, filtros, DispatcherServlet | 000 · sessão 02 | 001 |
+| `EXPLAIN ANALYZE`, índice composto (igualdade antes da ordenação), `CREATE INDEX CONCURRENTLY` | 000 · sessão 02 | 004 |
+| Latência de cauda: a média esconde o p99; rollback primeiro após deploy | 000 · sessão 02 | 012 |
+| Cache como ponto único de falha; degradar para o banco; cache local vs. remoto | 000 · sessão 02 | 006 |
+| System design: responder o que satura com 10x, com números | 000 · sessão 02 | 019 |
+| Comportamental: discordar sem "impor"; estrutura situação → dados → ouvir → decisão → resultado | 000 · sessão 02 | 017 |
