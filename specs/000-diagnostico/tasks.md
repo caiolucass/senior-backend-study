@@ -18,6 +18,30 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [x] 2026-12-08 T009 Quiz da sessão (10 min)
 - [x] 2026-12-08 T010 Registro: notas, quiz, lacunas e commit (10 min)
 
+## Sessão 03 — Reforço: transactional outbox
+
+- [x] 2026-12-09 T011 Revisão ativa da sessão anterior (10 min): estimativa tirada do foco a pedido do Caio
+- [x] 2026-12-09 T012 Conteúdo: dual write, outbox, garantias, relay e consumidor idempotente (45 min)
+- [x] 2026-12-09 T013 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [x] 2026-12-09 T014 Quiz da sessão (10 min)
+- [x] 2026-12-09 T015 Registro: notas, quiz, lacunas e commit (10 min)
+
+## Sessão 04 — Reforço: at-least-once, consumidor idempotente, SET NX EX e retry storm
+
+- [ ] T016 Revisão ativa da sessão anterior (10 min)
+- [ ] T017 Conteúdo: at-least-once, consumidor idempotente, SET NX EX e retry storm (45 min)
+- [ ] T018 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T019 Quiz da sessão (10 min)
+- [ ] T020 Registro: notas, quiz, lacunas e commit (10 min)
+
+## Sessão 05 — Reforço: histórias de 3 min (discordância técnica e incidente)
+
+- [ ] T021 Revisão ativa da sessão anterior (10 min)
+- [ ] T022 Conteúdo: histórias de 3 min, discordância técnica e incidente, com números consistentes (45 min)
+- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T024 Quiz da sessão (10 min)
+- [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
+
 ## Saídas
 
 Geradas pela skill `encerrar-sessao`.
@@ -26,3 +50,4 @@ Geradas pela skill `encerrar-sessao`.
 |---|---|---|
 | 01 | [notas/sessao-01.md](notas/sessao-01.md) | [quizzes/sessao-01.md](quizzes/sessao-01.md) |
 | 02 | [notas/sessao-02.md](notas/sessao-02.md) | [quizzes/sessao-02.md](quizzes/sessao-02.md) |
+| 03 | [notas/sessao-03.md](notas/sessao-03.md) | [quizzes/sessao-03.md](quizzes/sessao-03.md) |
