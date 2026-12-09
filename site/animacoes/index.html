@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animações de estudo</title>
+<meta name="claude:search" content="Animações didáticas de backend, passo a passo: diagramas que se montam etapa por etapa para explicar mecanismos como dual write, transactional outbox, consumidor idempotente e Redis. Cada tema tem um palco com o desenho, texto curto por passo, botões de avançar e reproduzir, e um resumo para entrevista. Parece um slideshow animado de system design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, precise and calm
+   IDEA a station timetable board: each topic is a line, each step a stop
+   PICTURE the system diagram itself, building and failing step by step
+   COLOUR white, black, signal red for failure, one blue for messages
+   TYPE Archivo wide 800 for titles, Archivo for text
+   LAYOUT title and topic row on top, stage full width, step text and controls beneath; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff4d63);--blue:light-dark(#1f4fd6,#7c9cff);--card:light-dark(#fff,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mut);margin:0;max-width:62ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:thin}
+nav a{flex:none;display:flex;gap:8px;align-items:baseline;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;align-items:center}
+nav a small{color:var(--mut);font-weight:500}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav a[aria-current=true] small{color:inherit;opacity:.7}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stage{border:1.5px solid var(--ink);border-radius:6px;background:var(--card);margin-top:14px}
+.stage svg{display:block;width:100%;height:auto}
+.steprow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;margin-top:20px;align-items:start}
+.num{font-stretch:112%;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{font-size:.38em;color:var(--mut);font-weight:600}
+h2{font-stretch:108%;font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.txt{margin:0;font-size:17px;max-width:68ch;min-height:3.2em}
+.txt code,.box code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+button:not(:disabled):hover{filter:brightness(.92)}
+.bar{display:flex;gap:4px;flex:1 1 220px;min-width:180px}
+.bar i{flex:1;height:10px;border-radius:2px;background:var(--line);cursor:pointer}
+.bar i.on{background:var(--ink)}
+.bar i.cur{background:var(--red)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.box{border-top:4px solid var(--ink);padding-top:12px}
+.box.err{border-color:var(--red)}
+.box h3{margin:0 0 8px;font-size:18px;font-stretch:108%}
+.box p,.box li{font-size:16px;margin:0 0 6px}
+.box ul{margin:0;padding-left:18px}
+footer{color:var(--mut);font-size:14px}
+/* svg */
+svg text{font-family:Archivo,system-ui,sans-serif;fill:var(--ink)}
+.node rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.node .t{font-weight:700;font-size:20px}
+.node .s{font-size:15px;fill:var(--mut)}
+.tb rect.h{fill:var(--soft);stroke:var(--line)}
+.tb rect.b{fill:none;stroke:var(--line)}
+.tb .n{font-size:14px;font-weight:700;fill:var(--mut)}
+.tb .r{font-size:16px}
+.ar line,.ar path{stroke:var(--ink);stroke-width:2;fill:none}
+.ar text{font-size:15px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.fr rect{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:7 5}
+.fr text{fill:var(--blue);font-size:15px;font-weight:700}
+.note{font-size:17px;font-weight:700}
+.tok rect{fill:var(--blue)}
+.tok text{fill:#fff;font-size:15px;font-weight:700}
+.tok.dup rect{fill:var(--red)}
+.xm{stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.r{font-size:16px}
+.r.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.r.lbl{fill:var(--mut);font-size:15px;font-weight:600}
+.r.big{font-size:40px;font-weight:800;font-stretch:112%}
+.r.ok,text.ok{fill:var(--blue);font-weight:600}
+text.bad{fill:var(--red)!important;font-weight:600}
+text.hi{fill:var(--blue);font-weight:700}
+.br .bg{fill:var(--soft);stroke:var(--line)}
+.br .fl{fill:var(--ink)}
+.br .fl.red{fill:var(--red)}
+.seg rect{fill:color-mix(in srgb,var(--red) 18%,var(--card));stroke:var(--red);stroke-width:1.5}
+.seg text{font-size:15px;font-weight:600}
+.seg.ok rect{fill:var(--blue);stroke:none}
+.axis line{stroke:var(--mut);stroke-width:1.5}
+.axis text{font-size:14px;fill:var(--mut)}
+.cell rect{fill:var(--soft);stroke:var(--line)}
+.cell text{font-size:17px;font-weight:700}
+.cell.hi rect{fill:color-mix(in srgb,var(--blue) 15%,var(--card))}
+[data-v],[data-at]{transition:opacity .45s}
+.tok{transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .4s}
+.off{opacity:0;pointer-events:none}
+.hi rect{stroke:var(--blue)!important;stroke-width:3.5!important}
+.hi line,.hi path{stroke:var(--blue)!important}
+.hi text.t,.hi>text{fill:var(--blue)}
+.bad rect{stroke:var(--red)!important;stroke-width:3.5!important}
+.bad line,.bad path{stroke:var(--red)!important;stroke-dasharray:6 5}
+.bad text,.note.bad{fill:var(--red)!important}
+.ok text{fill:var(--blue)}
+@media(prefers-reduced-motion:reduce){[data-v],[data-at],.tok{transition:none!important}}
+@media(max-width:600px){.band{padding-inline:12px}.steprow{grid-template-columns:1fr}.num{font-size:40px}.stage{margin-inline:-4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Mecanismos, passo a passo</h1>
+<p class="lede">Uma animação por tema estudado. Avance com o botão, as setas do teclado ou deixe reproduzir. Os temas seguem a ordem das sessões da semana 0.</p>
+<nav id="nav" aria-label="Temas"></nav>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="stage"><svg id="svg" viewBox="0 0 600 350" role="img"></svg></div>
+<div class="steprow">
+<div class="num" id="num">1<span>/1</span></div>
+<div><h2 id="st"></h2><p class="txt" id="sd"></p></div>
+</div>
+<div class="ctl">
+<button id="prev">Anterior</button>
+<button id="play">Reproduzir</button>
+<button id="next" class="pri">Próximo</button>
+<div class="bar" id="bar"></div>
+</div>
+<div class="more" id="more"></div>
+</div></main>
+<footer class="band"><div class="wrap">Baseado nas notas das sessões do plano senior-backend-study.</div></footer>
+<script>
+{
+const A=o=>{let s='';for(const k of ['v','hi','bad'])if(o&&o[k]!=null)s+=` data-${k}="${o[k]}"`;return s};
+const box=(x,y,w,h,t,o={})=>`<g class="node"${A(o)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="t" x="${x+12}" y="${y+27}">${t}</text>${o.sub?`<text class="s" x="${x+12}" y="${y+47}">${o.sub}</text>`:''}</g>`;
+const tbl=(x,y,w,n,rows,o={})=>`<g class="tb"${A(o)}><rect class="h" x="${x}" y="${y}" width="${w}" height="24"/><text class="n" x="${x+8}" y="${y+17}">${n}</text><rect class="b" x="${x}" y="${y+24}" width="${w}" height="${(o.h||3)*26+8}"/>${rows.map(r=>`<text class="r"${A(r)} x="${x+8}" y="${y+48+(r.i||0)*26}">${r.t}</text>`).join('')}</g>`;
+const arr=(x1,y1,x2,y2,l,o={})=>{const mx=(x1+x2)/2+(o.dx||0),my=(y1+y2)/2+(o.dy||-8);return `<g class="ar"${A(o)}><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>${l?`<text x="${mx}" y="${my}" text-anchor="middle">${l}</text>`:''}</g>`};
+const tok=(l,at,o={})=>`<g class="tok${o.dup?' dup':''}" data-at="${at}"><rect x="-26" y="-14" width="52" height="28" rx="14"/><text text-anchor="middle" y="5">${l}</text></g>`;
+const note=(x,y,t,o={})=>`<text class="note${o.bad?' bad':''}"${A(o)} x="${x}" y="${y}" text-anchor="${o.a||'start'}">${t}</text>`;
+const fr=(x,y,w,h,l,o={})=>`<g class="fr"${A(o)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+10}" y="${y-7}">${l}</text></g>`;
+const xm=(x,y,o={})=>`<g${A(o)}><line class="xm" x1="${x-12}" y1="${y-12}" x2="${x+12}" y2="${y+12}"/><line class="xm" x1="${x+12}" y1="${y-12}" x2="${x-12}" y2="${y+12}"/></g>`;
+const txt=(x,y,t,o={})=>`<text class="r ${o.cls||''}"${A(o)} x="${x}" y="${y}" text-anchor="${o.a||'start'}">${t}</text>`;
+const bar=(x,y,w,L)=>`<g class="br"><rect class="bg" x="${x}" y="${y}" width="${w}" height="12" rx="2"/>${L.map(l=>`<rect class="fl${l.bad?' red':''}" data-v="${l.v}" x="${x}" y="${y}" width="${Math.round(w*l.f)}" height="12" rx="2"/>`).join('')}</g>`;
+
+const T=[
+{id:'redis-nx',name:'Atomicidade no Redis',ses:'S01',spec:'000',
+scene:()=>
+box(20,20,170,80,'Pod A',{sub:'instância 1',bad:'2,6',hi:'3,5'})+
+box(20,250,170,80,'Pod B',{sub:'instância 2',hi:'4'})+
+box(330,110,250,130,'Redis',{hi:'3,4'})+
+txt(346,182,'sess:77 → (vazio)',{v:'0'})+
+txt(346,182,'sess:77 → B',{v:'1-2',bad:'1-2'})+txt(346,208,'valor de A sobrescrito',{v:'1-2',bad:'1-2'})+
+txt(346,182,'sess:77 → A · TTL 30s',{v:'3-4'})+
+txt(346,182,'sess:77 → A · sem TTL',{v:'5'})+
+txt(346,182,'sess:77 → A · TTL nunca',{v:'6',bad:'6'})+
+txt(346,182,'sess:{77}:dados',{v:'7'})+txt(346,208,'sess:{77}:lembretes',{v:'7'})+
+arr(190,62,326,150,'GET',{v:'0',dx:30,dy:-20})+arr(190,62,326,150,'SET',{v:'1',dx:30,dy:-20})+arr(190,62,326,150,'SET NX EX 30',{v:'3',dx:30,dy:-20})+arr(190,62,326,150,'SETNX',{v:'5',dx:30,dy:-20})+arr(190,62,326,150,'EXPIRE',{v:'6',bad:'6',dx:30,dy:-20})+arr(190,62,326,150,'EVAL (Lua)',{v:'7',dx:30,dy:-20})+
+arr(190,290,326,205,'GET',{v:'0',dx:30,dy:24})+arr(190,290,326,205,'SET',{v:'1',dx:30,dy:24})+arr(190,290,326,205,'SET NX EX 30',{v:'4',dx:30,dy:24})+
+xm(178,32,{v:'2,6'})+
+note(455,300,'os dois receberam OK',{v:'1',bad:'1',a:'middle'})+
+note(455,300,'A morreu: ninguém atualiza',{v:'2',bad:'2',a:'middle'})+
+note(455,300,'um comando, atômico',{v:'3',a:'middle'})+
+note(455,300,'B recebe nil e não cria',{v:'4',a:'middle'})+
+note(455,300,'chave sem TTL para sempre',{v:'6',bad:'6',a:'middle'})+
+note(455,300,'hash tag: mesmo slot',{v:'7',a:'middle'})+
+tok('nil','0:240,34|1:-')+tok('OK','1:240,34|2:-|3:240,34|4:-|5:240,34|6:-')+
+tok('nil','0:240,318|1:-|4:240,318|5:-')+tok('OK','1:240,318|2:-'),
+steps:[
+['Check-then-act','Dois pods recebem a mesma mensagem ao mesmo tempo. Os dois fazem <code>GET sess:77</code>, os dois veem vazio e decidem criar.'],
+['Os dois criam','Os dois fazem <code>SET</code> e os dois recebem OK. O último sobrescreve o primeiro. Ler e depois escrever em dois comandos é uma corrida entre instâncias.'],
+['Afinidade não é atomicidade','“Só o pod que criou atualiza” não resolve. A corrida acontece antes de existir dono, e se o pod A morre ninguém mais atualiza a sessão.'],
+['SET NX EX: um comando atômico','<code>SET sess:77 A NX EX 30</code> cria só se não existir e já com TTL, num comando só. O Redis executa um comando por vez, então não sobra janela entre checar e criar.'],
+['O segundo perde de forma limpa','O pod B manda o mesmo comando e recebe nil: a chave já existe. Ele sabe que não é o criador e segue sem sobrescrever.'],
+['SETNX + EXPIRE: dois comandos','A forma antiga usa <code>SETNX</code> e depois <code>EXPIRE</code>. A chave nasce sem TTL e só ganha prazo no segundo comando.'],
+['Caiu entre os dois','Se o pod cai depois do SETNX e antes do EXPIRE, a chave fica sem TTL para sempre: memória presa, ou um lock que nunca libera.'],
+['No cluster: mesmo slot','Lua e <code>MULTI/EXEC</code> com várias chaves só funcionam se todas estiverem no mesmo slot. A hash tag <code>{77}</code> faz o slot ser calculado só com o que está entre chaves.']],
+take:['<code>SET key v NX EX ttl</code>: cria só se não existir e já com TTL, num comando.','Ler e depois escrever (check-then-act) é corrida entre instâncias, mesmo com afinidade.','Várias chaves numa operação atômica no cluster: hash tag <code>{id}</code> para cair no mesmo slot.'],
+slip:['Tratar afinidade de pod (“só quem criou atualiza”) como atomicidade.','Não citar que SETNX + EXPIRE deixa a chave sem TTL se o processo cair entre os dois.']},
+
+{id:'hot-key',name:'Cluster e hot key',ses:'S01',spec:'000',
+scene:()=>
+box(20,120,150,110,'Apps',{sub:'leituras'})+txt(32,206,'+ cache local',{v:'4-',cls:'ok'})+
+box(330,15,250,95,'Nó 1',{sub:'slots 0–5460'})+
+box(330,128,250,95,'Nó 2',{sub:'slots 5461–10922',bad:'2-3'})+txt(568,155,'+ 2 réplicas',{v:'5',cls:'ok',a:'end'})+
+box(330,241,250,95,'Nó 3',{sub:'slots 10923–16383'})+
+bar(342,85,226,[{v:'0',f:.05},{v:'1',f:.35},{v:'2-5',f:.12},{v:'6',f:.4}])+
+bar(342,198,226,[{v:'0',f:.05},{v:'1',f:.35},{v:'2-3',f:1,bad:1},{v:'4',f:.3},{v:'5',f:.45},{v:'6',f:.4}])+
+bar(342,311,226,[{v:'0',f:.05},{v:'1',f:.35},{v:'2-5',f:.12},{v:'6',f:.4}])+
+arr(170,160,326,62,'',{v:'0-5'})+arr(170,160,326,62,'promo:bf:1',{v:'6',dx:-20,dy:-14})+
+arr(170,175,326,175,'',{v:'0-1,4-5'})+arr(170,175,326,175,'promo:bf 80%',{v:'2-3',bad:'2-3'})+arr(170,175,326,175,'promo:bf:2',{v:'6'})+
+arr(170,190,326,288,'',{v:'0-5'})+arr(170,190,326,288,'promo:bf:3',{v:'6',dx:-20,dy:26})+
+note(20,300,'16.384 slots em 3 nós',{v:'0'})+
+note(20,300,'capacidade somada',{v:'1'})+
+note(20,300,'uma chave = um slot = um nó',{v:'2',bad:'2'})+
+note(20,300,'mais nós não mudam isso',{v:'3',bad:'3'})+
+note(20,300,'leituras param no processo',{v:'4'})+
+note(20,300,'leituras divididas',{v:'5'})+
+note(20,300,'chave dividida em 3 cópias',{v:'6'}),
+steps:[
+['Redis Cluster','O cluster divide as chaves em 16.384 hash slots, repartidos entre os nós. O slot de cada chave é <code>CRC16(chave) mod 16384</code>.'],
+['O que o cluster dá','Com as chaves espalhadas, cada nó carrega um pedaço. Você ganha memória e vazão total, e um nó fora não derruba tudo. Uma leitura isolada não fica mais rápida.'],
+['Hot key','A chave <code>promo:bf</code> recebe 80% das leituras. Ela vive num slot só, então um nó só segura o pico inteiro.'],
+['Mais nós não ajudam','Adicionar nós redistribui slots, mas a chave quente continua inteira num slot. Cluster não resolve hot key.'],
+['Cache local','Guardar a chave quente dentro do processo (ex.: Caffeine com TTL curto) tira a maior parte das leituras do Redis.'],
+['Réplicas de leitura','Réplicas do nó 2 dividem as leituras dessa chave, aceitando ler um valor um pouco atrasado.'],
+['Dividir a chave','Copiar a chave em N versões (<code>promo:bf:1..N</code>) espalha as leituras por slots diferentes. Cada leitura escolhe uma cópia ao acaso.']],
+take:['Cluster é sharding: capacidade e disponibilidade, não leitura mais rápida.','Contra hot key: cache local, réplica de leitura ou dividir a chave.','Antes de pedir cluster, mostre o número que justifica.'],
+slip:['Propor cluster para resolver hot key.','Justificar cluster com 10 mil sessões por dia, que dá perto de 0,1 por segundo.']},
+
+{id:'replica-lenta',name:'Réplica lenta vs. morta',ses:'S01',spec:'000',
+scene:()=>
+box(20,125,140,100,'LB')+txt(32,180,'round robin',{v:'0-3'})+txt(32,180,'least',{v:'4-',cls:'ok'})+txt(32,202,'outstanding',{v:'4-',cls:'ok'})+
+box(360,15,220,95,'Réplica 1')+txt(372,88,'40 ms')+
+box(360,128,220,95,'Réplica 2',{bad:'1-4,6'})+
+txt(372,201,'40 ms',{v:'0'})+txt(372,201,'health check falhou',{v:'1',bad:'1'})+txt(372,201,'2.000 ms · /health OK',{v:'2-4,6',bad:'2-4,6'})+txt(372,201,'ejetada',{v:'5',cls:'ok'})+
+box(360,241,220,95,'Réplica 3',{hi:'6'})+txt(372,314,'40 ms')+
+arr(160,165,356,62,'')+
+arr(160,175,356,175,'',{v:'0,2-3',bad:'2-3'})+arr(160,175,356,175,'poucas',{v:'4'})+arr(160,175,356,175,'timeout 200 ms',{v:'6',bad:'6'})+
+arr(160,185,356,288,'',{v:'0-5'})+arr(160,185,356,288,'retry',{v:'6',dx:10,dy:22})+
+xm(565,140,{v:'1'})+
+note(20,55,'morta: sai pelo health check',{v:'1'})+
+note(20,55,'lenta: health check OK',{v:'2',bad:'2'})+
+note(20,55,'1 em cada 3 requisições',{v:'3',bad:'3'})+
+note(20,55,'menos pendentes, mais tráfego',{v:'4'})+
+note(20,55,'sai por latência',{v:'5'})+
+note(20,55,'refaz em outra réplica',{v:'6'})+
+txt(20,282,'p99 do serviço',{cls:'lbl'})+
+txt(20,326,'45 ms',{v:'0-2',cls:'big'})+txt(20,326,'2 s',{v:'3',bad:'3',cls:'big'})+txt(20,326,'60 ms',{v:'4-5',cls:'big'})+txt(20,326,'≈ 250 ms',{v:'6',cls:'big'}),
+steps:[
+['Três réplicas, round robin','O load balancer manda um terço do tráfego para cada réplica. Todas respondem em cerca de 40 ms.'],
+['Réplica morta','A réplica 2 cai. O health check falha e o LB tira ela do pool. O p99 do serviço nem mexe.'],
+['Réplica lenta','Agora a réplica 2 está viva, mas lenta (GC longo, disco, vizinho barulhento). O <code>/health</code> responde OK, então ela continua recebendo um terço do tráfego.'],
+['O p99 estoura','Uma em cada três requisições demora 2 s, e o p99 do serviço vai junto. Por isso réplica lenta é pior que réplica morta.'],
+['Least outstanding requests','O LB escolhe a réplica com menos requisições em andamento. A lenta acumula pendentes e passa a receber pouco.'],
+['Outlier detection','O LB (ou o service mesh) mede latência e erros por réplica e tira do pool, por um tempo, a que destoa.'],
+['Timeout curto e retry em outra réplica','Com timeout de 200 ms nessa chamada, a requisição que caiu na lenta é refeita na réplica 3. Só vale para operação idempotente.']],
+take:['Morta sai pelo health check; lenta continua no pool e estoura a cauda.','Mitigar: least outstanding requests, outlier detection, timeout curto com retry em outra réplica.','Olhe p99 por réplica, não a média.'],
+slip:['Não perceber que a réplica lenta continua recebendo tráfego.','Responder com escala horizontal quando o problema é uma instância lenta.']},
+
+{id:'retry',name:'Retry em cascata e circuit breaker',ses:'S01',spec:'000',
+scene:()=>
+box(20,20,170,90,'Serviço A',{sub:'quem chama',hi:'4-6'})+
+box(410,20,170,90,'Serviço B',{sub:'sobrecarregado',bad:'0-3'})+
+box(220,35,150,64,'Breaker',{v:'4-'})+txt(232,86,'aberto',{v:'4',bad:'4'})+txt(232,86,'meio-aberto',{v:'5'})+txt(232,86,'fechado',{v:'6',cls:'ok'})+
+arr(190,65,406,65,'timeout 5 s',{v:'0-3',bad:'1-3'})+arr(190,65,216,65,'',{v:'4-'})+arr(370,65,406,65,'',{v:'5-6'})+
+txt(410,142,'carga em B: ×1',{v:'0-1'})+txt(410,142,'carga em B: ×4',{v:'2',bad:'2'})+txt(410,142,'3 camadas: ×64',{v:'3',bad:'3'})+txt(410,142,'carga em B: quase zero',{v:'4'})+txt(410,142,'só chamadas de teste',{v:'5'})+
+txt(40,200,'thread de A esperando',{v:'1-3',cls:'lbl'})+txt(40,200,'com o breaker aberto',{v:'4',cls:'lbl'})+txt(40,200,'tentativas espaçadas',{v:'6',cls:'lbl'})+
+[0,1,2,3].map(k=>`<g data-v="${k?'2-3':'1-3'}" class="seg"><rect x="${40+125*k}" y="222" width="121" height="44" rx="3"/><text x="${100+125*k}" y="250" text-anchor="middle">tentativa ${k+1}</text></g>`).join('')+
+`<g data-v="1-4" class="axis"><line x1="40" y1="282" x2="540" y2="282"/>${[0,5,10,15,20].map(s=>`<line x1="${40+25*s}" y1="278" x2="${40+25*s}" y2="290"/><text x="${40+25*s}" y="312" text-anchor="middle">${s?s+' s':'0'}</text>`).join('')}</g>`+
+`<g data-v="4" class="seg ok"><rect x="40" y="222" width="6" height="44"/></g>`+txt(56,250,'falha rápida em 2 ms, com fallback',{v:'4'})+
+`<g data-v="6" class="seg ok">${[40,200,360].map(x=>`<rect x="${x}" y="222" width="12" height="44"/>`).join('')}</g>`+
+txt(60,250,'0,1 s ± jitter',{v:'6'})+txt(220,250,'0,2 s ± jitter',{v:'6'})+txt(380,250,'até o budget',{v:'6'}),
+steps:[
+['B fica lento','O serviço B está sobrecarregado. A chama B com timeout de 5 s e 3 retries imediatos.'],
+['Primeiro timeout','A espera 5 s inteiros e a chamada falha. A thread de A fica presa o tempo todo.'],
+['3 retries sem pausa','Mais três tentativas de 5 s: a thread de A fica presa até 20 s, e B recebe 4 vezes a carga justamente quando está doente.'],
+['Amplificação','Se quem chama A também faz 3 retries, e quem chama esse também, a carga multiplica por camada: 4 × 4 × 4 = 64. É assim que um serviço lento derruba vários.'],
+['Circuit breaker em quem chama','O breaker fica em A e protege A. Quando a taxa de falha passa do limite, ele abre: A falha em milissegundos (ou usa um fallback) sem chamar B, e B ganha fôlego.'],
+['Meio-aberto','Depois de um tempo, o breaker deixa passar poucas chamadas de teste. Se derem certo, fecha; se falharem, abre de novo.'],
+['Retry do jeito certo','Timeout curto, backoff exponencial com jitter (esperas crescentes e aleatórias, para os clientes não baterem juntos) e um retry budget, ex.: no máximo 10% de chamadas extras.']],
+take:['Timeout × (1 + retries) é o tempo máximo preso. Retries multiplicam a carga a cada camada.','Circuit breaker fica em quem chama: A se protege de B.','Retry só com backoff exponencial, jitter, budget e operação idempotente.'],
+slip:['Colocar o circuit breaker no lado errado (em B).','Não citar a amplificação de carga causada pelos retries.']},
+
+{id:'entrega',name:'At-most-once vs. at-least-once',ses:'S01 · S03',spec:'000',
+scene:()=>
+box(20,20,560,112,'Partição')+
+[5,6,7,8,9,10].map(o=>`<g class="cell"${o===7?' data-hi="0-4"':''}><rect x="${230+58*(o-5)}" y="40" width="54" height="40" rx="3"/><text x="${257+58*(o-5)}" y="66" text-anchor="middle">${o}</text></g>`).join('')+
+txt(373,108,'▲ commit',{v:'0,2-3',a:'middle',cls:'ok'})+txt(431,108,'▲ commit',{v:'1,4',a:'middle',cls:'ok'})+
+txt(32,72,'offsets',{cls:'lbl'})+
+box(20,200,250,120,'Consumidor',{bad:'1-2'})+
+txt(32,258,'commitou e caiu',{v:'1',bad:'1'})+txt(32,258,'processou e caiu',{v:'2',bad:'2'})+txt(32,258,'lê a 7 de novo',{v:'3-4'})+
+box(330,200,250,120,'Banco')+
+txt(342,258,'estoque −1',{v:'2-4'})+txt(342,284,'estoque −1 de novo',{v:'3',bad:'3'})+txt(342,284,'e7 já existe: ignora',{v:'4',cls:'ok'})+
+arr(145,132,145,196,'lê offset 7',{dx:52,dy:4})+arr(270,260,326,260,'',{v:'2-4'})+
+xm(250,215,{v:'1-2'})+
+note(580,172,'pode perder',{v:'1',bad:'1',a:'end'})+note(580,172,'nunca perde, pode duplicar',{v:'3',bad:'3',a:'end'})+note(580,172,'efeito exactly-once',{v:'4',a:'end'})+
+tok('msg 7','0:200,226|1:-|2:200,226|3:-')+tok('msg 7','3:200,226',{dup:1}),
+steps:[
+['Consumidor e offset','O consumidor lê a mensagem do offset 7. Commitar o offset diz ao Kafka “já tratei até aqui”. A ordem entre commitar e processar define a garantia.'],
+['At-most-once','Commita primeiro (offset vai para 8) e processa depois. Se cair no meio, reinicia do 8: a mensagem 7 nunca é processada. Pode perder, nunca duplica.'],
+['At-least-once','Processa primeiro (baixa o estoque) e commita depois. Se cair antes do commit, o offset continua em 7.'],
+['Reentrega','Ao reiniciar, lê a 7 de novo e baixa o estoque outra vez. Nunca perde, pode duplicar.'],
+['Idempotência fecha a conta','Com o <code>event_id</code> gravado com chave única na mesma transação do efeito, a segunda vez não faz nada. At-least-once + idempotência = efeito exactly-once.']],
+take:['At-most-once: commit antes de processar. Pode perder, nunca duplica.','At-least-once: processa antes do commit. Nunca perde, pode duplicar.','Entrega exactly-once não existe; efeito exactly-once sim, com idempotência.'],
+slip:['Trocar a definição de at-most-once no quiz.','Não explicar por que o consumidor recebe de novo: caiu antes de commitar o offset.']},
+
+{id:'navegador',name:'Do navegador ao controller',ses:'S02',spec:'000',
+scene:()=>{const S=[['Navegador','GET /pedidos/42',0,0],['DNS','nome → IP',1,0],['TCP','SYN, SYN-ACK, ACK',2,0],['TLS','handshake + cert.',2,1],['LB / Ingress','termina o TLS',1,1],['Tomcat','thread do pool',0,1],['Filtros','Spring Security',0,2],['Dispatcher','DispatcherServlet',1,2],['Controller','@RestController',2,2]];
+return S.map((s,k)=>box(20+195*s[2],20+120*s[3],170,74,s[0],{sub:s[1],hi:String(k)})).join('')+
+arr(190,57,211,57,'')+arr(385,57,406,57,'')+arr(495,94,495,136,'')+arr(410,177,389,177,'')+arr(215,177,194,177,'')+arr(105,214,105,256,'')+arr(190,297,211,297,'')+arr(385,297,406,297,'')+
+tok('req',S.map((s,k)=>`${k}:${20+195*s[2]+142},${20+120*s[3]}`).join('|'))},
+steps:[
+['Navegador','Você digita a URL. O navegador monta um <code>GET /pedidos/42</code>, mas antes precisa saber para qual IP mandar.'],
+['DNS','Resolve o nome em IP (cache do navegador, do SO, resolver). O TTL do DNS explica por que uma troca de IP demora a propagar.'],
+['TCP','Handshake de 3 vias: SYN, SYN-ACK, ACK. Custa uma ida e volta (RTT) antes de qualquer byte da aplicação. Por isso conexões são reaproveitadas (keep-alive, pool).'],
+['TLS','Negocia as chaves e valida o certificado do servidor. No TLS 1.3 custa mais um RTT. Depois disso o HTTP vai cifrado.'],
+['LB / Ingress','Termina o TLS e escolhe uma instância saudável. Terminar TLS é decifrar o tráfego, não autenticar o usuário.'],
+['Tomcat','Uma thread do pool (padrão 200) pega a requisição. Pool cheio vira fila e latência subindo.'],
+['Filtros','A cadeia de filtros roda antes do Spring MVC: o Spring Security valida o token aqui, junto com CORS, logs e tracing.'],
+['DispatcherServlet','O front controller do Spring acha o handler pelo mapeamento, converte o JSON e chama o método.'],
+['Controller','Seu código roda e a resposta faz o caminho de volta. Saber cada salto ajuda a dizer onde está a latência.']],
+take:['DNS → TCP → TLS → HTTP → LB/Ingress → thread do Tomcat → filtros → DispatcherServlet → controller.','Terminar TLS no LB não é autenticação; autenticação é nos filtros.','Cada salto é um lugar onde a latência pode estar.'],
+slip:['Pular TCP, TLS, LB e Tomcat na resposta.','Confundir terminação de TLS com autenticação.']},
+
+{id:'indice',name:'Índice composto',ses:'S02',spec:'000',
+scene:()=>{const R=(rows,v,o={})=>rows.map((t,k)=>txt(o.x||322,147+26*k,t,{v,hi:o.hi&&o.hi.includes(k)?v:null,bad:o.bad&&o.bad.includes(k)?v:null})).join('');
+return txt(20,30,"WHERE cliente_id = 42 AND status = 'PAGO'",{cls:'mono'})+txt(20,54,'ORDER BY criado_em DESC LIMIT 20',{cls:'mono'})+
+box(20,75,270,260,'EXPLAIN ANALYZE',{hi:'1-4'})+box(310,75,270,260,'Índice',{hi:'3,5'})+
+R(['pedidos: 50 mi linhas'],'0',{x:32})+
+R(['Seq Scan on pedidos','linhas lidas: 50 mi','tempo: 12 s'],'1',{x:32,bad:[0,2]})+
+R(['Index Scan (cliente_id)','Filter: status = PAGO','Sort: criado_em DESC','linhas lidas: 3.000'],'2',{x:32,bad:[2]})+
+R(['Index Scan (composto)','Limit 20','linhas lidas: 20','tempo: 0,3 ms'],'3,5',{x:32})+
+R(['Index Scan inteiro','ou Seq Scan','não dá para pular até 42'],'4',{x:32,bad:[0,2]})+
+R(['CREATE INDEX comum','trava escritas','com CONCURRENTLY:','não trava, mas demora'],'6',{x:32,bad:[1]})+
+txt(322,123,'nenhum',{v:'0-1',cls:'lbl'})+txt(322,123,'(cliente_id)',{v:'2',cls:'lbl'})+txt(322,123,'(cliente, status, data)',{v:'3,5',cls:'lbl'})+txt(322,123,'(data, cliente, status)',{v:'4',cls:'lbl'})+txt(322,123,'custo de cada índice',{v:'6',cls:'lbl'})+
+R(['41','42 → linha 88','42 → linha 1.203','42 → linha 17','… 3.000 do 42','43'],'2')+
+R(['41 · PAGO · 09/12','42 · CANC · 09/12','42 · PAGO · 09/12','42 · PAGO · 08/12','42 · PAGO · 07/12','42 · PEND · 09/12','43 · PAGO · 09/12'],'3,5',{hi:[2,3,4]})+
+R(['07/12 · 42 · PAGO','07/12 · 87 · PEND','07/12 · 13 · PAGO','08/12 · 42 · PAGO','08/12 · 5 · CANC','…','09/12 · 42 · PAGO'],'4',{bad:[0,3,6]})+
+R(['ocupa disco','encarece INSERT','encarece UPDATE','mais trabalho no vacuum'],'6')+
+tok('aqui','3:535,194|4:-|5:535,194|6:-')},
+steps:[
+['A query','Buscar os 20 pedidos pagos mais recentes do cliente 42 numa tabela de 50 milhões de linhas.'],
+['Sem índice: Seq Scan','O Postgres lê a tabela inteira e filtra. O <code>EXPLAIN ANALYZE</code> mostra Seq Scan e milhões de linhas lidas. O culpado não é o <code>SELECT *</code>, é a falta de índice.'],
+['Índice só em cliente_id','Acha rápido as 3.000 linhas do cliente, mas ainda filtra o status e ordena tudo em memória (Sort) para ficar com 20.'],
+['Índice composto na ordem certa','Com <code>(cliente_id, status, criado_em DESC)</code> as entradas do 42 PAGO ficam juntas e já ordenadas por data. O banco pula direto para lá e lê só 20. Sem Sort.'],
+['Mesmas colunas, ordem errada','Com <code>(criado_em, cliente_id, status)</code> as entradas do 42 ficam espalhadas pelas datas. Não dá para pular até elas, e o índice ajuda pouco.'],
+['A regra','Colunas de igualdade primeiro (<code>cliente_id</code>, <code>status</code>), a de ordenação ou intervalo por último (<code>criado_em</code>).'],
+['Criando em produção','<code>CREATE INDEX</code> comum trava as escritas na tabela. No Postgres, use <code>CREATE INDEX CONCURRENTLY</code>. E todo índice encarece INSERT e UPDATE e ocupa disco.']],
+take:['Leia o plano com EXPLAIN ANALYZE antes de opinar.','Índice composto: igualdade primeiro, ordenação por último.','Em produção: CREATE INDEX CONCURRENTLY; todo índice tem custo de escrita.'],
+slip:['Culpar o SELECT * pela lentidão.','Esquecer o status no índice e a ordem das colunas.','Não citar CONCURRENTLY.']},
+
+{id:'cache-caiu',name:'Cache fora do ar',ses:'S02 · S03',spec:'000',
+scene:()=>
+box(20,120,170,110,'Serviço',{bad:'1-2'})+
+txt(32,180,'threads presas',{v:'1',bad:'1'})+txt(32,180,'500 para todos',{v:'2',bad:'2'})+txt(32,180,'responde',{v:'3-5'})+txt(32,204,'mais lento',{v:'3',cls:'lbl'})+txt(32,204,'parte degradada',{v:'4',cls:'lbl'})+
+box(410,20,170,90,'Redis',{bad:'1-4'})+txt(422,90,'hit 95%',{v:'0'})+txt(422,90,'fora do ar',{v:'1-4',bad:'1-4'})+txt(422,90,'frio, enchendo',{v:'5'})+
+box(410,240,170,95,'Banco',{sub:'fonte da verdade',bad:'3'})+
+bar(422,306,146,[{v:'0-2',f:.08},{v:'3',f:1,bad:1},{v:'4',f:.5},{v:'5',f:.3}])+
+arr(190,150,406,70,'GET (hit)',{v:'0',dy:-12})+arr(190,150,406,70,'GET… esperando',{v:'1',bad:'1',dy:-12})+arr(190,150,406,70,'erro',{v:'2',bad:'2',dy:-12})+arr(190,150,406,70,'timeout 50 ms',{v:'4',dy:-12})+arr(190,150,406,70,'GET',{v:'5',dy:-12})+
+arr(190,200,406,285,'só no miss',{v:'0,5',dy:-12})+arr(190,200,406,285,'tudo',{v:'3',bad:'3',dy:-12})+arr(190,200,406,285,'com limite',{v:'4',dy:-12})+
+xm(565,35,{v:'1-4'})+
+note(20,300,'cache-aside',{v:'0'})+note(20,300,'sem timeout, a thread espera',{v:'1',bad:'1'})+note(20,300,'cache virou ponto de falha',{v:'2',bad:'2'})+note(20,300,'banco recebe 20× a carga',{v:'3',bad:'3'})+note(20,300,'timeout, breaker, limite',{v:'4'})+note(20,300,'repopula pelos misses',{v:'5'}),
+steps:[
+['Cache-aside','O serviço lê do Redis. No miss, lê do banco e grava no cache com TTL. O banco é a fonte da verdade; o Redis é derivado.'],
+['O Redis cai','Sem timeout curto no cliente Redis, cada requisição espera a conexão falhar. As threads do Tomcat ficam presas e se acumulam.'],
+['Ponto único de falha','Se o código trata erro do Redis como erro da requisição, o serviço inteiro cai junto com o cache.'],
+['Degradar: ler do banco','O certo é cair para o banco. Mas ele estava dimensionado para só 5% das leituras: recebe 20 vezes a carga e pode cair também.'],
+['Proteger o banco','Timeout curto no Redis (ex.: 50 ms), circuit breaker para nem tentar enquanto ele está fora, e limite de taxa no acesso ao banco. Parte das respostas sai degradada, mas o banco sobrevive.'],
+['O Redis volta frio','Não dá para “atualizar o cache” enquanto ele está fora. Ele volta vazio e se repopula pelos misses; cuidado com muitos misses da mesma chave ao mesmo tempo.']],
+take:['Cache não pode ser ponto único de falha: degrade para o banco.','Proteja o banco do pico: timeout curto, circuit breaker, limite de taxa.','O banco é a fonte da verdade; o Redis se reconstrói.'],
+slip:['Responder “atualizar o cache” com o Redis fora do ar.','Deixar o Redis como ponto único de falha no system design da sessão 02.']},
+
+{id:'outbox',name:'Dual write e outbox',ses:'S03',spec:'000',
+scene:()=>
+fr(12,150,316,194,'transação local',{v:'3-10'})+
+box(20,16,170,84,'Serviço',{sub:'de pedidos',bad:'1',hi:'4'})+
+box(215,16,170,84,'Relay',{sub:'lê o outbox',v:'5-',bad:'7',hi:'5,6,8'})+
+box(410,16,170,84,'Kafka',{sub:'tópico pedidos',hi:'0',bad:'2'})+
+box(20,160,300,176,'Postgres',{bad:'2'})+
+tbl(32,200,110,'pedidos',[{t:'#901',v:'1,4-'},{t:'#901 ✗',v:'2'}],{h:2})+
+tbl(152,200,158,'outbox',[{t:'e42 pendente',v:'4,5,7,8'},{t:'e42 enviado',v:'6,9,10'}],{v:'4-',h:2})+
+box(340,160,240,176,'Consumidor',{sub:'estoque',v:'9-'})+
+tbl(348,218,224,'eventos_processados',[{t:'e42 (chave única)',v:'9-'},{t:'efeito: estoque −1',v:'9-',i:1},{t:'e42 de novo: viola chave',v:'10',i:2,bad:'10'}],{v:'9-',h:3})+
+arr(105,100,105,156,'save',{v:'0-3',dx:-45,dy:4,bad:'2'})+
+arr(190,58,406,58,'send()',{v:'0-3',dy:-10,bad:'1'})+
+arr(165,100,165,196,'1 commit',{v:'4',dx:46,dy:-28})+
+arr(290,196,290,104,'lê pendentes',{v:'5-8',dx:58,dy:2})+
+arr(385,58,406,58,'',{v:'5-8'})+
+xm(298,58,{v:'1'})+xm(105,128,{v:'2'})+xm(362,40,{v:'7'})+
+note(300,135,'processo caiu: evento perdido',{v:'1',bad:'1',a:'middle'})+
+note(455,132,'commit falhou: evento fantasma',{v:'2',bad:'2',a:'middle'})+
+note(470,132,'fora da transação',{v:'3',bad:'3',a:'middle'})+
+note(470,132,'at-least-once',{v:'6',a:'middle'})+
+note(470,132,'duplicata no tópico',{v:'8',bad:'8',a:'middle'})+
+tok('#901','1:105,130|2:-')+
+tok('e42','0:-|2:470,82|3:-|5:330,82|6:470,82|9:520,195|10:-')+
+tok('e42','8:530,82|9:530,82|10:520,195',{dup:1}),
+steps:[
+['O problema: dual write','O serviço salva o pedido no Postgres e publica um evento no Kafka. São duas escritas em sistemas diferentes, sem uma transação comum entre elas.'],
+['Salvar, depois publicar','O pedido #901 foi gravado. O processo cai antes do <code>send()</code>. O banco tem o pedido, mas ninguém fica sabendo: o evento se perdeu.'],
+['Publicar, depois salvar','Agora o evento sai primeiro e o commit do banco falha. Os outros serviços reagem a um pedido que não existe: evento fantasma.'],
+['Por que @Transactional não resolve','A transação cobre só o banco. O Kafka fica fora dela: um rollback não “despublica” a mensagem, e o <code>send()</code> é assíncrono e pode falhar depois do commit.'],
+['Outbox: tudo numa transação local','Na mesma transação, o serviço grava o pedido e uma linha na tabela <code>outbox</code> com <code>event_id</code> e42, pendente. Um commit só: ou os dois existem, ou nenhum.'],
+['O relay lê o que está pendente','Depois do commit, um processo separado (relay) lê as linhas pendentes. O serviço não fala mais com o Kafka.'],
+['Publica, depois marca como enviado','O relay publica e42 e só então marca a linha como enviada. Garantia: se o pedido foi commitado, o evento sai pelo menos uma vez.'],
+['E se o relay cair aqui?','Outro cenário: o relay publica e42 e cai antes de marcar. O banco tem a linha, e ela continua pendente. Nada se perdeu.'],
+['Reinicia e publica de novo','Ao voltar, o relay vê e42 pendente e publica outra vez. Agora o tópico tem o mesmo evento duas vezes. O outbox não garante publicação única.'],
+['Consumidor idempotente','O consumidor grava o <code>event_id</code> numa tabela com chave única, na mesma transação do efeito (baixar estoque).'],
+['A duplicata não tem efeito','O segundo e42 viola a chave única: o consumidor só faz o ack, sem baixar o estoque de novo. At-least-once + consumidor idempotente = efeito exactly-once.']],
+take:['<b>Problema:</b> dual write. <b>Solução no publicador:</b> outbox na mesma transação local + relay.','<b>Garante:</b> at-least-once. <b>Não garante:</b> publicação única, tempo real, ordem global com vários relays, sincronizar Redis.','<b>No consumidor:</b> <code>event_id</code> com chave única na mesma transação do efeito.'],
+slip:['Colocar o outbox no lado do consumidor. Ele é do publicador.','Dizer que, se o relay cai antes de marcar, o banco fica sem registro. A linha está lá, pendente, e é publicada de novo.','Chamar o problema de “transactional outbox”. O problema é dual write.']}
+];
+
+const $=id=>document.getElementById(id);
+const svg=$('svg');let cur=T[0],i=0,timer=null;
+const inR=(spec,n)=>spec==null?false:String(spec).split(',').some(p=>{if(p==='*')return true;const m=p.split('-');if(m.length===1)return +m[0]===n;const a=m[0]===''?0:+m[0],b=m[1]===''?1e9:+m[1];return n>=a&&n<=b});
+const defs='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
+$('nav').innerHTML=T.map(t=>`<a href="#${t.id}" data-id="${t.id}">${t.name}<small>${t.ses}</small></a>`).join('');
+function load(id){cur=T.find(t=>t.id===id)||T[0];i=0;stop();svg.style.color='var(--ink)';svg.innerHTML=defs+cur.scene();svg.setAttribute('aria-label',cur.name);
+for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.dataset.id===cur.id);
+$('bar').innerHTML=cur.steps.map((_,k)=>`<i data-k="${k}" title="Passo ${k+1}"></i>`).join('');
+$('more').innerHTML=`<div class="box"><h3>Para levar para a entrevista</h3><ul>${cur.take.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="box err"><h3>Onde você tropeçou</h3><ul>${cur.slip.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+show(true)}
+function show(first){const n=i;
+for(const el of svg.querySelectorAll('[data-v]'))el.classList.toggle('off',!inR(el.dataset.v,n));
+for(const el of svg.querySelectorAll('[data-hi]'))el.classList.toggle('hi',inR(el.dataset.hi,n));
+for(const el of svg.querySelectorAll('[data-bad]'))el.classList.toggle('bad',inR(el.dataset.bad,n));
+for(const el of svg.querySelectorAll('[data-at]')){let pos=null;for(const kv of el.dataset.at.split('|')){const [k,v]=kv.split(':');if(+k<=n)pos=v}
+const hidden=!pos||pos==='-';const was=el.classList.contains('off')||first;
+if(!hidden){const t=`translate(${pos.replace(',',' ')})`;if(was){el.style.transition='none';el.setAttribute('transform',t);el.getBoundingClientRect();el.style.transition=''}else el.setAttribute('transform',t)}
+el.classList.toggle('off',hidden)}
+const [t,d]=cur.steps[n];$('st').textContent=t;$('sd').innerHTML=d;
+$('num').innerHTML=`${n+1}<span>/${cur.steps.length}</span>`;
+$('prev').disabled=n===0;$('next').disabled=n===cur.steps.length-1;
+for(const b of $('bar').children){const k=+b.dataset.k;b.className=k===n?'cur':k<n?'on':''}}
+function go(k){i=Math.max(0,Math.min(cur.steps.length-1,k));show(false)}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
+$('prev').onclick=()=>{stop();go(i-1)};$('next').onclick=()=>{stop();go(i+1)};
+$('bar').onclick=e=>{if(e.target.dataset.k!=null){stop();go(+e.target.dataset.k)}};
+$('play').onclick=()=>{if(timer){stop();return}if(i===cur.steps.length-1)go(0);$('play').textContent='Pausar';timer=setInterval(()=>{if(i>=cur.steps.length-1)stop();else go(i+1)},4500)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(i+1)}else if(e.key==='ArrowLeft'){stop();go(i-1)}});
+const route=()=>load(location.hash.slice(1));window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

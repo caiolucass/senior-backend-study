@@ -37,6 +37,7 @@ A constituição é a fonte maior: objetivo, critérios de sucesso, princípios,
 | "encerrar sessão" | `.claude/skills/encerrar-sessao/SKILL.md` |
 | "system design" | `.claude/skills/system-design/SKILL.md` |
 | "simulação" | `.claude/skills/simulacao-entrevista/SKILL.md` |
+| "animação" ou "vídeo" | `.claude/skills/gerar-animacoes/SKILL.md` |
 
 Ao ouvir um desses comandos, leia o SKILL.md correspondente e siga os passos.
 
@@ -56,6 +57,8 @@ Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
 - System design: `specs/019-system-design/casos/NN-caso.md`.
 - Simulações: `specs/020-simulacoes-entrevista/registros/NN-formato.md`.
 - Lacunas: `.specify/memory/lacunas.md`.
+- Animações: `site/animacoes/index.html` (um tema por objeto no array `T`); roadmap gerado em `site/roadmap/` por `tools/roadmap/gerar.py`.
+- Vídeos: `videos/NN-id.mp4`, fora do git.
 - PDF acumulado: `pdf/estudo-acumulado.pdf`, gerado a partir de todas as `specs/*/notas/` em ordem.
 
 ## Commits

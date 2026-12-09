@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap rumo ao sênior</title>
+<meta name="claude:search" content="Roadmap de estudo de backend em 19 semanas, da semana 0 (diagnóstico) à 18 (revisão final), com datas, tema de cada dia, status e quais temas já têm animação e vídeo. Inclui a trilha dos sábados com casos de system design e simulações de entrevista. Parece um quadro de horários de estação.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study plan, clear and dense
+   IDEA a station departure board: each week is a departure, each day a stop
+   PICTURE the 19-week strip at the top, filled up to today, with the current week marked
+   COLOUR white, black, signal red for "agora", blue for animations, one grey
+   TYPE Archivo wide 800 for numerals and titles, Archivo for text
+   LAYOUT title and strip on top, then one row per week: big number and dates left, days in the middle, media status right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff4d63);--blue:light-dark(#1f4fd6,#7c9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mut);max-width:64ch}
+.lede a,.media a{color:var(--blue);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;margin-top:24px}
+.strip a{display:block;text-decoration:none;color:var(--ink)}
+.strip i{display:block;height:46px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.strip .done i{background:var(--ink);border-color:var(--ink)}
+.strip .now i{background:var(--red);border-color:var(--red)}
+.strip .next i{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 7px);border-color:var(--ink)}
+.strip b{display:block;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--soft);border:1px solid var(--line)}
+.legend .d::before{background:var(--ink)}.legend .n::before{background:var(--red);border-color:var(--red)}.legend .x::before{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:22px}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs strong{display:block;font-stretch:112%;font-weight:800;font-size:34px;line-height:1.1;font-size:clamp(24px,6.5vw,34px)}
+.figs span{color:var(--mut);font-size:14px}
+h2{font-stretch:108%;font-weight:800;font-size:clamp(22px,3vw,28px);margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:8px 24px;padding:20px 0;border-top:1.5px solid var(--line);scroll-margin-top:12px}
+.wk.now{border-top:4px solid var(--red)}
+.wk .num{font-stretch:112%;font-weight:800;font-size:56px;line-height:.9;font-variant-numeric:tabular-nums}
+.wk .when{color:var(--mut);font-size:14px;white-space:nowrap;margin-top:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid var(--ink);margin-top:8px}
+.pill.concluida{background:var(--ink);color:var(--bg)}
+.pill.andamento{background:var(--red);border-color:var(--red);color:#fff}
+.pill.aprovada{border-style:dashed}
+.pill.nao{border-color:var(--line);color:var(--mut)}
+.wk h3{margin:0;font-size:20px;line-height:1.25;font-stretch:106%}
+.obj{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.days li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:8px;font-size:15px;padding:3px 0}
+.days li b{font-weight:700;color:var(--mut);white-space:nowrap}
+.days li.hol{color:var(--mut);text-decoration:line-through}
+.days li.hol b::after{content:"";}
+.media{font-size:14px}
+.media p{margin:0 0 6px}
+.media .tag{display:inline-block;font-weight:700;font-size:13px;padding:1px 7px;border-radius:4px;margin-right:4px}
+.tag.ok{background:var(--blue);color:#fff}
+.tag.plan{border:1.5px solid var(--line);color:var(--mut)}
+.media ul{margin:4px 0 0;padding-left:16px}
+.media li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.w{white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 40px;margin-top:8px}
+.area{border-top:3px solid var(--ink);padding-top:10px}
+.area h3{margin:0;font-size:20px;font-stretch:106%;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.area h3 small{font-size:14px;color:var(--mut);font-weight:500}
+.cov{display:flex;gap:3px;margin:8px 0 6px}
+.cov i{flex:1;height:10px;border-radius:2px}
+.k-visto{background:var(--blue)}.k-plan{background:var(--ink)}.k-parcial{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);border:1px solid var(--ink)}.k-fora{background:transparent;border:1.5px solid var(--red)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.items li>i{width:12px;height:12px;border-radius:2px;margin-top:5px}
+.items .wk2{white-space:nowrap;font-size:13px;font-weight:700;color:var(--mut);text-align:right}
+.items .nt{display:block;font-size:13px;color:var(--mut)}
+.items .nt.r{color:var(--red)}
+.items a{color:var(--blue);font-size:13px;font-weight:600;margin-right:8px}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 6px}
+.klegend span i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:820px){.wk{grid-template-columns:110px minmax(0,1fr)}.wk .media{grid-column:2}.wk .num{font-size:44px}}
+@media(max-width:600px){.wk{grid-template-columns:1fr}.wk .media{grid-column:auto}.strip{gap:2px}.strip i{height:34px}.strip b{font-size:11px}.wk .head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.wk .when,.pill{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Roadmap: 19 semanas até o nível sênior</h1>
+<p class="lede">Da semana 0 (diagnóstico) à 18 (revisão final), de seg a sex às 13:30. Cada tema estudado ganha uma <a href="../animacoes/">animação passo a passo</a> e um vídeo narrado; os próximos são gerados na preparação de cada semana.</p>
+<div class="strip" id="strip"></div>
+<div class="legend"><span class="d">concluída</span><span class="n">em andamento</span><span class="x">próxima, spec aprovada</span><span>a fazer</span></div>
+<div class="figs" id="figs"></div>
+</div></header>
+<main class="band" style="padding-top:8px"><div class="wrap">
+<h2>Mapa do system design</h2>
+<p class="sub">As 10 áreas do roadmap de referência, cada item ligado à semana do plano que o cobre.</p>
+<div class="klegend"><span><i class="k-visto"></i>já visto, com animação</span><span><i class="k-plan"></i>planejado</span><span><i class="k-parcial"></i>coberto em parte</span><span><i class="k-fora"></i>fora do plano</span></div>
+<div class="map" id="map"></div>
+<h2 style="margin-top:44px">Semana a semana</h2>
+<p class="sub">Datas calculadas a partir de seg 07/12/2026; feriados riscados.</p>
+<div id="weeks"></div>
+<div class="two" style="margin-top:36px">
+<section><h2>Sábados: system design</h2><p class="sub">A partir da semana 4. Os dois últimos casos são cronometrados.</p><table><thead><tr><th>Semana</th><th>Caso</th><th>Exercita</th></tr></thead><tbody id="sd"></tbody></table></section>
+<section><h2>Sábados: simulações por áudio</h2><p class="sub">No modo voz do app, em semanas alternadas.</p><table><thead><tr><th>Nº</th><th>Semana</th><th>Formato</th></tr></thead><tbody id="sim"></tbody></table></section>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">Gerado das specs do repositório senior-backend-study em 09/12/2026.</div></footer>
+<script>
+{
+const D=[{"n": "000", "tema": "Diagnóstico", "status": "concluída", "obj": "listar minhas lacunas e calibrar o plano", "dias": [["Seg", "01", "Autoavaliação por tema (0 a 5) e lacunas principais"], ["Ter", "02", "Perguntas de calibragem e ajuste do plano"], ["Qua", "03", "Reforço: transactional outbox"], ["Qui", "04", "Reforço: at-least-once, consumidor idempotente, SET NX EX e retry storm"], ["Sex", "05", "Reforço: histórias de 3 min (discordância técnica e incidente)"]]}, {"n": "001", "tema": "Fundamentos de redes e SO", "status": "spec aprovada", "obj": "explicar o caminho completo de uma requisição, do DNS até o controller do Spring, e dizer em que camada olhar quando ela fica lenta ou falha", "dias": [["Seg", "01", "O caminho da requisição e DNS"], ["Ter", "02", "TCP: handshake, RTT, congestionamento, TIME_WAIT e portas efêmeras"], ["Qua", "03", "TLS, mTLS e HTTP/1.1, HTTP/2, HTTP/3, connection pooling"], ["Qui", "04", "Do load balancer ao controller: Tomcat, threads, file descriptors e epoll"], ["Sex", "05", "Casos de falha, perguntas de entrevista e história comportamental 1"]]}, {"n": "002", "tema": "Concorrência em Java", "status": "não iniciada", "obj": "corrigir race conditions e justificar a ferramenta escolhida", "dias": [["Seg", "01", "Java Memory Model: visibilidade, happens-before e volatile"], ["Ter", "02", "synchronized, locks e atomics (CAS)"], ["Qua", "03", "java.util.concurrent: coleções concorrentes, filas e executors"], ["Qui", "04", "CompletableFuture, composição assíncrona e dimensionamento de pools"], ["Sex", "05", "Casos de falha e perguntas de entrevista: deadlock, pool saturado com fila ilimitada, contador perdido"]]}, {"n": "003", "tema": "JVM, GC e virtual threads", "status": "não iniciada", "obj": "decidir quando usar virtual threads e diagnosticar pausas de GC", "dias": [["Seg", "01", "Memória da JVM, JIT e warm-up"], ["Ter", "02", "Coletores (G1, ZGC, Parallel) e leitura de logs de GC"], ["Qua", "03", "Diagnóstico: JFR, jcmd, heap dump e memory leak"], ["Qui", "04", "Virtual threads: modelo, pinning e uso no Spring"], ["Sex", "05", "Casos de falha e perguntas de entrevista: pausas longas de GC, leak, OOMKilled em contêiner"]]}, {"n": "004", "tema": "Banco de dados I: modelagem, índices, planos de execução", "status": "não iniciada", "obj": "otimizar uma query lenta com `EXPLAIN ANALYZE`", "dias": [["Seg", "01", "Modelagem relacional, normalização e desnormalização"], ["Ter", "02", "Índices: B-tree, compostos, cobertura e parciais"], ["Qua", "03", "EXPLAIN ANALYZE, estatísticas e algoritmos de join"], ["Qui", "04", "JPA/Hibernate: N+1, fetch e paginação keyset"], ["Sex", "05", "Casos de falha e perguntas de entrevista: índice ignorado, N+1 em produção, paginação profunda"]]}, {"n": "005", "tema": "Banco de dados II: transações, isolamento, replicação, sharding, NoSQL", "status": "não iniciada", "obj": "escolher o banco e o isolamento certos para um caso", "dias": [["Seg", "01", "Transações, níveis de isolamento e anomalias"], ["Ter", "02", "MVCC e locks otimista e pessimista"], ["Qua", "03", "Replicação e lag de réplica"], ["Qui", "04", "Particionamento, sharding e modelos NoSQL"], ["Sex", "05", "Casos de falha e perguntas de entrevista: venda dupla, leitura desatualizada em réplica, hot partition"]]}, {"n": "006", "tema": "Cache e latência", "status": "não iniciada", "obj": "projetar uma estratégia de cache e falar de p95/p99", "dias": [["Seg", "01", "Latência, percentis e orçamento de latência"], ["Ter", "02", "Padrões de cache e invalidação"], ["Qua", "03", "Redis: estruturas, eviction, persistência e cluster"], ["Qui", "04", "Stampede, hot key e cache em vários níveis"], ["Sex", "05", "Casos de falha e perguntas de entrevista: Redis fora derrubando o banco, dado velho, hot key"]]}, {"n": "007", "tema": "Load balancing, proxies e escala horizontal", "status": "não iniciada", "obj": "desenhar um serviço stateless escalável, com health checks", "dias": [["Seg", "01", "Escala vertical e horizontal e estimativa de capacidade"], ["Ter", "02", "Load balancers L4 e L7, algoritmos e consistent hashing"], ["Qua", "03", "Proxies reversos e API gateway"], ["Qui", "04", "Health checks, estado e sessões"], ["Sex", "05", "Casos de falha e perguntas de entrevista: deep health check derrubando a frota, sticky session desbalanceando, instância zumbi"]]}, {"n": "008", "tema": "Comunicação entre serviços: REST, gRPC, filas, Kafka/SQS", "status": "não iniciada", "obj": "escolher entre síncrono e assíncrono e justificar", "dias": [["Seg", "01", "REST: design, versionamento e erros"], ["Ter", "02", "gRPC e Protobuf"], ["Qua", "03", "Filas vs logs: SQS e Kafka"], ["Qui", "04", "Padrões event-driven, coreografia vs orquestração e evolução de schema"], ["Sex", "05", "Casos de falha e perguntas de entrevista: consumer lag crescendo, eventos fora de ordem, breaking change em contrato"]]}, {"n": "009", "tema": "Timeouts, retry, backoff, jitter, circuit breaker", "status": "não iniciada", "obj": "configurar resiliência sem causar efeito cascata", "dias": [["Seg", "01", "Timeouts e propagação de deadline"], ["Ter", "02", "Retry, backoff exponencial, jitter e retry budget"], ["Qua", "03", "Circuit breaker e bulkhead"], ["Qui", "04", "Rate limiting, load shedding, fallback e Resilience4j"], ["Sex", "05", "Casos de falha e perguntas de entrevista: retry storm, pool esgotado por dependência lenta, falha em cascata"]]}, {"n": "010", "tema": "Idempotência e entrega de mensagens", "status": "não iniciada", "obj": "garantir que uma operação não execute duas vezes", "dias": [["Seg", "01", "Garantias de entrega: at-most-once, at-least-once, exactly-once"], ["Ter", "02", "Idempotência em APIs e chaves de idempotência"], ["Qua", "03", "Consumidores idempotentes e deduplicação"], ["Qui", "04", "DLQ, poison messages, ordem e exactly-once no Kafka"], ["Sex", "05", "Casos de falha e perguntas de entrevista: cobrança dupla, poison message travando a partição, reprocessamento duplicado"]]}, {"n": "011", "tema": "Consistência distribuída: CAP, sagas, transactional outbox, CDC", "status": "não iniciada", "obj": "evitar dual write e compensar falhas", "dias": [["Seg", "01", "CAP, PACELC e modelos de consistência"], ["Ter", "02", "Consenso (Raft) em alto nível"], ["Qua", "03", "Dual write, transactional outbox e CDC"], ["Qui", "04", "Sagas, compensação e 2PC"], ["Sex", "05", "Casos de falha e perguntas de entrevista: evento publicado sem commit, saga sem compensação, split brain"]]}, {"n": "012", "tema": "Observabilidade: logs, métricas, tracing, SLO", "status": "não iniciada", "obj": "montar dashboards e investigar um incidente simulado", "dias": [["Seg", "01", "Logs estruturados e correlação"], ["Ter", "02", "Métricas: RED, USE, golden signals e histogramas"], ["Qua", "03", "Tracing distribuído com OpenTelemetry"], ["Qui", "04", "SLI, SLO, error budget e alertas por burn rate"], ["Sex", "05", "Casos de falha e perguntas de entrevista: incidente simulado do alerta ao postmortem"]]}, {"n": "013", "tema": "Cloud I (AWS): rede, compute, storage, filas, IAM", "status": "não iniciada", "obj": "desenhar uma arquitetura multi-AZ com segurança básica", "dias": [["Seg", "01", "VPC, subnets, roteamento e security groups"], ["Ter", "02", "Compute: EC2, ECS/Fargate e Lambda"], ["Qua", "03", "Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB"], ["Qui", "04", "SQS, SNS, EventBridge e IAM"], ["Sex", "05", "Casos de falha e perguntas de entrevista: AZ fora do ar, bucket público, credencial vazada, NAT como gargalo"]]}, {"n": "014", "tema": "Cloud II: Kubernetes, autoscaling, deploy seguro, custos", "status": "não iniciada", "obj": "explicar deploy com rollback e HPA", "dias": [["Seg", "01", "Pods, Deployments, Services e Ingress"], ["Ter", "02", "Requests, limits, QoS e probes"], ["Qua", "03", "HPA e cluster autoscaler"], ["Qui", "04", "Estratégias de deploy, rollback e custos"], ["Sex", "05", "Casos de falha e perguntas de entrevista: CrashLoopBackOff, CPU throttling, rollout quebrado, readiness errada"]]}, {"n": "015", "tema": "Segurança e performance de aplicações", "status": "não iniciada", "obj": "revisar um serviço contra OWASP e achar um gargalo", "dias": [["Seg", "01", "OWASP Top 10 e API Security Top 10"], ["Ter", "02", "OAuth2, OIDC, JWT e gestão de segredos"], ["Qua", "03", "Profiling com JFR, async-profiler e flame graphs"], ["Qui", "04", "Testes de carga e leitura de resultados"], ["Sex", "05", "Casos de falha e perguntas de entrevista: IDOR, JWT sem validação de assinatura, gargalo em serialização"]]}, {"n": "016", "tema": "Arquitetura de código e decisões técnicas", "status": "não iniciada", "obj": "documentar uma decisão com alternativas e consequências", "dias": [["Seg", "01", "Arquitetura hexagonal e clean architecture"], ["Ter", "02", "DDD leve: bounded contexts, agregados e linguagem ubíqua"], ["Qua", "03", "Monólito modular vs microsserviços"], ["Qui", "04", "ADRs, RFCs e dívida técnica"], ["Sex", "05", "Casos de falha e perguntas de entrevista: monólito distribuído, decisão sem registro revertida, agregado grande demais"]]}, {"n": "017", "tema": "Comportamental e liderança técnica", "status": "não iniciada", "obj": "ter 6 histórias estruturadas e falar de mentoria e influência", "dias": [["Seg", "01", "Método STAR e inventário de histórias"], ["Ter", "02", "Histórias de conflito e de falha"], ["Qua", "03", "Histórias de impacto e de decisão técnica difícil"], ["Qui", "04", "Liderança sem autoridade, mentoria e influência"], ["Sex", "05", "Simulação comportamental completa e ajustes nas histórias"]]}, {"n": "018", "tema": "Revisão final e simulados", "status": "não iniciada", "obj": "fechar lacunas com 3 entrevistas completas", "dias": [["Seg", "01", "Revisão das lacunas prioritárias"], ["Ter", "02", "Simulação técnica e revisão do que travou"], ["Qua", "03", "Simulação de system design e revisão do que travou"], ["Qui", "04", "Simulação comportamental e revisão do que travou"], ["Sex", "05", "Autoavaliação final contra os critérios de sucesso"]]}, {"n": "019", "tema": "System design (sábados, a partir da semana 4)", "status": "não iniciada", "obj": "", "dias": [["Semana 4", "01 — Encurtador de URL", "004 (índices), 006 (cache)"], ["Semana 5", "02 — Rate limiter distribuído", "006 (Redis), 007 (balanceamento)"], ["Semana 6", "03 — Sistema de notificações", "008 (filas), 009 (retry)"], ["Semana 7", "04 — Fila de jobs / scheduler", "005 (locks), 010 (idempotência)"], ["Semana 8", "05 — Feed / timeline", "005 (sharding), 006 (cache)"], ["Semana 9", "06 — Chat em tempo real", "001 (conexões), 008 (pub/sub)"], ["Semana 10", "07 — Processamento de pagamentos (45 min, sem consulta)", "010 (idempotência), 011 (sagas, outbox)"], ["Semana 11", "08 — Upload e processamento de arquivos grandes (45 min, sem consulta)", "013 (S3), 008 (eventos)"]]}, {"n": "020", "tema": "Simulações de entrevista por áudio (sábados)", "status": "não iniciada", "obj": "", "dias": [["01", "Semana 1", "Técnica"], ["02", "Semana 3", "Técnica"], ["03", "Semana 5", "Comportamental"], ["04", "Semana 7", "Técnica"], ["05", "Semana 9", "System design"], ["06", "Semana 10", "Técnica"], ["07", "Semana 11", "Comportamental"], ["08", "Semana 12", "System design"], ["09", "Semana 13", "Técnica"], ["10", "Semana 14", "System design"], ["11", "Semana 15", "Técnica"], ["12", "Semana 16", "Comportamental"], ["13", "Semana 17", "Técnica"], ["14", "Semana 18", "System design"]]}];
+const ANIM='../animacoes/';
+const MEDIA={"000": ["redis-nx", "hot-key", "replica-lenta", "retry", "entrega", "navegador", "indice", "cache-caiu", "outbox"]};
+const AREAS=[
+{"a":"Fundamentos","en":"Foundations","i":[
+ ["Escalabilidade, disponibilidade e confiabilidade","007,013","",""],
+ ["Latência vs. throughput","006,003","",""],
+ ["CAP, PACELC e trade-offs","011","",""],
+ ["Estimativa de capacidade (back-of-the-envelope)","007","","Drill diário pausado a seu pedido"],
+ ["Requisitos funcionais vs. não funcionais","019","","Treinado no início de cada caso de sábado"]]},
+{"a":"Redes e APIs","en":"Networking & APIs","i":[
+ ["DNS, TCP/UDP, HTTP/TLS","001","navegador",""],
+ ["REST, GraphQL e gRPC","008","","GraphQL fora do plano"],
+ ["API Gateway","007","",""],
+ ["WebSockets, SSE e long polling","019:9","","Só no caso de chat (sábado, semana 9)"],
+ ["Autenticação e autorização (JWT, OAuth, sessões)","015,007","",""]]},
+{"a":"Tráfego e entrega","en":"Traffic & Delivery","i":[
+ ["Load balancing L4 vs. L7","007,001","replica-lenta",""],
+ ["Proxy reverso","007","",""],
+ ["CDN e edge","006","","Só como nível de cache"],
+ ["Rate limiting","009,019:5","",""],
+ ["Consistent hashing","007","",""]]},
+{"a":"Bancos e armazenamento","en":"Databases & Storage","i":[
+ ["SQL vs. NoSQL","005","",""],
+ ["Modelagem e índices","004","indice",""],
+ ["Replicação","005","",""],
+ ["Sharding e particionamento","005","hot-key",""],
+ ["Transações e isolamento","005","",""],
+ ["Object e blob storage","013,019:11","",""]]},
+{"a":"Cache","en":"Caching","i":[
+ ["Onde cachear (cliente, CDN, app, banco)","006","",""],
+ ["Estratégias (aside, through, around, write-back)","006","cache-caiu",""],
+ ["Eviction e TTL","006","redis-nx",""],
+ ["Invalidação","006","",""],
+ ["Padrões de Redis e Memcached","006","redis-nx,hot-key","Memcached só em comparação"]]},
+{"a":"Sistemas distribuídos","en":"Distributed Systems","i":[
+ ["Modelos de consistência","011","",""],
+ ["Quórum e eleição de líder","005,011","","Quórum só citado em replicação leaderless"],
+ ["Consenso (intuição de Raft e Paxos)","011","",""],
+ ["Transações distribuídas (2PC, sagas)","011","outbox",""],
+ ["Idempotência, retries e deduplicação","010,009","entrega,retry",""]]},
+{"a":"Mensageria e assíncrono","en":"Messaging & Async","i":[
+ ["Filas vs. pub/sub","008","",""],
+ ["Semânticas de entrega (at-most, at-least, exactly-once)","010","entrega",""],
+ ["Kafka e event streams","008","",""],
+ ["Backpressure e dead letters","010,009","","Backpressure só como load shedding"],
+ ["Arquitetura orientada a eventos","008","outbox",""]]},
+{"a":"Padrões de arquitetura","en":"Architecture Patterns","i":[
+ ["Monólito vs. microsserviços","016","",""],
+ ["Service discovery","014","","Só via Services do Kubernetes"],
+ ["Circuit breaker, timeout e bulkhead","009","retry",""],
+ ["CQRS e event sourcing","","","Fora do plano"],
+ ["Multi-região e active-active","013","","Só multi-AZ vs. multi-região"]]},
+{"a":"Confiabilidade e produção","en":"Reliability & Production","i":[
+ ["Observabilidade (logs, métricas, traces)","012","",""],
+ ["SLI, SLO e error budget","012","",""],
+ ["Modos de falha e degradação graciosa","009","cache-caiu,replica-lenta",""],
+ ["CI/CD, rollout e rollback","014","",""],
+ ["Segurança, segredos e menor privilégio","015,013","",""]]},
+{"a":"Designs clássicos","en":"Classic Designs","i":[
+ ["Encurtador de URL","019:4","",""],
+ ["Rate limiter","019:5","",""],
+ ["Chat e mensagens","019:9","",""],
+ ["News feed","019:8","",""],
+ ["Notificações","019:6","",""],
+ ["Armazenamento de arquivos (Dropbox)","019:11","",""],
+ ["Streaming de vídeo","","","Fora do plano"],
+ ["Busca e web crawler","","","Fora do plano"],
+ ["Pagamentos e ride-hailing","019:10","","Só pagamentos"]]}
+]
+;
+const NAMES={"redis-nx": "Atomicidade no Redis", "hot-key": "Cluster e hot key", "replica-lenta": "Réplica lenta vs. morta", "retry": "Retry em cascata e circuit breaker", "entrega": "At-most-once vs. at-least-once", "navegador": "Do navegador ao controller", "indice": "Índice composto", "cache-caiu": "Cache fora do ar", "outbox": "Dual write e outbox"};
+const HOL={'2026-12-25':'Natal','2027-01-01':'Confraternização','2027-02-08':'Carnaval','2027-02-09':'Carnaval','2027-03-26':'Sexta-feira Santa','2027-04-21':'Tiradentes'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'$1');
+const day0=new Date(2026,11,7);
+const at=(w,k)=>{const d=new Date(day0);d.setDate(d.getDate()+7*w+k);return d};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const br=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const cls=s=>s==='concluída'?'concluida':s==='em andamento'?'andamento':s==='spec aprovada'?'aprovada':'nao';
+const weeks=D.filter(x=>+x.n<=18);
+const today=new Date();today.setHours(0,0,0,0);
+const nowW=Math.max(0,Math.min(18,Math.floor((today-day0)/864e5/7)));
+const state=(x,w)=>x.status==='concluída'?'done':w===nowW&&x.status!=='concluída'?'now':x.status==='spec aprovada'?'next':'';
+document.getElementById('strip').innerHTML=weeks.map((x,w)=>`<a href="#s${x.n}" class="${w===nowW&&x.status==='concluída'?'done':state(x,w)}" title="Semana ${w}: ${esc(x.tema)}"><i></i><b>${w}</b></a>`).join('');
+const done=weeks.filter(x=>x.status==='concluída').length;
+const nAnim=Object.keys(NAMES).length;
+const last=at(18,4);
+const renderFigs=()=>document.getElementById('figs').innerHTML=[[`${done} de 19`,'semanas concluídas'],[`${weeks.length*5}`,'sessões de 1h30 no plano'],[`${nAnim}`,'temas com animação e vídeo'],[`${cnt.parcial+cnt.fora}`,'itens do mapa fora ou em parte'],[br(last)+'/2027','última sessão (semana 18)']].map(f=>`<div><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+
+const wkOf=c=>{if(!c)return '';return c.split(',').map(x=>{const [n,w]=x.split(':');if(n==='019')return w?`sáb ${w}`:'sábados';if(n==='020')return 'simulação';return `sem ${+n}`}).join(' · ')};
+const kind=it=>{if(it[2])return 'visto';if(!it[1])return 'fora';if(it[3]&&!/^(Drill|Treinado)/.test(it[3]))return 'parcial';return 'plan'};
+const cnt={visto:0,plan:0,parcial:0,fora:0};
+document.getElementById('map').innerHTML=AREAS.map((a,k)=>{const ks=a.i.map(kind);ks.forEach(x=>cnt[x]++);
+ return `<section class="area"><h3>${String(k+1).padStart(2,'0')} ${esc(a.a)} <small>${esc(a.en)}</small></h3><div class="cov">${ks.map(x=>`<i class="k-${x}"></i>`).join('')}</div><ul class="items">${a.i.map((it,j)=>{const ids=it[2]?it[2].split(','):[];
+ return `<li><i class="k-${ks[j]}"></i><span>${esc(it[0])}${ids.length?`<span class="nt">${ids.map(i=>`<a href="${ANIM}#${i}">${esc(NAMES[i]||i)}</a>`).join('')}</span>`:''}${it[3]?`<span class="nt ${ks[j]==='fora'||ks[j]==='parcial'?'r':''}">${esc(it[3])}</span>`:''}</span><span class="wk2">${wkOf(it[1])}</span></li>`}).join('')}</ul></section>`}).join('');
+renderFigs();
+const dayIx={Seg:0,Ter:1,Qua:2,Qui:3,Sex:4};
+document.getElementById('weeks').innerHTML=weeks.map((x,w)=>{
+ const m=MEDIA[x.n];
+ const days=x.dias.map(r=>{const k=dayIx[r[0]]??0;const d=at(w,k);const h=HOL[iso(d)];return `<li class="${h?'hol':''}"><b>${r[0]} ${br(d)}</b><span>${md(r[2])}${h?` · ${h}`:''}</span></li>`}).join('');
+ let media;
+ if(m&&m.length){const ids=m;media=`<p><span class="tag ok">${ids.length} animações</span><span class="tag ok">${ids.length} vídeos</span></p><ul>${ids.map(i=>`<li><a href="${ANIM}#${i}">${NAMES[i]}</a></li>`).join('')}</ul>`}
+ else media=`<p><span class="tag plan">animações e vídeos</span></p><p>Gerados ao preparar a semana, um por tema do dia.</p>`;
+ return `<article class="wk ${w===nowW&&x.status!=='concluída'?'now':''}" id="s${x.n}"><div class="head"><div class="num">${w}</div><div class="when">${br(at(w,0))} a ${br(at(w,4))}</div><span class="pill ${cls(x.status)}">${esc(x.status)}</span></div><div><h3>${esc(x.tema)}</h3><p class="obj">Meta: ${md(x.obj)}.</p><ul class="days">${days}</ul></div><div class="media">${media}</div></article>`}).join('');
+const sd=D.find(x=>x.n==='019'),sim=D.find(x=>x.n==='020');
+document.getElementById('sd').innerHTML=sd.dias.map(r=>{const w=+r[0].replace(/\D/g,'');return `<tr><td class="w">${esc(r[0])}<br><small>${br(at(w,5))}</small></td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`}).join('');
+document.getElementById('sim').innerHTML=sim.dias.map(r=>{const w=+r[1].replace(/\D/g,'');return `<tr><td class="w">${esc(r[0])}</td><td class="w">${esc(r[1])} · ${br(at(w,5))}</td><td>${md(r[2])}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>
