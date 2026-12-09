@@ -3,6 +3,8 @@
 Precisa de Node com `playwright`, Chrome, ffmpeg, Python e piper com a voz `pt-br-edresson-low`
 (release v0.0.2 de `rhasspy/piper` no GitHub). Variáveis: `CHROME`, `PIPER`, `PIPER_MODEL`.
 
+A narração atual em `site/animacoes/audio/` foi gerada com ElevenLabs (voz Evian, modelo `eleven_multilingual_v2`); o Piper continua como alternativa offline.
+
 ```
 # 1. narração por passo (usada pela página e pelos vídeos)
 node tools/video/passos.mjs site/animacoes/index.html /tmp/passos.json
