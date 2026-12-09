@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap rumo ao sênior</title>
+<meta name="claude:search" content="Roadmap de estudo de backend em 19 semanas, da semana 0 (diagnóstico) à 18 (revisão final), com datas, tema de cada dia, status e quais temas já têm animação e vídeo. Inclui a trilha dos sábados com casos de system design e simulações de entrevista. Parece um quadro de horários de estação.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study plan, clear and dense
+   IDEA a station departure board: each week is a departure, each day a stop
+   PICTURE the 19-week strip at the top, filled up to today, with the current week marked
+   COLOUR white, black, signal red for "agora", blue for animations, one grey
+   TYPE Archivo wide 800 for numerals and titles, Archivo for text
+   LAYOUT title and strip on top, then one row per week: big number and dates left, days in the middle, media status right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff4d63);--blue:light-dark(#1f4fd6,#7c9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mut);max-width:64ch}
+.lede a,.media a{color:var(--blue);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;margin-top:24px}
+.strip a{display:block;text-decoration:none;color:var(--ink)}
+.strip i{display:block;height:46px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.strip .done i{background:var(--ink);border-color:var(--ink)}
+.strip .now i{background:var(--red);border-color:var(--red)}
+.strip .next i{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 7px);border-color:var(--ink)}
+.strip b{display:block;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--soft);border:1px solid var(--line)}
+.legend .d::before{background:var(--ink)}.legend .n::before{background:var(--red);border-color:var(--red)}.legend .x::before{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:22px}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs strong{display:block;font-stretch:112%;font-weight:800;font-size:34px;line-height:1.1;font-size:clamp(24px,6.5vw,34px)}
+.figs span{color:var(--mut);font-size:14px}
+h2{font-stretch:108%;font-weight:800;font-size:clamp(22px,3vw,28px);margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:8px 24px;padding:20px 0;border-top:1.5px solid var(--line);scroll-margin-top:12px}
+.wk.now{border-top:4px solid var(--red)}
+.wk .num{font-stretch:112%;font-weight:800;font-size:56px;line-height:.9;font-variant-numeric:tabular-nums}
+.wk .when{color:var(--mut);font-size:14px;white-space:nowrap;margin-top:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid var(--ink);margin-top:8px}
+.pill.concluida{background:var(--ink);color:var(--bg)}
+.pill.andamento{background:var(--red);border-color:var(--red);color:#fff}
+.pill.aprovada{border-style:dashed}
+.pill.nao{border-color:var(--line);color:var(--mut)}
+.wk h3{margin:0;font-size:20px;line-height:1.25;font-stretch:106%}
+.obj{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.days li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:8px;font-size:15px;padding:3px 0}
+.days li b{font-weight:700;color:var(--mut);white-space:nowrap}
+.days li.hol{color:var(--mut);text-decoration:line-through}
+.days li.hol b::after{content:"";}
+.media{font-size:14px}
+.media p{margin:0 0 6px}
+.media .tag{display:inline-block;font-weight:700;font-size:13px;padding:1px 7px;border-radius:4px;margin-right:4px}
+.tag.ok{background:var(--blue);color:#fff}
+.tag.plan{border:1.5px solid var(--line);color:var(--mut)}
+.media ul{margin:4px 0 0;padding-left:16px}
+.media li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.w{white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 40px;margin-top:8px}
+.area{border-top:3px solid var(--ink);padding-top:10px}
+.area h3{margin:0;font-size:20px;font-stretch:106%;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.area h3 small{font-size:14px;color:var(--mut);font-weight:500}
+.cov{display:flex;gap:3px;margin:8px 0 6px}
+.cov i{flex:1;height:10px;border-radius:2px}
+.k-visto{background:var(--blue)}.k-plan{background:var(--ink)}.k-parcial{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);border:1px solid var(--ink)}.k-fora{background:transparent;border:1.5px solid var(--red)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.items li>i{width:12px;height:12px;border-radius:2px;margin-top:5px}
+.items .wk2{white-space:nowrap;font-size:13px;font-weight:700;color:var(--mut);text-align:right}
+.items .nt{display:block;font-size:13px;color:var(--mut)}
+.items .nt.r{color:var(--red)}
+.items a{color:var(--blue);font-size:13px;font-weight:600;margin-right:8px}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 6px}
+.klegend span i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:820px){.wk{grid-template-columns:110px minmax(0,1fr)}.wk .media{grid-column:2}.wk .num{font-size:44px}}
+@media(max-width:600px){.wk{grid-template-columns:1fr}.wk .media{grid-column:auto}.strip{gap:2px}.strip i{height:34px}.strip b{font-size:11px}.wk .head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.wk .when,.pill{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Roadmap: 19 semanas até o nível sênior</h1>
+<p class="lede">Da semana 0 (diagnóstico) à 18 (revisão final), de seg a sex às 13:30. Cada tema estudado ganha uma <a href="__ANIM__">animação passo a passo</a> e um vídeo narrado; os próximos são gerados na preparação de cada semana.</p>
+<div class="strip" id="strip"></div>
+<div class="legend"><span class="d">concluída</span><span class="n">em andamento</span><span class="x">próxima, spec aprovada</span><span>a fazer</span></div>
+<div class="figs" id="figs"></div>
+</div></header>
+<main class="band" style="padding-top:8px"><div class="wrap">
+<h2>Mapa do system design</h2>
+<p class="sub">As 10 áreas do roadmap de referência, cada item ligado à semana do plano que o cobre.</p>
+<div class="klegend"><span><i class="k-visto"></i>já visto, com animação</span><span><i class="k-plan"></i>planejado</span><span><i class="k-parcial"></i>coberto em parte</span><span><i class="k-fora"></i>fora do plano</span></div>
+<div class="map" id="map"></div>
+<h2 style="margin-top:44px">Semana a semana</h2>
+<p class="sub">Datas calculadas a partir de seg 07/12/2026; feriados riscados.</p>
+<div id="weeks"></div>
+<div class="two" style="margin-top:36px">
+<section><h2>Sábados: system design</h2><p class="sub">A partir da semana 4. Os dois últimos casos são cronometrados.</p><table><thead><tr><th>Semana</th><th>Caso</th><th>Exercita</th></tr></thead><tbody id="sd"></tbody></table></section>
+<section><h2>Sábados: simulações por áudio</h2><p class="sub">No modo voz do app, em semanas alternadas.</p><table><thead><tr><th>Nº</th><th>Semana</th><th>Formato</th></tr></thead><tbody id="sim"></tbody></table></section>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">Gerado das specs do repositório senior-backend-study em __HOJE__.</div></footer>
+<script>
+{
+const D=__DATA__;
+const ANIM='__ANIM__';
+const MEDIA=__MEDIA__;
+const AREAS=__AREAS__;
+const NAMES=__NAMES__;
+const HOL={'2026-12-25':'Natal','2027-01-01':'Confraternização','2027-02-08':'Carnaval','2027-02-09':'Carnaval','2027-03-26':'Sexta-feira Santa','2027-04-21':'Tiradentes'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'$1');
+const day0=new Date(2026,11,7);
+const at=(w,k)=>{const d=new Date(day0);d.setDate(d.getDate()+7*w+k);return d};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const br=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const cls=s=>s==='concluída'?'concluida':s==='em andamento'?'andamento':s==='spec aprovada'?'aprovada':'nao';
+const weeks=D.filter(x=>+x.n<=18);
+const today=new Date();today.setHours(0,0,0,0);
+const nowW=Math.max(0,Math.min(18,Math.floor((today-day0)/864e5/7)));
+const state=(x,w)=>x.status==='concluída'?'done':w===nowW&&x.status!=='concluída'?'now':x.status==='spec aprovada'?'next':'';
+document.getElementById('strip').innerHTML=weeks.map((x,w)=>`<a href="#s${x.n}" class="${w===nowW&&x.status==='concluída'?'done':state(x,w)}" title="Semana ${w}: ${esc(x.tema)}"><i></i><b>${w}</b></a>`).join('');
+const done=weeks.filter(x=>x.status==='concluída').length;
+const nAnim=Object.keys(NAMES).length;
+const last=at(18,4);
+const renderFigs=()=>document.getElementById('figs').innerHTML=[[`${done} de 19`,'semanas concluídas'],[`${weeks.length*5}`,'sessões de 1h30 no plano'],[`${nAnim}`,'temas com animação e vídeo'],[`${cnt.parcial+cnt.fora}`,'itens do mapa fora ou em parte'],[br(last)+'/2027','última sessão (semana 18)']].map(f=>`<div><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+
+const wkOf=c=>{if(!c)return '';return c.split(',').map(x=>{const [n,w]=x.split(':');if(n==='019')return w?`sáb ${w}`:'sábados';if(n==='020')return 'simulação';return `sem ${+n}`}).join(' · ')};
+const kind=it=>{if(it[2])return 'visto';if(!it[1])return 'fora';if(it[3]&&!/^(Drill|Treinado)/.test(it[3]))return 'parcial';return 'plan'};
+const cnt={visto:0,plan:0,parcial:0,fora:0};
+document.getElementById('map').innerHTML=AREAS.map((a,k)=>{const ks=a.i.map(kind);ks.forEach(x=>cnt[x]++);
+ return `<section class="area"><h3>${String(k+1).padStart(2,'0')} ${esc(a.a)} <small>${esc(a.en)}</small></h3><div class="cov">${ks.map(x=>`<i class="k-${x}"></i>`).join('')}</div><ul class="items">${a.i.map((it,j)=>{const ids=it[2]?it[2].split(','):[];
+ return `<li><i class="k-${ks[j]}"></i><span>${esc(it[0])}${ids.length?`<span class="nt">${ids.map(i=>`<a href="${ANIM}#${i}">${esc(NAMES[i]||i)}</a>`).join('')}</span>`:''}${it[3]?`<span class="nt ${ks[j]==='fora'||ks[j]==='parcial'?'r':''}">${esc(it[3])}</span>`:''}</span><span class="wk2">${wkOf(it[1])}</span></li>`}).join('')}</ul></section>`}).join('');
+renderFigs();
+const dayIx={Seg:0,Ter:1,Qua:2,Qui:3,Sex:4};
+document.getElementById('weeks').innerHTML=weeks.map((x,w)=>{
+ const m=MEDIA[x.n];
+ const days=x.dias.map(r=>{const k=dayIx[r[0]]??0;const d=at(w,k);const h=HOL[iso(d)];return `<li class="${h?'hol':''}"><b>${r[0]} ${br(d)}</b><span>${md(r[2])}${h?` · ${h}`:''}</span></li>`}).join('');
+ let media;
+ if(m&&m.length){const ids=m;media=`<p><span class="tag ok">${ids.length} animações</span><span class="tag ok">${ids.length} vídeos</span></p><ul>${ids.map(i=>`<li><a href="${ANIM}#${i}">${NAMES[i]}</a></li>`).join('')}</ul>`}
+ else media=`<p><span class="tag plan">animações e vídeos</span></p><p>Gerados ao preparar a semana, um por tema do dia.</p>`;
+ return `<article class="wk ${w===nowW&&x.status!=='concluída'?'now':''}" id="s${x.n}"><div class="head"><div class="num">${w}</div><div class="when">${br(at(w,0))} a ${br(at(w,4))}</div><span class="pill ${cls(x.status)}">${esc(x.status)}</span></div><div><h3>${esc(x.tema)}</h3><p class="obj">Meta: ${md(x.obj)}.</p><ul class="days">${days}</ul></div><div class="media">${media}</div></article>`}).join('');
+const sd=D.find(x=>x.n==='019'),sim=D.find(x=>x.n==='020');
+document.getElementById('sd').innerHTML=sd.dias.map(r=>{const w=+r[0].replace(/\D/g,'');return `<tr><td class="w">${esc(r[0])}<br><small>${br(at(w,5))}</small></td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`}).join('');
+document.getElementById('sim').innerHTML=sim.dias.map(r=>{const w=+r[1].replace(/\D/g,'');return `<tr><td class="w">${esc(r[0])}</td><td class="w">${esc(r[1])} · ${br(at(w,5))}</td><td>${md(r[2])}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

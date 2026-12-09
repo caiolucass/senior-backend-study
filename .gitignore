@@ -25,3 +25,6 @@ __pycache__/
 .env.*
 *.pem
 *.key
+
+# vídeos narrados (gerados, grandes)
+videos/
