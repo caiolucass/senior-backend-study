@@ -38,7 +38,13 @@ senior-backend-study/
 │   ├── 019-system-design/       spec.md, plan.md, tasks.md, casos/
 │   └── 020-simulacoes-entrevista/  spec.md, plan.md, tasks.md, registros/
 ├── site/                        site navegável do plano (node site/build.mjs)
-├── .claude/skills/              preparar-semana, iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
+│   ├── animacoes/               animação passo a passo de cada tema estudado
+│   └── roadmap/                 roadmap de system design (gerado por tools/roadmap/gerar.py)
+├── tools/
+│   ├── roadmap/                 areas.json (10 áreas × semanas) e o gerador do roadmap
+│   └── video/                   captura e narração dos vídeos MP4
+├── .claude/skills/              preparar-semana, iniciar-sessao, encerrar-sessao, gerar-animacoes, system-design, simulacao-entrevista
+├── videos/                      MP4 narrados de cada tema (fora do git)
 └── pdf/
     └── estudo-acumulado.pdf     tudo o que já foi estudado, sempre atualizado
 ```
@@ -47,12 +53,20 @@ senior-backend-study/
 
 O plano também existe como site navegável em [`site/`](site/README.md): trilha por semana, sessões com tarefas, agenda com datas e feriados, perguntas de entrevista, notas e quizzes. Abra `site/index.html` ou rode `node site/build.mjs` para atualizar.
 
+## Animações, vídeos e roadmap
+
+- **Animações** ([`site/animacoes/`](site/animacoes/index.html)): cada tema estudado vira uma animação passo a passo, mostrando o mecanismo, onde ele quebra em produção, a resposta de entrevista e onde eu errei. São criadas ao preparar a semana e ajustadas ao encerrar cada sessão.
+- **Vídeos** (`videos/`, fora do git): MP4 narrado em português, gerado a partir de cada animação por `tools/video/`. Veja [tools/video/README.md](tools/video/README.md).
+- **Roadmap** ([`site/roadmap/`](site/roadmap/index.html)): as 10 áreas de system design (fundamentos, redes e APIs, tráfego, bancos, cache, sistemas distribuídos, mensageria, padrões de arquitetura, confiabilidade e designs clássicos), cada item ligado à semana que o cobre e à animação, quando existe. Gerado a partir de `tools/roadmap/areas.json`.
+
+O procedimento está na skill `gerar-animacoes` (diga "animação" ou "vídeo").
+
 ## Workflow com IA
 
 - `AGENTS.md`: contexto em formato aberto, lido por Codex, Cursor e outros agentes.
 - `CLAUDE.md`: o mesmo contexto para o Claude Code.
 - `.specify/memory/constitution.md` → `specs/NNN/spec.md` → `plan.md` → `tasks.md`: a ordem em que a IA lê antes de cada sessão.
-- `.claude/skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
+- `.claude/skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design", "simulação" ou "animação" e a skill correspondente é seguida.
 
 As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as reconhece sozinho, inclusive como comandos (`/iniciar-sessao`, `/encerrar-sessao`…); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
 
