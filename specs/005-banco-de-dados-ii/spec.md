@@ -18,6 +18,7 @@ Dinheiro cobrado duas vezes, estoque negativo e leituras desatualizadas vêm de 
 - Replicação: líder-seguidor, multi-líder, leaderless; lag de réplica e read-your-writes
 - Particionamento e sharding: escolha de chave, hot partitions, rebalanceamento
 - NoSQL: chave-valor, documento, colunar (DynamoDB, MongoDB, Cassandra) e quando usar
+- Quórum (W + R > N) e eleição de líder: como a replicação decide quem escreve e quando a leitura é consistente
 
 ## Fora do escopo
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animações de estudo</title>
-<meta name="claude:search" content="Animações didáticas de backend, passo a passo: diagramas que se montam etapa por etapa para explicar mecanismos como dual write, transactional outbox, consumidor idempotente e Redis. Cada tema tem um palco com o desenho, texto curto por passo, botões de avançar e reproduzir, e um resumo para entrevista. Parece um slideshow animado de system design.">
+<meta name="claude:search" content="Animações didáticas de backend, passo a passo e narradas em português: diagramas que se montam etapa por etapa para explicar mecanismos como dual write, transactional outbox, consumidor idempotente e Redis. Cada tema tem um palco com o desenho, texto curto por passo, botões de avançar e reproduzir, e um resumo para entrevista. Parece um slideshow animado de system design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -56,9 +56,23 @@ button:not(:disabled):hover{filter:brightness(.92)}
 footer{color:var(--mut);font-size:14px}
 /* svg */
 svg text{font-family:Archivo,system-ui,sans-serif;fill:var(--ink)}
-.node rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.node .t{font-weight:700;font-size:20px}
+.node .bd{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.node .sh{fill:light-dark(#d9dce3,#000);stroke:none}
+.node .bn{fill:light-dark(#eef1f7,#1d2230);stroke:none}
+.node .hl{stroke:light-dark(#fff,#2b3242);stroke-width:2}
+.node .ic{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node .icf{fill:var(--blue);stroke:none}
+.node .t{font-weight:700;font-size:18px}
 .node .s{font-size:15px;fill:var(--mut)}
+.hi .bn{fill:color-mix(in srgb,var(--blue) 16%,var(--card))}
+.bad .bn{fill:color-mix(in srgb,var(--red) 16%,var(--card))}
+.bad .ic{stroke:var(--red)}.bad .icf{fill:var(--red)}
+.grid{fill:url(#dots)}
+.ar line{stroke-width:2.5;stroke-linecap:round}
+.ar.draw line{animation:draw .7s ease-out both}
+@keyframes draw{from{stroke-dashoffset:300;stroke-dasharray:300}to{stroke-dashoffset:0;stroke-dasharray:300}}
+.tok .ts{fill:rgba(0,0,0,.18)}
+.tok .tf{fill:none;stroke:#fff;stroke-width:1.5;opacity:.85}
 .tb rect.h{fill:var(--soft);stroke:var(--line)}
 .tb rect.b{fill:none;stroke:var(--line)}
 .tb .n{font-size:14px;font-weight:700;fill:var(--mut)}
@@ -93,21 +107,41 @@ text.hi{fill:var(--blue);font-weight:700}
 [data-v],[data-at]{transition:opacity .45s}
 .tok{transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .4s}
 .off{opacity:0;pointer-events:none}
-.hi rect{stroke:var(--blue)!important;stroke-width:3.5!important}
+.hi rect.bd,.cell.hi rect,.seg.hi rect{stroke:var(--blue)!important;stroke-width:3!important}
 .hi line,.hi path{stroke:var(--blue)!important}
 .hi text.t,.hi>text{fill:var(--blue)}
-.bad rect{stroke:var(--red)!important;stroke-width:3.5!important}
+.bad rect.bd,.seg.bad rect{stroke:var(--red)!important;stroke-width:3!important}
 .bad line,.bad path{stroke:var(--red)!important;stroke-dasharray:6 5}
 .bad text,.note.bad{fill:var(--red)!important}
 .ok text{fill:var(--blue)}
-@media(prefers-reduced-motion:reduce){[data-v],[data-at],.tok{transition:none!important}}
+.steprow{grid-template-columns:auto minmax(0,1fr) minmax(0,460px)!important}
+.code{margin:0;border:1.5px solid var(--ink);border-radius:8px;background:light-dark(#fbfbfd,#101216);overflow:hidden;box-shadow:4px 5px 0 light-dark(#d9dce3,#000)}
+.code figcaption{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut);background:light-dark(#eef1f7,#1d2230)}
+.code figcaption i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.code pre{margin:0;padding:8px 0;overflow-x:auto;font:13.5px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+.code .ln{display:block;padding:0 12px 0 10px;border-left:3px solid transparent;white-space:pre;transition:background .4s,border-color .4s,opacity .4s;opacity:.55}
+.code .ln.hl{background:color-mix(in srgb,var(--blue) 14%,transparent);border-left-color:var(--blue);opacity:1}
+.code .cm{color:var(--mut);font-style:italic}.code .an{color:var(--blue);font-weight:700}.code .st{color:light-dark(#b0003a,#ff8aa0)}.code .kw{font-weight:700}
+.hi .bd{animation:pulse 1.1s ease-out 1}
+@keyframes pulse{0%{stroke-width:6}100%{stroke-width:3}}
+@media(max-width:900px){.steprow{grid-template-columns:auto minmax(0,1fr)!important}.code{grid-column:1/-1}}
+@media(max-width:600px){.steprow{grid-template-columns:1fr!important}}
+@media(min-width:1000px){
+main>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:0 28px;align-items:start}
+main .stage{grid-column:1;grid-row:1}
+main .ctl{grid-column:1;grid-row:2}
+main .steprow{grid-column:2;grid-row:1/3;margin-top:14px;grid-template-columns:1fr!important}
+main .steprow .num{font-size:52px}
+main .more{grid-column:1/-1}
+.code pre{max-height:330px}}
+@media(prefers-reduced-motion:reduce){.hi .bd{animation:none}[data-v],[data-at],.tok{transition:none!important}.ar.draw line{animation:none}}
 @media(max-width:600px){.band{padding-inline:12px}.steprow{grid-template-columns:1fr}.num{font-size:40px}.stage{margin-inline:-4px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <h1>Mecanismos, passo a passo</h1>
-<p class="lede">Uma animação por tema estudado. Avance com o botão, as setas do teclado ou deixe reproduzir. Os temas seguem a ordem das sessões da semana 0.</p>
+<p class="lede">Uma animação por tema estudado. Avance com o botão ou as setas do teclado; cada passo tem narração. Em “Reproduzir com narração” a aula anda sozinha. Os temas seguem a ordem das sessões da semana 0.</p>
 <nav id="nav" aria-label="Temas"></nav>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
@@ -115,10 +149,12 @@ text.hi{fill:var(--blue);font-weight:700}
 <div class="steprow">
 <div class="num" id="num">1<span>/1</span></div>
 <div><h2 id="st"></h2><p class="txt" id="sd"></p></div>
+<figure class="code" id="code"><figcaption id="ch"></figcaption><pre id="cp"></pre></figure>
 </div>
 <div class="ctl">
 <button id="prev">Anterior</button>
-<button id="play">Reproduzir</button>
+<button id="play">Reproduzir com narração</button>
+<button id="snd" aria-pressed="true">Som ligado</button>
 <button id="next" class="pri">Próximo</button>
 <div class="bar" id="bar"></div>
 </div>
@@ -128,10 +164,30 @@ text.hi{fill:var(--blue);font-weight:700}
 <script>
 {
 const A=o=>{let s='';for(const k of ['v','hi','bad'])if(o&&o[k]!=null)s+=` data-${k}="${o[k]}"`;return s};
-const box=(x,y,w,h,t,o={})=>`<g class="node"${A(o)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="t" x="${x+12}" y="${y+27}">${t}</text>${o.sub?`<text class="s" x="${x+12}" y="${y+47}">${o.sub}</text>`:''}</g>`;
+const ICON={
+svc:(x,y)=>`<rect class="ic" x="${x}" y="${y+2}" width="22" height="8" rx="2"/><rect class="ic" x="${x}" y="${y+13}" width="22" height="8" rx="2"/><circle class="icf" cx="${x+17}" cy="${y+6}" r="1.6"/><circle class="icf" cx="${x+17}" cy="${y+17}" r="1.6"/>`,
+db:(x,y)=>`<ellipse class="ic" cx="${x+11}" cy="${y+4}" rx="10" ry="3.5"/><path class="ic" d="M${x+1},${y+4} v14 a10,3.5 0 0 0 20,0 v-14 M${x+1},${y+11} a10,3.5 0 0 0 20,0"/>`,
+queue:(x,y)=>[0,6,12,18].map(d=>`<rect class="${d<18?'icf':'ic'}" x="${x+d}" y="${y+5}" width="4.5" height="14" rx="1"/>`).join(''),
+cache:(x,y)=>`<path class="ic" d="M${x+11},${y+1} l10,5 l-10,5 l-10,-5 z M${x+1},${y+11} l10,5 l10,-5 M${x+1},${y+16} l10,5 l10,-5"/>`,
+lb:(x,y)=>`<path class="ic" d="M${x+1},${y+12} h7 M${x+8},${y+12} L${x+20},${y+3} M${x+8},${y+12} H${x+20} M${x+8},${y+12} L${x+20},${y+21}"/><circle class="icf" cx="${x+8}" cy="${y+12}" r="2.5"/>`,
+browser:(x,y)=>`<rect class="ic" x="${x}" y="${y+2}" width="22" height="19" rx="3"/><path class="ic" d="M${x},${y+8} h22"/><circle class="icf" cx="${x+4}" cy="${y+5}" r="1.2"/><circle class="icf" cx="${x+8}" cy="${y+5}" r="1.2"/>`,
+pod:(x,y)=>`<path class="ic" d="M${x+11},${y+1} l9.5,5.5 v11 l-9.5,5.5 l-9.5,-5.5 v-11 z"/><circle class="icf" cx="${x+11}" cy="${y+12}" r="3"/>`,
+relay:(x,y)=>`<path class="ic" d="M${x+3},${y+12} a8,8 0 0 1 14,-5.5 M${x+19},${y+12} a8,8 0 0 1 -14,5.5"/><path class="icf" d="M${x+18},${y+2} l1,6 l-6,-1 z M${x+4},${y+22} l-1,-6 l6,1 z"/>`,
+gear:(x,y)=>`<circle class="ic" cx="${x+11}" cy="${y+12}" r="4"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line class="ic" x1="${(x+11+7*Math.cos(r)).toFixed(1)}" y1="${(y+12+7*Math.sin(r)).toFixed(1)}" x2="${(x+11+10*Math.cos(r)).toFixed(1)}" y2="${(y+12+10*Math.sin(r)).toFixed(1)}"/>`}).join('')}`,
+breaker:(x,y)=>`<circle class="icf" cx="${x+3}" cy="${y+16}" r="2.5"/><circle class="icf" cx="${x+19}" cy="${y+16}" r="2.5"/><path class="ic" d="M${x+3},${y+16} L${x+16},${y+6}"/>`,
+globe:(x,y)=>`<circle class="ic" cx="${x+11}" cy="${y+12}" r="10"/><path class="ic" d="M${x+1},${y+12} h20 M${x+11},${y+2} a5,10 0 0 0 0,20 a5,10 0 0 0 0,-20"/>`,
+link:(x,y)=>`<rect class="ic" x="${x}" y="${y+8}" width="12" height="8" rx="4"/><rect class="ic" x="${x+10}" y="${y+8}" width="12" height="8" rx="4"/>`,
+lock:(x,y)=>`<rect class="ic" x="${x+3}" y="${y+10}" width="16" height="12" rx="2"/><path class="ic" d="M${x+7},${y+10} v-4 a4,4 0 0 1 8,0 v4"/><circle class="icf" cx="${x+11}" cy="${y+16}" r="1.8"/>`,
+filter:(x,y)=>`<path class="ic" d="M${x+1},${y+3} h20 l-8,9 v8 l-4,2 v-10 z"/>`,
+doc:(x,y)=>`<path class="ic" d="M${x+3},${y+1} h11 l5,5 v16 h-16 z M${x+7},${y+11} h8 M${x+7},${y+15} h8 M${x+7},${y+19} h5"/>`,
+code:(x,y)=>`<path class="ic" d="M${x+7},${y+5} l-6,7 l6,7 M${x+15},${y+5} l6,7 l-6,7"/>`,
+apps:(x,y)=>[0,1,2,3].map(k=>`<rect class="${k===3?'ic':'icf'}" x="${x+1+(k%2)*11}" y="${y+2+Math.floor(k/2)*11}" width="9" height="9" rx="2"/>`).join('')};
+const KIND=[[/Postgres|Banco/,'db'],[/Índice/,'db'],[/EXPLAIN/,'doc'],[/Kafka|Partição/,'queue'],[/Redis|Nó \d/,'cache'],[/LB/,'lb'],[/Navegador/,'browser'],[/Pod/,'pod'],[/Relay/,'relay'],[/Consumidor/,'gear'],[/Breaker/,'breaker'],[/DNS/,'globe'],[/TCP/,'link'],[/TLS/,'lock'],[/Filtros/,'filter'],[/Controller|Dispatcher/,'code'],[/Apps/,'apps']];
+const kindOf=t=>(KIND.find(k=>k[0].test(t))||[0,'svc'])[1];
+const box=(x,y,w,h,t,o={})=>{const k=o.k||kindOf(t),bh=h<=100?30:36;return `<g class="node"${A(o)}><rect class="sh" x="${x+4}" y="${y+5}" width="${w}" height="${h}" rx="8"/><rect class="bd" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><path class="bn" d="M${x+1},${y+bh} V${y+8} a7,7 0 0 1 7,-7 H${x+w-8} a7,7 0 0 1 7,7 V${y+bh} z"/><line class="hl" x1="${x+8}" y1="${y+2.5}" x2="${x+w-8}" y2="${y+2.5}"/>${ICON[k](x+9,y+(bh-24)/2+1)}<text class="t" x="${x+40}" y="${y+bh/2+6}">${t}</text>${o.sub?`<text class="s" x="${x+12}" y="${y+bh+19}">${o.sub}</text>`:''}</g>`};
 const tbl=(x,y,w,n,rows,o={})=>`<g class="tb"${A(o)}><rect class="h" x="${x}" y="${y}" width="${w}" height="24"/><text class="n" x="${x+8}" y="${y+17}">${n}</text><rect class="b" x="${x}" y="${y+24}" width="${w}" height="${(o.h||3)*26+8}"/>${rows.map(r=>`<text class="r"${A(r)} x="${x+8}" y="${y+48+(r.i||0)*26}">${r.t}</text>`).join('')}</g>`;
-const arr=(x1,y1,x2,y2,l,o={})=>{const mx=(x1+x2)/2+(o.dx||0),my=(y1+y2)/2+(o.dy||-8);return `<g class="ar"${A(o)}><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>${l?`<text x="${mx}" y="${my}" text-anchor="middle">${l}</text>`:''}</g>`};
-const tok=(l,at,o={})=>`<g class="tok${o.dup?' dup':''}" data-at="${at}"><rect x="-26" y="-14" width="52" height="28" rx="14"/><text text-anchor="middle" y="5">${l}</text></g>`;
+const arr=(x1,y1,x2,y2,l,o={})=>{const mx=(x1+x2)/2+(o.dx||0),my=(y1+y2)/2+(o.dy||-8);return `<g class="ar"${A(o)}><line pathLength="300" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>${l?`<text x="${mx}" y="${my}" text-anchor="middle">${l}</text>`:''}</g>`};
+const tok=(l,at,o={})=>`<g class="tok${o.dup?' dup':''}" data-at="${at}"><rect class="ts" x="-24" y="-10" width="52" height="28" rx="14"/><rect x="-26" y="-14" width="52" height="28" rx="14"/><rect class="tf" x="-22" y="-10" width="44" height="20" rx="10"/><text text-anchor="middle" y="5">${l}</text></g>`;
 const note=(x,y,t,o={})=>`<text class="note${o.bad?' bad':''}"${A(o)} x="${x}" y="${y}" text-anchor="${o.a||'start'}">${t}</text>`;
 const fr=(x,y,w,h,l,o={})=>`<g class="fr"${A(o)}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+10}" y="${y-7}">${l}</text></g>`;
 const xm=(x,y,o={})=>`<g${A(o)}><line class="xm" x1="${x-12}" y1="${y-12}" x2="${x+12}" y2="${y+12}"/><line class="xm" x1="${x+12}" y1="${y-12}" x2="${x-12}" y2="${y+12}"/></g>`;
@@ -139,7 +195,24 @@ const txt=(x,y,t,o={})=>`<text class="r ${o.cls||''}"${A(o)} x="${x}" y="${y}" t
 const bar=(x,y,w,L)=>`<g class="br"><rect class="bg" x="${x}" y="${y}" width="${w}" height="12" rx="2"/>${L.map(l=>`<rect class="fl${l.bad?' red':''}" data-v="${l.v}" x="${x}" y="${y}" width="${Math.round(w*l.f)}" height="12" rx="2"/>`).join('')}</g>`;
 
 const T=[
-{id:'redis-nx',name:'Atomicidade no Redis',ses:'S01',spec:'000',
+{id:'redis-nx',name:'Atomicidade no Redis',ses:'S01',spec:'000',code:{a:`// check-then-act: corrida entre pods
+String s = redis.opsForValue().get(key);
+if (s == null) {
+  redis.opsForValue().set(key, podId);
+}`,b:`// SET key v NX EX 30: atômico
+Boolean criou = redis.opsForValue()
+    .setIfAbsent(key, podId,
+                 Duration.ofSeconds(30));
+if (Boolean.TRUE.equals(criou)) {
+  // só um pod chega aqui
+}`,c:`// dois comandos: janela entre eles
+redis.opsForValue().setIfAbsent(key, podId);
+// pod cai aqui: chave sem TTL
+redis.expire(key, Duration.ofSeconds(30));`,d:`// mesmo slot: hash tag {77}
+String dados = "sess:{77}:dados";
+String lemb  = "sess:{77}:lembretes";
+redis.execute(script,
+    List.of(dados, lemb), podId);`},cm:['a:2-3','a:4-5','a:1','b:2-4','b:5-7','c:2','c:3-4','d:2-5'],
 scene:()=>
 box(20,20,170,80,'Pod A',{sub:'instância 1',bad:'2,6',hi:'3,5'})+
 box(20,250,170,80,'Pod B',{sub:'instância 2',hi:'4'})+
@@ -173,7 +246,24 @@ steps:[
 take:['<code>SET key v NX EX ttl</code>: cria só se não existir e já com TTL, num comando.','Ler e depois escrever (check-then-act) é corrida entre instâncias, mesmo com afinidade.','Várias chaves numa operação atômica no cluster: hash tag <code>{id}</code> para cair no mesmo slot.'],
 slip:['Tratar afinidade de pod (“só quem criou atualiza”) como atomicidade.','Não citar que SETNX + EXPIRE deixa a chave sem TTL se o processo cair entre os dois.']},
 
-{id:'hot-key',name:'Cluster e hot key',ses:'S01',spec:'000',
+{id:'hot-key',name:'Cluster e hot key',ses:'S01',spec:'000',code:{a:`// toda leitura vai para o mesmo nó
+Promo p = redis.opsForValue()
+    .get("promo:bf");`,b:`Cache<String, Promo> local = Caffeine
+    .newBuilder()
+    .maximumSize(10_000)
+    .expireAfterWrite(Duration.ofSeconds(5))
+    .build();
+
+Promo p = local.get("promo:bf",
+    k -> redis.opsForValue().get(k));`,c:`// N cópias espalham por slots
+int n = ThreadLocalRandom.current()
+    .nextInt(1, 4);
+Promo p = redis.opsForValue()
+    .get("promo:bf:" + n);`,d:`// Lettuce: ler das réplicas
+LettuceClientConfiguration cfg =
+  LettuceClientConfiguration.builder()
+    .readFrom(ReadFrom.REPLICA_PREFERRED)
+    .build();`},cm:['a:1-3','a:2-3','a:2-3','a:1','b:1-8','d:3-5','c:2-5'],
 scene:()=>
 box(20,120,150,110,'Apps',{sub:'leituras'})+txt(32,206,'+ cache local',{v:'4-',cls:'ok'})+
 box(330,15,250,95,'Nó 1',{sub:'slots 0–5460'})+
@@ -203,7 +293,19 @@ steps:[
 take:['Cluster é sharding: capacidade e disponibilidade, não leitura mais rápida.','Contra hot key: cache local, réplica de leitura ou dividir a chave.','Antes de pedir cluster, mostre o número que justifica.'],
 slip:['Propor cluster para resolver hot key.','Justificar cluster com 10 mil sessões por dia, que dá perto de 0,1 por segundo.']},
 
-{id:'replica-lenta',name:'Réplica lenta vs. morta',ses:'S01',spec:'000',
+{id:'replica-lenta',name:'Réplica lenta vs. morta',ses:'S01',spec:'000',code:{a:`// timeout curto por chamada
+webClient.get().uri("/pedidos/{id}", id)
+  .retrieve()
+  .bodyToMono(Pedido.class)
+  .timeout(Duration.ofMillis(200))
+  .retryWhen(Retry.max(1)); // outra réplica`,b:`# application.yml
+management:
+  endpoint.health.probes.enabled: true
+# a lenta continua respondendo UP`,c:`# Envoy / service mesh
+lb_policy: LEAST_REQUEST
+outlier_detection:
+  consecutive_5xx: 5
+  base_ejection_time: 30s`},cm:['a:2-4','b:1-3','b:4','b:4','c:2','c:3-5','a:5-6'],
 scene:()=>
 box(20,125,140,100,'LB')+txt(32,180,'round robin',{v:'0-3'})+txt(32,180,'least',{v:'4-',cls:'ok'})+txt(32,202,'outstanding',{v:'4-',cls:'ok'})+
 box(360,15,220,95,'Réplica 1')+txt(372,88,'40 ms')+
@@ -233,7 +335,27 @@ steps:[
 take:['Morta sai pelo health check; lenta continua no pool e estoura a cauda.','Mitigar: least outstanding requests, outlier detection, timeout curto com retry em outra réplica.','Olhe p99 por réplica, não a média.'],
 slip:['Não perceber que a réplica lenta continua recebendo tráfego.','Responder com escala horizontal quando o problema é uma instância lenta.']},
 
-{id:'retry',name:'Retry em cascata e circuit breaker',ses:'S01',spec:'000',
+{id:'retry',name:'Retry em cascata e circuit breaker',ses:'S01',spec:'000',code:{a:`# ruim: retry imediato, sem pausa
+resilience4j.retry.instances.b:
+  max-attempts: 4
+  wait-duration: 0
+# + read timeout de 5 s no cliente`,b:`@CircuitBreaker(name = "b",
+    fallbackMethod = "doCache")
+@Retry(name = "b")
+public Saldo consultar(String id) {
+  return clienteB.saldo(id);
+}
+Saldo doCache(String id, Throwable t) {
+  return cache.ultimo(id);
+}`,c:`resilience4j.circuitbreaker.instances.b:
+  failure-rate-threshold: 50
+  wait-duration-in-open-state: 10s
+  permitted-number-of-calls-in-half-open-state: 3`,d:`RetryConfig cfg = RetryConfig.custom()
+  .maxAttempts(3)
+  .intervalFunction(IntervalFunction
+    .ofExponentialRandomBackoff(
+      Duration.ofMillis(100), 2.0, 0.5))
+  .build();`},cm:['a:1-4','a:5','a:2-3','a:2-3','b:1-2,7-9','c:3-4','d:1-6'],
 scene:()=>
 box(20,20,170,90,'Serviço A',{sub:'quem chama',hi:'4-6'})+
 box(410,20,170,90,'Serviço B',{sub:'sobrecarregado',bad:'0-3'})+
@@ -257,7 +379,23 @@ steps:[
 take:['Timeout × (1 + retries) é o tempo máximo preso. Retries multiplicam a carga a cada camada.','Circuit breaker fica em quem chama: A se protege de B.','Retry só com backoff exponencial, jitter, budget e operação idempotente.'],
 slip:['Colocar o circuit breaker no lado errado (em B).','Não citar a amplificação de carga causada pelos retries.']},
 
-{id:'entrega',name:'At-most-once vs. at-least-once',ses:'S01 · S03',spec:'000',
+{id:'entrega',name:'At-most-once vs. at-least-once',ses:'S01 · S03',spec:'000',code:{a:`// at-most-once: commit antes (ack manual)
+@KafkaListener(topics = "pedidos")
+void on(Pedido p, Acknowledgment ack) {
+  ack.acknowledge();   // offset vai a 8
+  estoque.baixar(p);   // cai aqui: perdeu
+}`,b:`// at-least-once: commit depois
+@KafkaListener(topics = "pedidos")
+void on(Pedido p, Acknowledgment ack) {
+  estoque.baixar(p);   // cai aqui: repete
+  ack.acknowledge();
+}`,c:`@Transactional
+void on(Evento e) {
+  if (processados.inserirSeNovo(e.id()) == 0)
+    return;            // duplicata: só ack
+  estoque.baixar(e.pedido());
+}
+// INSERT ... ON CONFLICT DO NOTHING`},cm:['b:2-3','a:4-5','b:4','b:4-5','c:1-5'],
 scene:()=>
 box(20,20,560,112,'Partição')+
 [5,6,7,8,9,10].map(o=>`<g class="cell"${o===7?' data-hi="0-4"':''}><rect x="${230+58*(o-5)}" y="40" width="54" height="40" rx="3"/><text x="${257+58*(o-5)}" y="66" text-anchor="middle">${o}</text></g>`).join('')+
@@ -280,7 +418,32 @@ steps:[
 take:['At-most-once: commit antes de processar. Pode perder, nunca duplica.','At-least-once: processa antes do commit. Nunca perde, pode duplicar.','Entrega exactly-once não existe; efeito exactly-once sim, com idempotência.'],
 slip:['Trocar a definição de at-most-once no quiz.','Não explicar por que o consumidor recebe de novo: caiu antes de commitar o offset.']},
 
-{id:'navegador',name:'Do navegador ao controller',ses:'S02',spec:'000',
+{id:'navegador',name:'Do navegador ao controller',ses:'S02',spec:'000',code:{d:`// cache de DNS da JVM (segundos)
+Security.setProperty(
+  "networkaddress.cache.ttl", "30");
+// reaproveita conexões (keep-alive)
+HttpClient http = HttpClient.newHttpClient();`,a:`server:
+  forward-headers-strategy: framework
+  tomcat:
+    threads.max: 200
+    max-connections: 8192
+    accept-count: 100`,b:`@Bean
+SecurityFilterChain api(HttpSecurity http)
+    throws Exception {
+  return http
+    .authorizeHttpRequests(a -> a
+      .anyRequest().authenticated())
+    .oauth2ResourceServer(o -> o.jwt(
+      Customizer.withDefaults()))
+    .build();
+}`,c:`@RestController
+@RequestMapping("/pedidos")
+class PedidoController {
+  @GetMapping("/{id}")
+  Pedido buscar(@PathVariable long id) {
+    return service.buscar(id);
+  }
+}`},cm:['c:2,4','d:1-3','d:4-5','d:4-5','a:1-2','a:3-6','b:1-10','c:1-4','c:5-6'],
 scene:()=>{const S=[['Navegador','GET /pedidos/42',0,0],['DNS','nome → IP',1,0],['TCP','SYN, SYN-ACK, ACK',2,0],['TLS','handshake + cert.',2,1],['LB / Ingress','termina o TLS',1,1],['Tomcat','thread do pool',0,1],['Filtros','Spring Security',0,2],['Dispatcher','DispatcherServlet',1,2],['Controller','@RestController',2,2]];
 return S.map((s,k)=>box(20+195*s[2],20+120*s[3],170,74,s[0],{sub:s[1],hi:String(k)})).join('')+
 arr(190,57,211,57,'')+arr(385,57,406,57,'')+arr(495,94,495,136,'')+arr(410,177,389,177,'')+arr(215,177,194,177,'')+arr(105,214,105,256,'')+arr(190,297,211,297,'')+arr(385,297,406,297,'')+
@@ -298,7 +461,20 @@ steps:[
 take:['DNS → TCP → TLS → HTTP → LB/Ingress → thread do Tomcat → filtros → DispatcherServlet → controller.','Terminar TLS no LB não é autenticação; autenticação é nos filtros.','Cada salto é um lugar onde a latência pode estar.'],
 slip:['Pular TCP, TLS, LB e Tomcat na resposta.','Confundir terminação de TLS com autenticação.']},
 
-{id:'indice',name:'Índice composto',ses:'S02',spec:'000',
+{id:'indice',name:'Índice composto',ses:'S02',spec:'000',code:{a:`@Query("""
+  select p from Pedido p
+  where p.clienteId = :c and p.status = :s
+  order by p.criadoEm desc""")
+List<Pedido> ultimos(long c, Status s,
+                     Pageable top20);`,b:`EXPLAIN ANALYZE
+SELECT * FROM pedidos
+WHERE cliente_id = 42 AND status = 'PAGO'
+ORDER BY criado_em DESC LIMIT 20;`,c:`CREATE INDEX CONCURRENTLY idx_ped_cli
+  ON pedidos (cliente_id, status,
+              criado_em DESC);
+-- Flyway: executeInTransaction=false`,d:`-- ordem errada: não dá para pular
+CREATE INDEX idx_ruim
+  ON pedidos (criado_em, cliente_id, status);`},cm:['a:1-6','b:1-4','b:3-4','c:1-3','d:1-3','c:2-3','c:1,4'],
 scene:()=>{const R=(rows,v,o={})=>rows.map((t,k)=>txt(o.x||322,147+26*k,t,{v,hi:o.hi&&o.hi.includes(k)?v:null,bad:o.bad&&o.bad.includes(k)?v:null})).join('');
 return txt(20,30,"WHERE cliente_id = 42 AND status = 'PAGO'",{cls:'mono'})+txt(20,54,'ORDER BY criado_em DESC LIMIT 20',{cls:'mono'})+
 box(20,75,270,260,'EXPLAIN ANALYZE',{hi:'1-4'})+box(310,75,270,260,'Índice',{hi:'3,5'})+
@@ -325,7 +501,22 @@ steps:[
 take:['Leia o plano com EXPLAIN ANALYZE antes de opinar.','Índice composto: igualdade primeiro, ordenação por último.','Em produção: CREATE INDEX CONCURRENTLY; todo índice tem custo de escrita.'],
 slip:['Culpar o SELECT * pela lentidão.','Esquecer o status no índice e a ordem das colunas.','Não citar CONCURRENTLY.']},
 
-{id:'cache-caiu',name:'Cache fora do ar',ses:'S02 · S03',spec:'000',
+{id:'cache-caiu',name:'Cache fora do ar',ses:'S02 · S03',spec:'000',code:{a:`Produto buscar(long id) {
+  Produto p = redis.get(id);
+  if (p != null) return p;      // hit
+  p = repo.findById(id).orElseThrow();
+  redis.set(id, p, Duration.ofMinutes(10));
+  return p;
+}`,b:`spring.data.redis:
+  timeout: 50ms
+  connect-timeout: 50ms`,c:`@CircuitBreaker(name = "redis",
+    fallbackMethod = "doBanco")
+Produto buscar(long id) { ... }
+
+@RateLimiter(name = "banco")
+Produto doBanco(long id, Throwable t) {
+  return repo.findById(id).orElseThrow();
+}`},cm:['a:1-6','a:2','a:2','c:5-8','c:1-6','a:4-5'],
 scene:()=>
 box(20,120,170,110,'Serviço',{bad:'1-2'})+
 txt(32,180,'threads presas',{v:'1',bad:'1'})+txt(32,180,'500 para todos',{v:'2',bad:'2'})+txt(32,180,'responde',{v:'3-5'})+txt(32,204,'mais lento',{v:'3',cls:'lbl'})+txt(32,204,'parte degradada',{v:'4',cls:'lbl'})+
@@ -346,7 +537,32 @@ steps:[
 take:['Cache não pode ser ponto único de falha: degrade para o banco.','Proteja o banco do pico: timeout curto, circuit breaker, limite de taxa.','O banco é a fonte da verdade; o Redis se reconstrói.'],
 slip:['Responder “atualizar o cache” com o Redis fora do ar.','Deixar o Redis como ponto único de falha no system design da sessão 02.']},
 
-{id:'outbox',name:'Dual write e outbox',ses:'S03',spec:'000',
+{id:'outbox',name:'Dual write e outbox',ses:'S03',spec:'000',code:{a:`@Transactional
+void criar(Pedido p) {
+  repo.save(p);
+  kafka.send("pedidos", evento(p));
+}`,b:`@Transactional
+void criar(Pedido p) {
+  repo.save(p);
+  outbox.save(new OutboxEvent(
+      UUID.randomUUID(), "PedidoCriado",
+      json(p)));
+}`,c:`@Scheduled(fixedDelay = 500)
+@Transactional
+void publicar() {
+  for (var e : outbox.pendentes(100)) {
+    kafka.send("pedidos", e.chave(), e.payload())
+         .join();
+    e.marcarEnviado();
+  }
+}
+// pendentes: FOR UPDATE SKIP LOCKED`,d:`@KafkaListener(topics = "pedidos")
+@Transactional
+void on(PedidoCriado e) {
+  if (processados.inserirSeNovo(e.id()) == 0)
+    return;                 // já visto
+  estoque.baixar(e.itens());
+}`},cm:['a:3-4','a:3-4','a:3-4','a:1','b:1-7','c:1-4','c:5-7','c:5-6','c:4-6','d:1-4','d:4-5'],
 scene:()=>
 fr(12,150,316,194,'transação local',{v:'3-10'})+
 box(20,16,170,84,'Serviço',{sub:'de pedidos',bad:'1',hi:'4'})+
@@ -388,32 +604,51 @@ slip:['Colocar o outbox no lado do consumidor. Ele é do publicador.','Dizer que
 ];
 
 const $=id=>document.getElementById(id);
-const svg=$('svg');let cur=T[0],i=0,timer=null;
+const svg=$('svg');let cur=T[0],i=0;
 const inR=(spec,n)=>spec==null?false:String(spec).split(',').some(p=>{if(p==='*')return true;const m=p.split('-');if(m.length===1)return +m[0]===n;const a=m[0]===''?0:+m[0],b=m[1]===''?1e9:+m[1];return n>=a&&n<=b});
-const defs='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
+const defs='<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="var(--line)"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
 $('nav').innerHTML=T.map(t=>`<a href="#${t.id}" data-id="${t.id}">${t.name}<small>${t.ses}</small></a>`).join('');
-function load(id){cur=T.find(t=>t.id===id)||T[0];i=0;stop();svg.style.color='var(--ink)';svg.innerHTML=defs+cur.scene();svg.setAttribute('aria-label',cur.name);
+function load(id){cur=T.find(t=>t.id===id)||T[0];i=0;if(typeof stop==='function')stop();svg.style.color='var(--ink)';svg.innerHTML=defs+'<rect class="grid" width="600" height="350"/>'+cur.scene();svg.setAttribute('aria-label',cur.name);
 for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.dataset.id===cur.id);
 $('bar').innerHTML=cur.steps.map((_,k)=>`<i data-k="${k}" title="Passo ${k+1}"></i>`).join('');
 $('more').innerHTML=`<div class="box"><h3>Para levar para a entrevista</h3><ul>${cur.take.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="box err"><h3>Onde você tropeçou</h3><ul>${cur.slip.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 show(true)}
+
+const escH=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TOK=/("[^"]*"|'[^']*')|(@\w+)|\b(void|return|if|for|var|new|class|public|throws|int|long|double|String|Boolean|null|true|false|select|from|where|order|by|and|SELECT|FROM|WHERE|ORDER|BY|AND|LIMIT|CREATE|INDEX|ON|CONCURRENTLY|EXPLAIN|ANALYZE|DESC)\b/g;
+function paint(line,lang){const ci=lang==='Java'?line.indexOf('//'):lang==='SQL'?line.indexOf('--'):line.search(/(^|\s)#/);
+ let code=ci>=0?line.slice(0,ci):line,cm=ci>=0?line.slice(ci):'';
+ code=escH(code).replace(TOK,(m,st,an,kw)=>st?`<span class="st">${st}</span>`:an?`<span class="an">${an}</span>`:`<span class="kw">${kw}</span>`);
+ return code+(cm?`<span class="cm">${escH(cm)}</span>`:'')}
+const langOf=src=>/^\s*(#|[\w.-]+:\s*$|[\w.-]+:\s)/m.test(src)&&!/[;{}]/.test(src)?'YAML':/\b(SELECT|CREATE INDEX|EXPLAIN)\b/.test(src)?'SQL':'Java';
+function showCode(n){const box=$('code');if(!cur.code){box.style.display='none';return}box.style.display='';
+ const [k,r]=(cur.cm[n]||'').split(':');const src=cur.code[k]||'';const lang=langOf(src);
+ if(box.dataset.k!==cur.id+k){box.dataset.k=cur.id+k;$('ch').innerHTML=`<i></i><i></i><i></i>${lang==='YAML'?'application.yml':lang==='SQL'?'consulta.sql':'Java · Spring'}`;
+  $('cp').innerHTML=src.split('\n').map((l,j)=>`<span class="ln" data-l="${j+1}">${paint(l,lang)||' '}</span>`).join('')}
+ for(const el of $('cp').children)el.classList.toggle('hl',inR(r,+el.dataset.l));
+ const f=$('cp').querySelector('.hl');if(f){const pre=$('cp');pre.scrollTop=Math.max(0,f.offsetTop-40)}}
 function show(first){const n=i;
-for(const el of svg.querySelectorAll('[data-v]'))el.classList.toggle('off',!inR(el.dataset.v,n));
+for(const el of svg.querySelectorAll('[data-v]')){const on=inR(el.dataset.v,n),was=!el.classList.contains('off');el.classList.toggle('off',!on);if(el.classList.contains('ar')){el.classList.remove('draw');if(on&&(!was||first)){el.getBoundingClientRect();el.classList.add('draw')}}}
 for(const el of svg.querySelectorAll('[data-hi]'))el.classList.toggle('hi',inR(el.dataset.hi,n));
 for(const el of svg.querySelectorAll('[data-bad]'))el.classList.toggle('bad',inR(el.dataset.bad,n));
 for(const el of svg.querySelectorAll('[data-at]')){let pos=null;for(const kv of el.dataset.at.split('|')){const [k,v]=kv.split(':');if(+k<=n)pos=v}
 const hidden=!pos||pos==='-';const was=el.classList.contains('off')||first;
 if(!hidden){const t=`translate(${pos.replace(',',' ')})`;if(was){el.style.transition='none';el.setAttribute('transform',t);el.getBoundingClientRect();el.style.transition=''}else el.setAttribute('transform',t)}
 el.classList.toggle('off',hidden)}
-const [t,d]=cur.steps[n];$('st').textContent=t;$('sd').innerHTML=d;
+showCode(n);const [t,d]=cur.steps[n];$('st').textContent=t;$('sd').innerHTML=d;
 $('num').innerHTML=`${n+1}<span>/${cur.steps.length}</span>`;
 $('prev').disabled=n===0;$('next').disabled=n===cur.steps.length-1;
 for(const b of $('bar').children){const k=+b.dataset.k;b.className=k===n?'cur':k<n?'on':''}}
-function go(k){i=Math.max(0,Math.min(cur.steps.length-1,k));show(false)}
-function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
+const au=new Audio();let sound=true,auto=false,wait=null;
+function speak(){au.pause();if(!sound)return false;au.src=`audio/${cur.id}-${i}.mp3`;au.play().catch(()=>{});return true}
+function go(k,talk=true){const n=Math.max(0,Math.min(cur.steps.length-1,k));const moved=n!==i;i=n;show(false);if(talk&&(moved||auto))speak()}
+function nextAuto(){clearTimeout(wait);if(!auto)return;if(i>=cur.steps.length-1){stop();return}wait=setTimeout(()=>{go(i+1);if(!sound)nextAuto()},sound?700:4500)}
+au.addEventListener('ended',nextAuto);au.addEventListener('error',()=>{if(auto)wait=setTimeout(nextAuto,3000)});
+function stop(){auto=false;clearTimeout(wait);au.pause();$('play').textContent='Reproduzir com narração'}
 $('prev').onclick=()=>{stop();go(i-1)};$('next').onclick=()=>{stop();go(i+1)};
 $('bar').onclick=e=>{if(e.target.dataset.k!=null){stop();go(+e.target.dataset.k)}};
-$('play').onclick=()=>{if(timer){stop();return}if(i===cur.steps.length-1)go(0);$('play').textContent='Pausar';timer=setInterval(()=>{if(i>=cur.steps.length-1)stop();else go(i+1)},4500)};
+$('play').onclick=()=>{if(auto){stop();return}auto=true;$('play').textContent='Pausar';if(i===cur.steps.length-1)i=-1;if(i<0){i=0;show(false)}speak();if(!sound)nextAuto()};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Som ligado':'Som desligado';$('snd').setAttribute('aria-pressed',sound);if(!sound)au.pause()};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(i+1)}else if(e.key==='ArrowLeft'){stop();go(i-1)}});
 const route=()=>load(location.hash.slice(1));window.addEventListener('hashchange',route);route();
 }

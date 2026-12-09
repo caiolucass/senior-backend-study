@@ -18,6 +18,7 @@ Em entrevistas e no dia a dia, sênior desenha a infraestrutura junto com o serv
 - Filas e eventos: SQS, SNS, EventBridge
 - IAM: políticas, roles, menor privilégio
 - Multi-AZ vs multi-região; AWS Well-Architected
+- Multi-região active-active: replicação entre regiões, conflitos de escrita e failover por DNS
 
 ## Fora do escopo
 

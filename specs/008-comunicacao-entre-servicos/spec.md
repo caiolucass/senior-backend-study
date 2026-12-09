@@ -18,6 +18,8 @@ A forma como os serviços conversam define acoplamento, latência e o que aconte
 - Kafka: partições, consumer groups, offsets, ordenação, consumer lag
 - Padrões: request-reply, pub/sub, event-driven; coreografia vs orquestração
 - Contratos e evolução de schema
+- GraphQL: quando faz sentido frente a REST, problema N+1 e limite de custo de consulta
+- Tempo real: WebSockets, SSE e long polling; conexões longas atrás do load balancer
 
 ## Fora do escopo
 

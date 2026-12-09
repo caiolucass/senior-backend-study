@@ -18,6 +18,7 @@ Deploy é o momento de maior risco de um serviço. Um sênior entrega sem downti
 - HPA e cluster autoscaler
 - Estratégias de deploy: rolling, blue/green, canary; rollback
 - Custos: right-sizing, spot, FinOps básico
+- Service discovery: DNS do Kubernetes, Services e o papel do service mesh
 
 ## Fora do escopo
 

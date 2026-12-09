@@ -18,6 +18,7 @@ Com retries e mensageria at-least-once, duplicidade é certa. Um sênior desenha
 - DLQ, poison messages e reprocessamento
 - Mensagens fora de ordem e reentregas
 - Kafka: producer idempotente e transações
+- Backpressure: filas limitadas, consumer lag, pausar o consumo e descartar carga
 
 ## Fora do escopo
 

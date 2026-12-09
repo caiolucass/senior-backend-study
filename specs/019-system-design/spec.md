@@ -32,6 +32,9 @@ Casos, em ordem de dificuldade:
 6. Chat em tempo real
 7. Processamento de pagamentos (sem consulta, 45 min)
 8. Upload e processamento de arquivos grandes (sem consulta, 45 min)
+9. Streaming de vídeo (sem consulta, 45 min)
+10. Busca e web crawler (sem consulta, 45 min)
+11. Ride-hailing: matching de motorista e localização em tempo real (sem consulta, 45 min)
 
 ## Fora do escopo
 

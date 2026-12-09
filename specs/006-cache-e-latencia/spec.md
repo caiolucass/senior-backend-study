@@ -18,6 +18,7 @@ Cache é a otimização mais usada e a que mais causa incidentes: dado velho, st
 - Redis: estruturas, eviction, persistência, cluster
 - Problemas: cache stampede, hot key, cache penetration
 - Cache em vários níveis: local (Caffeine), distribuído (Redis), CDN
+- CDN e edge: o que cachear na borda, `Cache-Control`, invalidação e custo
 
 ## Fora do escopo
 

@@ -1,67 +1,392 @@
 [
-{"a":"Fundamentos","en":"Foundations","i":[
- ["Escalabilidade, disponibilidade e confiabilidade","007,013","",""],
- ["Latência vs. throughput","006,003","",""],
- ["CAP, PACELC e trade-offs","011","",""],
- ["Estimativa de capacidade (back-of-the-envelope)","007","","Drill diário pausado a seu pedido"],
- ["Requisitos funcionais vs. não funcionais","019","","Treinado no início de cada caso de sábado"]]},
-{"a":"Redes e APIs","en":"Networking & APIs","i":[
- ["DNS, TCP/UDP, HTTP/TLS","001","navegador",""],
- ["REST, GraphQL e gRPC","008","","GraphQL fora do plano"],
- ["API Gateway","007","",""],
- ["WebSockets, SSE e long polling","019:9","","Só no caso de chat (sábado, semana 9)"],
- ["Autenticação e autorização (JWT, OAuth, sessões)","015,007","",""]]},
-{"a":"Tráfego e entrega","en":"Traffic & Delivery","i":[
- ["Load balancing L4 vs. L7","007,001","replica-lenta",""],
- ["Proxy reverso","007","",""],
- ["CDN e edge","006","","Só como nível de cache"],
- ["Rate limiting","009,019:5","",""],
- ["Consistent hashing","007","",""]]},
-{"a":"Bancos e armazenamento","en":"Databases & Storage","i":[
- ["SQL vs. NoSQL","005","",""],
- ["Modelagem e índices","004","indice",""],
- ["Replicação","005","",""],
- ["Sharding e particionamento","005","hot-key",""],
- ["Transações e isolamento","005","",""],
- ["Object e blob storage","013,019:11","",""]]},
-{"a":"Cache","en":"Caching","i":[
- ["Onde cachear (cliente, CDN, app, banco)","006","",""],
- ["Estratégias (aside, through, around, write-back)","006","cache-caiu",""],
- ["Eviction e TTL","006","redis-nx",""],
- ["Invalidação","006","",""],
- ["Padrões de Redis e Memcached","006","redis-nx,hot-key","Memcached só em comparação"]]},
-{"a":"Sistemas distribuídos","en":"Distributed Systems","i":[
- ["Modelos de consistência","011","",""],
- ["Quórum e eleição de líder","005,011","","Quórum só citado em replicação leaderless"],
- ["Consenso (intuição de Raft e Paxos)","011","",""],
- ["Transações distribuídas (2PC, sagas)","011","outbox",""],
- ["Idempotência, retries e deduplicação","010,009","entrega,retry",""]]},
-{"a":"Mensageria e assíncrono","en":"Messaging & Async","i":[
- ["Filas vs. pub/sub","008","",""],
- ["Semânticas de entrega (at-most, at-least, exactly-once)","010","entrega",""],
- ["Kafka e event streams","008","",""],
- ["Backpressure e dead letters","010,009","","Backpressure só como load shedding"],
- ["Arquitetura orientada a eventos","008","outbox",""]]},
-{"a":"Padrões de arquitetura","en":"Architecture Patterns","i":[
- ["Monólito vs. microsserviços","016","",""],
- ["Service discovery","014","","Só via Services do Kubernetes"],
- ["Circuit breaker, timeout e bulkhead","009","retry",""],
- ["CQRS e event sourcing","","","Fora do plano"],
- ["Multi-região e active-active","013","","Só multi-AZ vs. multi-região"]]},
-{"a":"Confiabilidade e produção","en":"Reliability & Production","i":[
- ["Observabilidade (logs, métricas, traces)","012","",""],
- ["SLI, SLO e error budget","012","",""],
- ["Modos de falha e degradação graciosa","009","cache-caiu,replica-lenta",""],
- ["CI/CD, rollout e rollback","014","",""],
- ["Segurança, segredos e menor privilégio","015,013","",""]]},
-{"a":"Designs clássicos","en":"Classic Designs","i":[
- ["Encurtador de URL","019:4","",""],
- ["Rate limiter","019:5","",""],
- ["Chat e mensagens","019:9","",""],
- ["News feed","019:8","",""],
- ["Notificações","019:6","",""],
- ["Armazenamento de arquivos (Dropbox)","019:11","",""],
- ["Streaming de vídeo","","","Fora do plano"],
- ["Busca e web crawler","","","Fora do plano"],
- ["Pagamentos e ride-hailing","019:10","","Só pagamentos"]]}
+ {
+  "a": "Fundamentos",
+  "en": "Foundations",
+  "i": [
+   [
+    "Escalabilidade, disponibilidade e confiabilidade",
+    "007,013",
+    "",
+    ""
+   ],
+   [
+    "Latência vs. throughput",
+    "006,003",
+    "",
+    ""
+   ],
+   [
+    "CAP, PACELC e trade-offs",
+    "011",
+    "",
+    ""
+   ],
+   [
+    "Estimativa de capacidade (back-of-the-envelope)",
+    "007",
+    "",
+    "Drill diário pausado a seu pedido"
+   ],
+   [
+    "Requisitos funcionais vs. não funcionais",
+    "019",
+    "",
+    "Treinado no início de cada caso de sábado"
+   ]
+  ]
+ },
+ {
+  "a": "Redes e APIs",
+  "en": "Networking & APIs",
+  "i": [
+   [
+    "DNS, TCP/UDP, HTTP/TLS",
+    "001",
+    "navegador",
+    ""
+   ],
+   [
+    "REST, GraphQL e gRPC",
+    "008",
+    "",
+    ""
+   ],
+   [
+    "API Gateway",
+    "007",
+    "",
+    ""
+   ],
+   [
+    "WebSockets, SSE e long polling",
+    "008,019:9",
+    "",
+    ""
+   ],
+   [
+    "Autenticação e autorização (JWT, OAuth, sessões)",
+    "015,007",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Tráfego e entrega",
+  "en": "Traffic & Delivery",
+  "i": [
+   [
+    "Load balancing L4 vs. L7",
+    "007,001",
+    "replica-lenta",
+    ""
+   ],
+   [
+    "Proxy reverso",
+    "007",
+    "",
+    ""
+   ],
+   [
+    "CDN e edge",
+    "006,019:12",
+    "",
+    ""
+   ],
+   [
+    "Rate limiting",
+    "009,019:5",
+    "",
+    ""
+   ],
+   [
+    "Consistent hashing",
+    "007",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Bancos e armazenamento",
+  "en": "Databases & Storage",
+  "i": [
+   [
+    "SQL vs. NoSQL",
+    "005",
+    "",
+    ""
+   ],
+   [
+    "Modelagem e índices",
+    "004",
+    "indice",
+    ""
+   ],
+   [
+    "Replicação",
+    "005",
+    "",
+    ""
+   ],
+   [
+    "Sharding e particionamento",
+    "005",
+    "hot-key",
+    ""
+   ],
+   [
+    "Transações e isolamento",
+    "005",
+    "",
+    ""
+   ],
+   [
+    "Object e blob storage",
+    "013,019:11",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Cache",
+  "en": "Caching",
+  "i": [
+   [
+    "Onde cachear (cliente, CDN, app, banco)",
+    "006",
+    "",
+    ""
+   ],
+   [
+    "Estratégias (aside, through, around, write-back)",
+    "006",
+    "cache-caiu",
+    ""
+   ],
+   [
+    "Eviction e TTL",
+    "006",
+    "redis-nx",
+    ""
+   ],
+   [
+    "Invalidação",
+    "006",
+    "",
+    ""
+   ],
+   [
+    "Padrões de Redis e Memcached",
+    "006",
+    "redis-nx,hot-key",
+    "Memcached só em comparação"
+   ]
+  ]
+ },
+ {
+  "a": "Sistemas distribuídos",
+  "en": "Distributed Systems",
+  "i": [
+   [
+    "Modelos de consistência",
+    "011",
+    "",
+    ""
+   ],
+   [
+    "Quórum e eleição de líder",
+    "005,011",
+    "",
+    ""
+   ],
+   [
+    "Consenso (intuição de Raft e Paxos)",
+    "011",
+    "",
+    ""
+   ],
+   [
+    "Transações distribuídas (2PC, sagas)",
+    "011",
+    "outbox",
+    ""
+   ],
+   [
+    "Idempotência, retries e deduplicação",
+    "010,009",
+    "entrega,retry",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Mensageria e assíncrono",
+  "en": "Messaging & Async",
+  "i": [
+   [
+    "Filas vs. pub/sub",
+    "008",
+    "",
+    ""
+   ],
+   [
+    "Semânticas de entrega (at-most, at-least, exactly-once)",
+    "010",
+    "entrega",
+    ""
+   ],
+   [
+    "Kafka e event streams",
+    "008",
+    "",
+    ""
+   ],
+   [
+    "Backpressure e dead letters",
+    "010,009",
+    "",
+    ""
+   ],
+   [
+    "Arquitetura orientada a eventos",
+    "008",
+    "outbox",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Padrões de arquitetura",
+  "en": "Architecture Patterns",
+  "i": [
+   [
+    "Monólito vs. microsserviços",
+    "016",
+    "",
+    ""
+   ],
+   [
+    "Service discovery",
+    "014",
+    "",
+    ""
+   ],
+   [
+    "Circuit breaker, timeout e bulkhead",
+    "009",
+    "retry",
+    ""
+   ],
+   [
+    "CQRS e event sourcing",
+    "011",
+    "",
+    ""
+   ],
+   [
+    "Multi-região e active-active",
+    "013",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Confiabilidade e produção",
+  "en": "Reliability & Production",
+  "i": [
+   [
+    "Observabilidade (logs, métricas, traces)",
+    "012",
+    "",
+    ""
+   ],
+   [
+    "SLI, SLO e error budget",
+    "012",
+    "",
+    ""
+   ],
+   [
+    "Modos de falha e degradação graciosa",
+    "009",
+    "cache-caiu,replica-lenta",
+    ""
+   ],
+   [
+    "CI/CD, rollout e rollback",
+    "014",
+    "",
+    ""
+   ],
+   [
+    "Segurança, segredos e menor privilégio",
+    "015,013",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "a": "Designs clássicos",
+  "en": "Classic Designs",
+  "i": [
+   [
+    "Encurtador de URL",
+    "019:4",
+    "",
+    ""
+   ],
+   [
+    "Rate limiter",
+    "019:5",
+    "",
+    ""
+   ],
+   [
+    "Chat e mensagens",
+    "019:9",
+    "",
+    ""
+   ],
+   [
+    "News feed",
+    "019:8",
+    "",
+    ""
+   ],
+   [
+    "Notificações",
+    "019:6",
+    "",
+    ""
+   ],
+   [
+    "Armazenamento de arquivos (Dropbox)",
+    "019:11",
+    "",
+    ""
+   ],
+   [
+    "Streaming de vídeo",
+    "019:12",
+    "",
+    ""
+   ],
+   [
+    "Busca e web crawler",
+    "019:13",
+    "",
+    ""
+   ],
+   [
+    "Pagamentos e ride-hailing",
+    "019:10,019:14",
+    "",
+    ""
+   ]
+  ]
+ }
 ]
