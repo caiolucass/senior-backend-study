@@ -41,6 +41,8 @@ h2{font-stretch:108%;font-weight:800;font-size:clamp(22px,3vw,28px);line-height:
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
 button{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 button.pri{background:var(--ink);color:var(--bg)}
+a.vid{display:inline-flex;align-items:center;font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none}
+.voltar{display:inline-block;margin-bottom:10px;color:var(--mut);font-weight:600}
 button:disabled{opacity:.35;cursor:default}
 button:not(:disabled):hover{filter:brightness(.92)}
 .bar{display:flex;gap:4px;flex:1 1 220px;min-width:180px}
@@ -140,6 +142,8 @@ main .more{grid-column:1/-1}
 </head>
 <body>
 <header class="band"><div class="wrap">
+<a class="voltar" href="../#/">← Plano de estudos</a>
+
 <h1>Mecanismos, passo a passo</h1>
 <p class="lede">Uma animação por tema estudado. Avance com o botão ou as setas do teclado; cada passo tem narração. Em “Reproduzir com narração” a aula anda sozinha. Os temas seguem a ordem das sessões da semana 0.</p>
 <nav id="nav" aria-label="Temas"></nav>
@@ -156,6 +160,7 @@ main .more{grid-column:1/-1}
 <button id="play">Reproduzir com narração</button>
 <button id="snd" aria-pressed="true">Som ligado</button>
 <button id="next" class="pri">Próximo</button>
+<a class="vid" id="vid" href="#" target="_blank" rel="noopener">Vídeo MP4</a>
 <div class="bar" id="bar"></div>
 </div>
 <div class="more" id="more"></div>
@@ -608,7 +613,7 @@ window.T=T;const svg=$('svg');let cur=T[0],i=0;
 const inR=(spec,n)=>spec==null?false:String(spec).split(',').some(p=>{if(p==='*')return true;const m=p.split('-');if(m.length===1)return +m[0]===n;const a=m[0]===''?0:+m[0],b=m[1]===''?1e9:+m[1];return n>=a&&n<=b});
 const defs='<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="var(--line)"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
 $('nav').innerHTML=T.map(t=>`<a href="#${t.id}" data-id="${t.id}">${t.name}<small>${t.ses}</small></a>`).join('');
-function load(id){cur=T.find(t=>t.id===id)||T[0];i=0;if(typeof stop==='function')stop();svg.style.color='var(--ink)';svg.innerHTML=defs+'<rect class="grid" width="600" height="350"/>'+cur.scene();svg.setAttribute('aria-label',cur.name);
+function load(id){cur=T.find(t=>t.id===id)||T[0];$('vid').href=`videos/${cur.id}.mp4`;i=0;if(typeof stop==='function')stop();svg.style.color='var(--ink)';svg.innerHTML=defs+'<rect class="grid" width="600" height="350"/>'+cur.scene();svg.setAttribute('aria-label',cur.name);
 for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.dataset.id===cur.id);
 $('bar').innerHTML=cur.steps.map((_,k)=>`<i data-k="${k}" title="Passo ${k+1}"></i>`).join('');
 $('more').innerHTML=`<div class="box"><h3>Para levar para a entrevista</h3><ul>${cur.take.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="box err"><h3>Onde você tropeçou</h3><ul>${cur.slip.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
