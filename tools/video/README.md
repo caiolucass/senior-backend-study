@@ -1,10 +1,16 @@
-# Vídeos narrados das animações
+# Narração e vídeos das animações
 
-Veja `.claude/skills/gerar-animacoes/SKILL.md`. Resumo:
+Precisa de Node com `playwright`, Chrome, ffmpeg, Python e piper com a voz `pt-br-edresson-low`
+(release v0.0.2 de `rhasspy/piper` no GitHub). Variáveis: `CHROME`, `PIPER`, `PIPER_MODEL`.
 
 ```
-node tools/video/capture.mjs site/animacoes/index.html outbox /tmp/vid/outbox
+# 1. narração por passo (usada pela página e pelos vídeos)
+node tools/video/passos.mjs site/animacoes/index.html /tmp/passos.json
+python tools/video/narrar.py /tmp/passos.json site/animacoes/audio
+
+# 2. vídeo de um tema (1080p, com tela final "Para levar para a entrevista")
+node tools/video/capture.mjs site/animacoes/index.html outbox /tmp/vid/outbox site/animacoes/audio
 python tools/video/montar.py /tmp/vid/outbox videos/09-outbox.mp4
 ```
 
-Variáveis: `CHROME` (caminho do Chrome, opcional), `PIPER` (binário do piper), `PIPER_MODEL` (arquivo `.onnx` da voz).
+Termos em inglês: ajuste a pronúncia em `pronuncia.py` (os mais longos antes dos mais curtos).

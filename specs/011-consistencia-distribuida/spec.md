@@ -19,6 +19,7 @@ Em microsserviços não existe transação única. Um sênior reconhece dual wri
 - CDC (Debezium)
 - Sagas por coreografia e orquestração; compensação
 - 2PC e por que evitar
+- CQRS e event sourcing: separar leitura e escrita, projeções, replay e quando não vale a pena
 
 ## Fora do escopo
 

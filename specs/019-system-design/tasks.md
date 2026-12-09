@@ -66,6 +66,30 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [ ] T039 Aprofundamento, falhas, gargalos, trade-offs e observabilidade
 - [ ] T040 Avaliação de 1 a 5, registro do caso, lacunas e commit
 
+## Caso 09 — Streaming de vídeo (45 min, sem consulta)
+
+- [ ] T041 Enunciado, requisitos funcionais e não funcionais
+- [ ] T042 Estimativas: QPS médio e de pico, storage, banda
+- [ ] T043 API, modelo de dados e arquitetura de alto nível
+- [ ] T044 Aprofundamento, falhas, gargalos, trade-offs e observabilidade
+- [ ] T045 Avaliação de 1 a 5, registro do caso, lacunas e commit
+
+## Caso 10 — Busca e web crawler (45 min, sem consulta)
+
+- [ ] T046 Enunciado, requisitos funcionais e não funcionais
+- [ ] T047 Estimativas: QPS médio e de pico, storage, banda
+- [ ] T048 API, modelo de dados e arquitetura de alto nível
+- [ ] T049 Aprofundamento, falhas, gargalos, trade-offs e observabilidade
+- [ ] T050 Avaliação de 1 a 5, registro do caso, lacunas e commit
+
+## Caso 11 — Ride-hailing (45 min, sem consulta)
+
+- [ ] T051 Enunciado, requisitos funcionais e não funcionais
+- [ ] T052 Estimativas: QPS médio e de pico, storage, banda
+- [ ] T053 API, modelo de dados e arquitetura de alto nível
+- [ ] T054 Aprofundamento, falhas, gargalos, trade-offs e observabilidade
+- [ ] T055 Avaliação de 1 a 5, registro do caso, lacunas e commit
+
 ## Saídas
 
 Geradas pela skill `system-design`.
@@ -80,3 +104,6 @@ Geradas pela skill `system-design`.
 | 06 | [casos/06-chat.md](casos/06-chat.md) |
 | 07 | [casos/07-pagamentos.md](casos/07-pagamentos.md) |
 | 08 | [casos/08-upload-arquivos-grandes.md](casos/08-upload-arquivos-grandes.md) |
+| 09 | [casos/09-streaming-de-video.md](casos/09-streaming-de-video.md) |
+| 10 | [casos/10-busca-e-crawler.md](casos/10-busca-e-crawler.md) |
+| 11 | [casos/11-ride-hailing.md](casos/11-ride-hailing.md) |

@@ -20,7 +20,7 @@ Sênior é cobrado pelas decisões que toma e por como as comunica. Saber estrut
 
 ## Fora do escopo
 
-- DDD tático completo e event sourcing.
+- DDD tático completo e event sourcing (event sourcing fica na spec 011).
 
 ## Critérios de domínio
 
