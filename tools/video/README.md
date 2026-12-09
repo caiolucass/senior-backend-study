@@ -14,3 +14,5 @@ python tools/video/montar.py /tmp/vid/outbox videos/09-outbox.mp4
 ```
 
 Termos em inglês: ajuste a pronúncia em `pronuncia.py` (os mais longos antes dos mais curtos).
+
+Texto da narração: cada passo em `site/animacoes/index.html` é `[título, texto da tela, fala]`. A fala é escrita no tom de professor (frases completas, o porquê, um exemplo) e é o que vira áudio; sem ela, a narração usa título + texto da tela.
