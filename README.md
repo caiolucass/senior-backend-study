@@ -56,7 +56,7 @@ O plano também existe como site navegável em [`site/`](site/README.md): trilha
 ## Animações, vídeos e roadmap
 
 - **Animações** ([`site/animacoes/`](site/animacoes/index.html)): cada tema estudado vira uma animação passo a passo, mostrando o mecanismo, onde ele quebra em produção, a resposta de entrevista e onde eu errei. Cada passo tem narração em áudio (`site/animacoes/audio/`), ícones nos componentes e um painel de código Java/Spring/SQL com as linhas do passo destacadas. São criadas ao preparar a semana e ajustadas ao encerrar cada sessão. Ficam no site em https://caiolucass.github.io/senior-backend-study/animacoes/ e cada tema tem o MP4 narrado em `site/animacoes/videos/`.
-- **Vídeos** (`videos/`, fora do git): MP4 narrado em português, gerado a partir de cada animação por `tools/video/`. Veja [tools/video/README.md](tools/video/README.md).
+- **Vídeos** (`videos/` na raiz fica fora do git; as cópias do site ficam versionadas em `site/animacoes/videos/`): MP4 narrado em português, gerado a partir de cada animação por `tools/video/`. Veja [tools/video/README.md](tools/video/README.md).
 - **Roadmap** ([`site/roadmap/`](site/roadmap/index.html)): as 10 áreas de system design (fundamentos, redes e APIs, tráfego, bancos, cache, sistemas distribuídos, mensageria, padrões de arquitetura, confiabilidade e designs clássicos), cada item ligado à semana que o cobre e à animação, quando existe. Gerado a partir de `tools/roadmap/areas.json`.
 
 O procedimento está na skill `gerar-animacoes` (diga "animação" ou "vídeo").
