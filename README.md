@@ -38,7 +38,7 @@ senior-backend-study/
 │   ├── 019-system-design/       spec.md, plan.md, tasks.md, casos/
 │   └── 020-simulacoes-entrevista/  spec.md, plan.md, tasks.md, registros/
 ├── site/                        site navegável do plano (node site/build.mjs)
-├── skills/                      preparar-semana, iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
+├── .claude/skills/              preparar-semana, iniciar-sessao, encerrar-sessao, system-design, simulacao-entrevista
 └── pdf/
     └── estudo-acumulado.pdf     tudo o que já foi estudado, sempre atualizado
 ```
@@ -52,9 +52,9 @@ O plano também existe como site navegável em [`site/`](site/README.md): trilha
 - `AGENTS.md`: contexto em formato aberto, lido por Codex, Cursor e outros agentes.
 - `CLAUDE.md`: o mesmo contexto para o Claude Code.
 - `.specify/memory/constitution.md` → `specs/NNN/spec.md` → `plan.md` → `tasks.md`: a ordem em que a IA lê antes de cada sessão.
-- `skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
+- `.claude/skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design" ou "simulação" e a skill correspondente é seguida.
 
-As skills ficam em `skills/` (padrão aberto); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
+As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as reconhece sozinho, inclusive como comandos (`/iniciar-sessao`, `/encerrar-sessao`…); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
 
 ## Índice das sessões
 

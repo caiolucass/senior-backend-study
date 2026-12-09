@@ -32,13 +32,21 @@ A constituição é a fonte maior: objetivo, critérios de sucesso, princípios,
 
 | Comando do Caio | Procedimento |
 |---|---|
-| "preparar semana" | `skills/preparar-semana/SKILL.md` |
-| "começar sessão" | `skills/iniciar-sessao/SKILL.md` |
-| "encerrar sessão" | `skills/encerrar-sessao/SKILL.md` |
-| "system design" | `skills/system-design/SKILL.md` |
-| "simulação" | `skills/simulacao-entrevista/SKILL.md` |
+| "preparar semana" | `.claude/skills/preparar-semana/SKILL.md` |
+| "começar sessão" | `.claude/skills/iniciar-sessao/SKILL.md` |
+| "encerrar sessão" | `.claude/skills/encerrar-sessao/SKILL.md` |
+| "system design" | `.claude/skills/system-design/SKILL.md` |
+| "simulação" | `.claude/skills/simulacao-entrevista/SKILL.md` |
 
 Ao ouvir um desses comandos, leia o SKILL.md correspondente e siga os passos.
+
+## Skills instaladas de apoio
+
+Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
+
+- Sexta (perguntas de entrevista): `grilling`, para o questionamento no estilo entrevistador.
+- Sábado (system design): `system-design` e `architecture` como apoio ao caso.
+- Histórias de incidente: `incident-response`, para estruturar no formato de postmortem.
 
 ## Convenções de arquivos
 
