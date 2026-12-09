@@ -20,3 +20,7 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Cache como ponto único de falha; degradar para o banco; cache local vs. remoto | 000 · sessão 02 | 006 |
 | System design: responder o que satura com 10x, com números | 000 · sessão 02 | 019 |
 | Comportamental: discordar sem "impor"; estrutura situação → dados → ouvir → decisão → resultado | 000 · sessão 02 | 017 |
+| Outbox fica no publicador (não no consumidor); o problema se chama dual write | 000 · sessão 03 | 011 |
+| Relay cai após publicar: banco tem o registro, republica, duplicata | 000 · sessão 03 | 010, 011 |
+| At-most-once vs. at-least-once (definições trocadas) | 000 · sessão 03 | 008, 010 |
+| `SETNX` + `EXPIRE` não é atômico (chave sem TTL); usar `SET NX EX` | 000 · sessão 03 | 006, 010 |
