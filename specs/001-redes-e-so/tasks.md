@@ -2,45 +2,48 @@
 
 Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento · `[x]` feito (com data, ex.: `[x] 2026-12-07`).
 
-## Sessão 01 — DNS e o caminho de uma requisição
+A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir por 100.000).
 
-- [ ] T001 Revisão ativa da sessão anterior (10 min)
-- [ ] T002 Conteúdo: DNS e o caminho de uma requisição (45 min)
-- [ ] T003 Explicação em voz alta, com perguntas de entrevistador (15 min)
+## Sessão 01 — O caminho da requisição e DNS
+
+- [ ] T001 Revisão ativa: estimativa (3 mi de requisições/dia, pico 5x → req/s) e revisão do diagnóstico: o que é outbox e o que ele não garante (10 min)
+- [ ] T002 Conteúdo: mapa completo da requisição (DNS → TCP → TLS → HTTP → LB → Tomcat → filtros → controller); DNS recursivo, TTL, cache da JVM e do SO; failover atrasado por cache (45 min)
+- [ ] T003 Explicação em voz alta: "o que acontece quando o cliente chama sua API?" e "fizemos failover e a app seguiu no IP antigo, por quê?" (15 min)
 - [ ] T004 Quiz da sessão (10 min)
 - [ ] T005 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 02 — TCP: handshake, controle de fluxo, TIME_WAIT e portas efêmeras
+## Sessão 02 — TCP: handshake, RTT, congestionamento, TIME_WAIT e portas efêmeras
 
-- [ ] T006 Revisão ativa da sessão anterior (10 min)
-- [ ] T007 Conteúdo: TCP: handshake, controle de fluxo, TIME_WAIT e portas efêmeras (45 min)
-- [ ] T008 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T006 Revisão ativa: estimativa (50 mi de eventos/dia → eventos/s) e revisão do mapa da requisição e do cache de DNS (10 min)
+- [ ] T007 Conteúdo: handshake de 3 vias e custo em RTT; retransmissão e perda como fonte de p99; slow start; TIME_WAIT; portas efêmeras e limite por destino; backlog (45 min)
+- [ ] T008 Explicação em voz alta: "por que abrir conexão nova a cada chamada é caro?" e "o serviço dá erro ao conectar num único destino sob carga, o que é?" (15 min)
 - [ ] T009 Quiz da sessão (10 min)
 - [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 03 — TLS e HTTP/1.1, HTTP/2, HTTP/3, keep-alive e connection pooling
+## Sessão 03 — TLS, mTLS e HTTP/1.1, HTTP/2, HTTP/3, connection pooling
 
-- [ ] T011 Revisão ativa da sessão anterior (10 min)
-- [ ] T012 Conteúdo: TLS e HTTP/1.1, HTTP/2, HTTP/3, keep-alive e connection pooling (45 min)
-- [ ] T013 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T011 Revisão ativa: estimativa (200 req/s com payload de 20 KB → banda em MB/s) e revisão de TCP, TIME_WAIT e portas efêmeras (10 min)
+- [ ] T012 Conteúdo: handshake TLS 1.2 vs. 1.3; certificado e cadeia; terminação de TLS; mTLS e rotação; HTTP/1.1 keep-alive, HTTP/2 multiplexação, HTTP/3 sobre QUIC; head-of-line blocking; pool de conexões no cliente (45 min)
+- [ ] T013 Explicação em voz alta: "quantos RTTs custa a primeira chamada HTTPS?", "HTTP/2 vs. HTTP/3" e "o certificado do mTLS expirou, o que acontece?" (15 min)
 - [ ] T014 Quiz da sessão (10 min)
 - [ ] T015 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 04 — SO: processos, threads, file descriptors, I/O bloqueante vs epoll
+## Sessão 04 — Do load balancer ao controller: Tomcat, threads, file descriptors e epoll
 
-- [ ] T016 Revisão ativa da sessão anterior (10 min)
-- [ ] T017 Conteúdo: SO: processos, threads, file descriptors, I/O bloqueante vs epoll (45 min)
-- [ ] T018 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T016 Revisão ativa: estimativa (500 req/s com 200 ms de latência → requisições simultâneas, Little's Law) e revisão de TLS e HTTP/2 (10 min)
+- [ ] T017 Conteúdo: LB L4 vs. L7 e onde o TLS termina; Ingress; Tomcat (`maxConnections`, `acceptCount`, `maxThreads`); filtros e DispatcherServlet; processos, threads, file descriptors e `ulimit -n`; I/O bloqueante vs. epoll (45 min)
+- [ ] T018 Explicação em voz alta: "as 200 threads do Tomcat estão ocupadas, o que acontece com a próxima requisição?" e "too many open files: causa e correção" (15 min)
 - [ ] T019 Quiz da sessão (10 min)
 - [ ] T020 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 05 — Casos de falha e perguntas de entrevista: DNS em cache após failover, portas esgotadas, too many open files
+## Sessão 05 — Casos de falha, perguntas de entrevista e história comportamental 1
 
-- [ ] T021 Revisão ativa da sessão anterior (10 min)
-- [ ] T022 Conteúdo: Casos de falha e perguntas de entrevista: DNS em cache após failover, portas esgotadas, too many open files (45 min)
-- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
-- [ ] T024 Quiz da sessão (10 min)
-- [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
+- [ ] T021 Revisão ativa: estimativa (10 mil usuários, 30 req/min cada → req/s) e revisão rápida das sessões 01 a 04 (10 min)
+- [ ] T022 Casos de falha: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa, certificado mTLS expirado. Para cada um: hipótese, métrica que confirma, correção (30 min)
+- [ ] T023 História comportamental 1: discordância técnica, versão única e real, situação → dados → ouvir → decisão → resultado, em 3 min. Salvar em `specs/017-comportamental-e-lideranca/historias/01-discordancia-tecnica.md` (15 min)
+- [ ] T024 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (15 min)
+- [ ] T025 Quiz da semana: até 10 perguntas misturando as cinco sessões (10 min)
+- [ ] T026 Registro: notas, quiz, lacunas, critérios de domínio da spec, status "concluída" e commit (10 min)
 
 ## Saídas
 
@@ -53,3 +56,4 @@ Geradas pela skill `encerrar-sessao`.
 | 03 | [notas/sessao-03.md](notas/sessao-03.md) | [quizzes/sessao-03.md](quizzes/sessao-03.md) |
 | 04 | [notas/sessao-04.md](notas/sessao-04.md) | [quizzes/sessao-04.md](quizzes/sessao-04.md) |
 | 05 | [notas/sessao-05.md](notas/sessao-05.md) | [quizzes/sessao-05.md](quizzes/sessao-05.md) |
+| 05 | História: [01-discordancia-tecnica.md](../017-comportamental-e-lideranca/historias/01-discordancia-tecnica.md) | — |
