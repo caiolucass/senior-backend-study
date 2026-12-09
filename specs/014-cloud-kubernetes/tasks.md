@@ -2,10 +2,10 @@
 
 Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento · `[x]` feito (com data, ex.: `[x] 2026-12-07`).
 
-## Sessão 01 — Pods, Deployments, Services e Ingress
+## Sessão 01 — Pods, Deployments, Services e Ingress; service discovery (DNS do Kubernetes e service mesh)
 
 - [ ] T001 Revisão ativa da sessão anterior (10 min)
-- [ ] T002 Conteúdo: Pods, Deployments, Services e Ingress (45 min)
+- [ ] T002 Conteúdo: Pods, Deployments, Services e Ingress; service discovery (DNS do Kubernetes e service mesh) (45 min)
 - [ ] T003 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T004 Quiz da sessão (10 min)
 - [ ] T005 Registro: notas, quiz, lacunas e commit (10 min)

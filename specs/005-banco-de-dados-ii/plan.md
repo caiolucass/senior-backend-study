@@ -12,7 +12,7 @@ Primeiro as garantias dentro de um nó (transações e isolamento), depois o que
 |---|---|---|
 | Seg | 01 | Transações, níveis de isolamento e anomalias |
 | Ter | 02 | MVCC e locks otimista e pessimista |
-| Qua | 03 | Replicação e lag de réplica |
+| Qua | 03 | Replicação e lag de réplica; quórum (W + R > N) e eleição de líder |
 | Qui | 04 | Particionamento, sharding e modelos NoSQL |
 | Sex | 05 | Casos de falha e perguntas de entrevista: venda dupla, leitura desatualizada em réplica, hot partition |
 

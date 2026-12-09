@@ -26,10 +26,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [ ] T014 Quiz da sessão (10 min)
 - [ ] T015 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 04 — DLQ, poison messages, ordem e exactly-once no Kafka
+## Sessão 04 — DLQ, poison messages, ordem e exactly-once no Kafka; backpressure e consumer lag
 
 - [ ] T016 Revisão ativa da sessão anterior (10 min)
-- [ ] T017 Conteúdo: DLQ, poison messages, ordem e exactly-once no Kafka (45 min)
+- [ ] T017 Conteúdo: DLQ, poison messages, ordem e exactly-once no Kafka; backpressure e consumer lag (45 min)
 - [ ] T018 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T019 Quiz da sessão (10 min)
 - [ ] T020 Registro: notas, quiz, lacunas e commit (10 min)
