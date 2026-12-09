@@ -29,15 +29,15 @@ Templates para novas specs: `.specify/templates/`.
 
 ## Comandos e skills
 
-Os procedimentos ficam em `skills/<nome>/SKILL.md`. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
+Os procedimentos ficam em `.claude/skills/<nome>/SKILL.md`. Agentes que não carregam skills automaticamente devem ler o arquivo correspondente quando o comando aparecer:
 
 | Comando do Caio | Procedimento |
 |---|---|
-| "preparar semana" | `skills/preparar-semana/SKILL.md` |
-| "começar sessão" | `skills/iniciar-sessao/SKILL.md` |
-| "encerrar sessão" | `skills/encerrar-sessao/SKILL.md` |
-| "system design" | `skills/system-design/SKILL.md` |
-| "simulação" | `skills/simulacao-entrevista/SKILL.md` |
+| "preparar semana" | `.claude/skills/preparar-semana/SKILL.md` |
+| "começar sessão" | `.claude/skills/iniciar-sessao/SKILL.md` |
+| "encerrar sessão" | `.claude/skills/encerrar-sessao/SKILL.md` |
+| "system design" | `.claude/skills/system-design/SKILL.md` |
+| "simulação" | `.claude/skills/simulacao-entrevista/SKILL.md` |
 
 ## Regras
 
