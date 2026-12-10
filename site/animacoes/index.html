@@ -249,7 +249,7 @@ steps:[
 ['Caiu entre os dois','Se o pod cai depois do SETNX e antes do EXPIRE, a chave fica sem TTL para sempre: memória presa, ou um lock que nunca libera.','Se o pod cair entre os dois comandos, a chave fica para sempre. Se for um lock, nunca mais libera.'],
 ['No cluster: mesmo slot','Lua e <code>MULTI/EXEC</code> com várias chaves só funcionam se todas estiverem no mesmo slot. A hash tag <code>{77}</code> faz o slot ser calculado só com o que está entre chaves.','No cluster, Lua com várias chaves exige o mesmo slot. A hash tag, o trecho entre chaves, garante isso.']],
 take:['<code>SET key v NX EX ttl</code>: cria só se não existir e já com TTL, num comando.','Ler e depois escrever (check-then-act) é corrida entre instâncias, mesmo com afinidade.','Várias chaves numa operação atômica no cluster: hash tag <code>{id}</code> para cair no mesmo slot.'],
-slip:['Tratar afinidade de pod (“só quem criou atualiza”) como atomicidade.','Não citar que SETNX + EXPIRE deixa a chave sem TTL se o processo cair entre os dois.']},
+slip:['Tratar afinidade de pod (“só quem criou atualiza”) como atomicidade.','Não citar que SETNX + EXPIRE deixa a chave sem TTL se o processo cair entre os dois.','Achar que EX não é TTL; esquecer que, com o TTL vencido, outro pod entra e o DEL puro apaga o lock dele.']},
 
 {id:'hot-key',name:'Cluster e hot key',ses:'S01',spec:'000',code:{a:`// toda leitura vai para o mesmo nó
 Promo p = redis.opsForValue()
@@ -382,7 +382,7 @@ steps:[
 ['Meio-aberto','Depois de um tempo, o breaker deixa passar poucas chamadas de teste. Se derem certo, fecha; se falharem, abre de novo.','Depois de um tempo, ele fica meio aberto e testa poucas chamadas. Deu certo, fecha. Falhou, abre de novo.'],
 ['Retry do jeito certo','Timeout curto, backoff exponencial com jitter (esperas crescentes e aleatórias, para os clientes não baterem juntos) e um retry budget, ex.: no máximo 10% de chamadas extras.','Retry certo: timeout curto, backoff exponencial com jitter, e um limite de chamadas extras.']],
 take:['Timeout × (1 + retries) é o tempo máximo preso. Retries multiplicam a carga a cada camada.','Circuit breaker fica em quem chama: A se protege de B.','Retry só com backoff exponencial, jitter, budget e operação idempotente.'],
-slip:['Colocar o circuit breaker no lado errado (em B).','Não citar a amplificação de carga causada pelos retries.']},
+slip:['Colocar o circuit breaker no lado errado (em B).','Não citar a amplificação de carga causada pelos retries.','Propor aumentar o timeout contra downstream lento; dizer que as threads travam por volume, e não por espera.']},
 
 {id:'entrega',name:'At-most-once vs. at-least-once',ses:'S01 · S03',spec:'000',code:{a:`// at-most-once: commit antes (ack manual)
 @KafkaListener(topics = "pedidos")
@@ -421,7 +421,7 @@ steps:[
 ['Reentrega','Ao reiniciar, lê a 7 de novo e baixa o estoque outra vez. Nunca perde, pode duplicar.','Ao voltar, lê a sete de novo e baixa o estoque outra vez. At least once: nunca perde, mas pode duplicar.'],
 ['Idempotência fecha a conta','Com o <code>event_id</code> gravado com chave única na mesma transação do efeito, a segunda vez não faz nada. At-least-once + idempotência = efeito exactly-once.','A solução é idempotência: gravar o id do evento com chave única, na mesma transação. At least once mais idempotência dá efeito exactly once.']],
 take:['At-most-once: commit antes de processar. Pode perder, nunca duplica.','At-least-once: processa antes do commit. Nunca perde, pode duplicar.','Entrega exactly-once não existe; efeito exactly-once sim, com idempotência.'],
-slip:['Trocar a definição de at-most-once no quiz.','Não explicar por que o consumidor recebe de novo: caiu antes de commitar o offset.']},
+slip:['Trocar a definição de at-most-once no quiz (3 sessões seguidas).','Dizer que a mensagem se perde quando o efeito vem antes do commit: ela é reentregue e duplica.']},
 
 {id:'navegador',name:'Do navegador ao controller',ses:'S02',spec:'000',code:{d:`// cache de DNS da JVM (segundos)
 Security.setProperty(
