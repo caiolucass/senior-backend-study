@@ -35,6 +35,7 @@ Casos, em ordem de dificuldade:
 9. Streaming de vídeo (sem consulta, 45 min)
 10. Busca e web crawler (sem consulta, 45 min)
 11. Ride-hailing: matching de motorista e localização em tempo real (sem consulta, 45 min)
+12. RAG / busca semântica: chunking, embeddings, banco vetorial, retrieval e geração (sem consulta, 45 min)
 
 ## Fora do escopo
 
@@ -56,3 +57,4 @@ Casos, em ordem de dificuldade:
 - Como você limitaria requisições por usuário num sistema com várias instâncias?
 - Como garantir que um pagamento não seja processado duas vezes?
 - Onde o seu desenho falha primeiro com 10x de tráfego?
+- Desenhe um assistente que responde perguntas sobre a documentação interna da empresa (RAG). Como você mede se a resposta está certa?
