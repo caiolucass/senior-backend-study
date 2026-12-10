@@ -12,7 +12,7 @@ Da teoria para os padrões: entender o que é possível garantir (CAP, modelos, 
 |---|---|---|
 | Seg | 01 | CAP, PACELC e modelos de consistência |
 | Ter | 02 | Consenso (Raft) em alto nível |
-| Qua | 03 | Dual write, transactional outbox e CDC |
+| Qua | 03 | Dual write, transactional outbox e CDC; CQRS e event sourcing |
 | Qui | 04 | Sagas, compensação e 2PC |
 | Sex | 05 | Casos de falha e perguntas de entrevista: evento publicado sem commit, saga sem compensação, split brain |
 

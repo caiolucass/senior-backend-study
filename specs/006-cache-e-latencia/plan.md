@@ -13,7 +13,7 @@ Começar pela medição (percentis) para justificar o cache, depois os padrões 
 | Seg | 01 | Latência, percentis e orçamento de latência |
 | Ter | 02 | Padrões de cache e invalidação |
 | Qua | 03 | Redis: estruturas, eviction, persistência e cluster |
-| Qui | 04 | Stampede, hot key e cache em vários níveis |
+| Qui | 04 | Stampede, hot key e cache em vários níveis; CDN e edge (Cache-Control e invalidação) |
 | Sex | 05 | Casos de falha e perguntas de entrevista: Redis fora derrubando o banco, dado velho, hot key |
 
 ## Materiais

@@ -10,8 +10,8 @@ Do síncrono para o assíncrono: contratos REST e gRPC primeiro, depois filas e 
 
 | Dia | Sessão | Tema |
 |---|---|---|
-| Seg | 01 | REST: design, versionamento e erros |
-| Ter | 02 | gRPC e Protobuf |
+| Seg | 01 | REST: design, versionamento e erros; GraphQL (N+1 e custo de consulta) |
+| Ter | 02 | gRPC e Protobuf; tempo real: WebSockets, SSE e long polling |
 | Qua | 03 | Filas vs logs: SQS e Kafka |
 | Qui | 04 | Padrões event-driven, coreografia vs orquestração e evolução de schema |
 | Sex | 05 | Casos de falha e perguntas de entrevista: consumer lag crescendo, eventos fora de ordem, breaking change em contrato |

@@ -12,7 +12,7 @@ Montar uma arquitetura de referência camada por camada: rede, compute, dados, i
 |---|---|---|
 | Seg | 01 | VPC, subnets, roteamento e security groups |
 | Ter | 02 | Compute: EC2, ECS/Fargate e Lambda |
-| Qua | 03 | Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB |
+| Qua | 03 | Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB; multi-região active-active e failover por DNS |
 | Qui | 04 | SQS, SNS, EventBridge e IAM |
 | Sex | 05 | Casos de falha e perguntas de entrevista: AZ fora do ar, bucket público, credencial vazada, NAT como gargalo |
 

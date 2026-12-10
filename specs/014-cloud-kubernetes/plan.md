@@ -10,7 +10,7 @@ Dos objetos básicos para a operação: como um pod recebe recursos e tráfego, 
 
 | Dia | Sessão | Tema |
 |---|---|---|
-| Seg | 01 | Pods, Deployments, Services e Ingress |
+| Seg | 01 | Pods, Deployments, Services e Ingress; service discovery (DNS do Kubernetes e service mesh) |
 | Ter | 02 | Requests, limits, QoS e probes |
 | Qua | 03 | HPA e cluster autoscaler |
 | Qui | 04 | Estratégias de deploy, rollback e custos |
