@@ -24,3 +24,10 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Relay cai após publicar: banco tem o registro, republica, duplicata | 000 · sessão 03 | 010, 011 |
 | At-most-once vs. at-least-once (definições trocadas) | 000 · sessão 03 | 008, 010 |
 | `SETNX` + `EXPIRE` não é atômico (chave sem TTL); usar `SET NX EX` | 000 · sessão 03 | 006, 010 |
+| Ordem no consumidor: efeito → commit = reentrega/duplica (errou no quiz de novo, disse "perde") | 000 · sessão 04 | 008, 010 |
+| At-most-once (definição trocada pela 3ª vez) | 000 · sessão 04 | 008, 010 |
+| Dedup por SELECT antes de processar é check-then-act; usar chave única | 000 · sessão 04 | 010 |
+| `Idempotency-Key` em provedor externo; repetir com a mesma chave após timeout (confunde com API Gateway) | 000 · sessão 04 | 010 |
+| Lock com TTL vencido: dois pods trabalham juntos; liberar com compare-and-delete; chave única/fencing como garantia | 000 · sessão 04 | 006, 010 |
+| Downstream lento: diminuir timeout (não aumentar); threads presas por espera esgotam o pool; CB abre | 000 · sessão 04 | 009 |
+| Responder só o que foi perguntado (lista de termos dilui a resposta) | 000 · sessão 04 | 017, 020 |
