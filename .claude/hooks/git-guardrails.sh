@@ -30,7 +30,7 @@ fi
 c="$(printf '%s' "$cmd" | tr '\n\t"'"'"'`' '     ' | tr -s ' ')"
 
 # Nada de git, gh ou .git no comando: libera sem custo.
-printf '%s' "$c" | grep -Eq '(^|[^[:alnum:]_-])(git|gh)([[:space:]]|$)|\.git|\.claude/|tools/git|GUARDRAILS' || exit 0
+printf '%s' "$c" | grep -Eq '(^|[^[:alnum:]_-])(git|gh)([[:space:]]|$)|\.git|\.claude/|tools/git|tools/seguranca|GUARDRAILS|SECURITY' || exit 0
 
 bloquear() {
   {
@@ -138,7 +138,7 @@ tem "gh[[:space:]]+(secret|variable)[[:space:]]+(set|delete|remove)" \
 
 # 8) O próprio guardrail: o agente não desliga nem afrouxa as regras sozinho.
 #    Mudanças nesses arquivos entram por patch/PR revisado pelo Caio (git am e git apply passam).
-G='(\.claude/settings[a-z.]*json|\.claude/hooks/|\.githooks/|tools/git/|GUARDRAILS\.md)'
+G='(\.claude/settings[a-z.]*json|\.claude/hooks/|\.githooks/|tools/git/|tools/seguranca/|GUARDRAILS\.md|SECURITY\.md)'
 tem "(^|[[:space:];&|(])(rm|mv|truncate|unlink|shred)[[:space:]]${S}${G}" \
   && bloquear "apagar ou mover arquivos do guardrail."
 tem "(sed|perl)[[:space:]]+${S}-[a-zA-Z]*i${S}${G}" \
