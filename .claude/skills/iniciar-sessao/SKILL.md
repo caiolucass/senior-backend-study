@@ -1,14 +1,16 @@
 ---
 name: iniciar-sessao
-description: Use quando o Caio disser "começar sessão" para abrir a sessão de estudo do dia.
+description: Use quando o Caio disser "começar sessão" para conduzir a sessão de estudo do dia (seg a sex, 1h30).
 ---
 
 1. Leia, nesta ordem: `.specify/memory/constitution.md` → `specs/README.md` → `specs/NNN-tema/spec.md` → `plan.md` → `tasks.md` da semana atual (a primeira spec em andamento ou com spec aprovada).
 2. Se `spec.md` ou `plan.md` da semana não existirem, ou se a spec não estiver **aprovada**, não comece: siga a skill `preparar-semana` primeiro.
-3. Em `tasks.md`, identifique a próxima sessão com tarefas `[ ]` e marque a primeira tarefa como `[~]`. Na primeira sessão da semana, mude o status em `specs/README.md` para "em andamento".
-4. Leia as notas da sessão anterior (`notas/sessao-YY.md`, na mesma pasta ou na spec anterior) e `.specify/memory/lacunas.md`.
-5. Revisão ativa (10 min): faça 3 perguntas rápidas sobre a sessão anterior, sem dar a resposta antes.
-6. Anuncie o tema do dia (do `plan.md`) e o critério de domínio da spec que ele atende ("no fim, você deve conseguir...").
-7. Conduza o conteúdo em blocos curtos (45 min no total). Depois de cada bloco, peça ao Caio para explicar e questione como entrevistador.
-8. Reserve 15 min para ele explicar o tema inteiro em voz alta (ou por texto), e aponte o que ficou raso.
-9. Ao final, diga que, quando ele disser "encerrar sessão", você gera notas, quiz, PDF e faz o push.
+3. Ache a sessão de hoje: o dia da semana na tabela "Distribuição por dia" do `plan.md` e a próxima `## Sessão YY` com tarefas `[ ]` em `tasks.md`. Se divergirem (sessão atrasada), siga a de `tasks.md` e avise. Marque a primeira tarefa como `[~]`. Na primeira sessão da semana, mude o status em `specs/README.md` para "em andamento".
+4. Leia as notas da sessão anterior (`notas/sessao-YY.md`, na mesma pasta ou na spec anterior), o quiz dela e `.specify/memory/lacunas.md`.
+5. **Revisão ativa (10 min):** 3 perguntas rápidas sobre a sessão anterior, priorizando as lacunas abertas, sem dar a resposta antes. Corrija o que vier raso.
+6. Anuncie o tema do dia (do `plan.md`) e o critério de domínio que ele atende ("no fim, você deve conseguir...").
+7. **Conceito (45 min):** ensine do zero em blocos curtos, cada um ligado a uma falha real de produção e com exemplo em Java/Spring (configuração, anotação ou trecho de código só para ilustrar, sem laboratório). Se o tema tiver animação em `site/animacoes/index.html` (campo `spec`/`ses`), passe o link https://caiolucass.github.io/senior-backend-study/animacoes/ e o vídeo `site/animacoes/videos/<id>.mp4`. Depois de cada bloco, peça ao Caio para explicar e questione como entrevistador: garantias, trade-offs, o que acontece quando falha.
+8. **Explicar em voz alta (15 min):** ele explica o tema inteiro (voz ou texto) como numa entrevista; faça 3 a 5 perguntas de follow-up de entrevistador e aponte o que ficou raso.
+9. Na sexta, troque os passos 7 e 8 por perguntas de entrevista, estudos de caso de falha (você descreve, ele diagnostica) e a história comportamental da semana (spec 017).
+10. Sem laboratórios nem projeto prático, a menos que o Caio peça.
+11. **Quiz e registro (20 min):** quando o tempo de conceito e explicação acabar, ou quando o Caio disser "encerrar sessão", siga `.claude/skills/encerrar-sessao/SKILL.md` (quiz de até 10 perguntas, notas, PDF, site e push).
