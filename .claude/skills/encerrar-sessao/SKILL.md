@@ -11,5 +11,6 @@ description: Use quando o Caio disser "encerrar sessão" para registrar a sessã
 6. Regere `pdf/estudo-acumulado.pdf` concatenando todas as `specs/*/notas/sessao-*.md`, em ordem de spec e de sessão (ex.: `pandoc` ou outro conversor disponível). Se não houver conversor, avise e siga sem o PDF.
 7. Regere o site: `node site/build.mjs` (atualiza `site/data.js` com as notas, o quiz e o progresso). Se não houver Node, avise e siga.
 8. **Animação:** ajuste a animação do tema do dia em `site/animacoes/index.html` com o que a sessão mostrou (passos que ele errou viram destaque; preencha `slip` com os erros do quiz). Se o tema ainda não tiver animação, crie seguindo `.claude/skills/gerar-animacoes/SKILL.md`. Rode `python tools/roadmap/gerar.py`.
-9. Commit e push: `git add . && git commit -m "semana XX - sessão YY: tema" && git push`. Sem force-push.
-10. Responda com um resumo de 3 linhas: o que foi estudado, a nota do quiz e a próxima sessão.
+9. **Notion (base de consulta):** rode `python tools/notion/exportar.py <arquivos novos ou alterados>` (notas, quiz, `lacunas.md`; ex.: os de `git status --porcelain`). Para cada entrada do JSON, procure na base "Notas de estudo" (página "Base de estudo — senior-backend-study" no Notion do Caio) a linha com o mesmo `Caminho`: se existir, troque o conteúdo e as propriedades; se não, crie a linha com `properties` e `content`. O repo é a fonte da verdade; nunca edite no Notion o que não veio do repo. Sem conector do Notion, avise e siga.
+10. Commit e push: `git add . && git commit -m "semana XX - sessão YY: tema" && git push`. Sem force-push.
+11. Responda com um resumo de 3 linhas: o que foi estudado, a nota do quiz e a próxima sessão.

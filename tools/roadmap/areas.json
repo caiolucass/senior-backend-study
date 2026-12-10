@@ -386,6 +386,12 @@
     "019:10,019:14",
     "",
     ""
+   ],
+   [
+    "RAG e busca semântica (chunking, embeddings, banco vetorial)",
+    "019:15",
+    "",
+    ""
    ]
   ]
  }

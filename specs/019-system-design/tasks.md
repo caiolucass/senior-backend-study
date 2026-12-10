@@ -90,6 +90,16 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [ ] T054 Aprofundamento, falhas, gargalos, trade-offs e observabilidade
 - [ ] T055 Avaliação de 1 a 5, registro do caso, lacunas e commit
 
+## Caso 12 — RAG / busca semântica (45 min, sem consulta)
+
+Foco: ingestão (chunking, embeddings, upsert no banco vetorial), retrieval (similaridade, busca híbrida, reranking, top-k), geração (prompt com contexto, citações), avaliação (recall do retrieval, respostas fiéis ao contexto) e falhas (documento desatualizado, permissão por usuário, custo e latência do modelo).
+
+- [ ] T056 Enunciado, requisitos funcionais e não funcionais
+- [ ] T057 Estimativas: documentos, chunks, tamanho dos vetores, QPS de consulta e custo por pergunta
+- [ ] T058 API, modelo de dados (chunks, metadados, vetores) e arquitetura de alto nível (ingestão e consulta)
+- [ ] T059 Aprofundamento, falhas, gargalos, trade-offs e observabilidade (qualidade da resposta)
+- [ ] T060 Avaliação de 1 a 5, registro do caso, lacunas e commit
+
 ## Saídas
 
 Geradas pela skill `system-design`.
@@ -107,3 +117,4 @@ Geradas pela skill `system-design`.
 | 09 | [casos/09-streaming-de-video.md](casos/09-streaming-de-video.md) |
 | 10 | [casos/10-busca-e-crawler.md](casos/10-busca-e-crawler.md) |
 | 11 | [casos/11-ride-hailing.md](casos/11-ride-hailing.md) |
+| 12 | [casos/12-rag-busca-semantica.md](casos/12-rag-busca-semantica.md) |

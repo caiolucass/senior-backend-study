@@ -4,7 +4,7 @@ Deriva da [spec.md](spec.md). Um caso por sábado, a partir da semana 4, conduzi
 
 ## Abordagem
 
-O Caio conduz e a IA faz o papel de entrevistador. Cada caso reaproveita o conteúdo das semanas anteriores: os primeiros casos treinam o método, os do meio exigem os temas de dados, mensageria e consistência, e do caso 07 em diante são simulações cronometradas sem consulta (os casos 09 a 11 vieram do roadmap de referência de system design).
+O Caio conduz e a IA faz o papel de entrevistador. Cada caso reaproveita o conteúdo das semanas anteriores: os primeiros casos treinam o método, os do meio exigem os temas de dados, mensageria e consistência, e do caso 07 em diante são simulações cronometradas sem consulta (os casos 09 a 11 vieram do roadmap de referência de system design; o caso 12, RAG, entrou porque aparece cada vez mais em entrevistas de backend e pode ser antecipado se a entrevista pedir).
 
 ## Distribuição
 
@@ -21,6 +21,7 @@ O Caio conduz e a IA faz o papel de entrevistador. Cada caso reaproveita o conte
 | Semana 12 | 09 — Streaming de vídeo (45 min, sem consulta) | 006 (CDN), 013 (S3), 008 (filas de transcodificação) |
 | Semana 13 | 10 — Busca e web crawler (45 min, sem consulta) | 005 (sharding), 008 (filas), 009 (rate limiting) |
 | Semana 14 | 11 — Ride-hailing (45 min, sem consulta) | 005 (índice geográfico, sharding), 008 (tempo real), 011 (consistência) |
+| Semana 15 | 12 — RAG / busca semântica (45 min, sem consulta) | 004 (índices, aqui vetoriais), 006 (cache de embeddings e respostas), 008 (pipeline de ingestão), 012 (avaliação e observabilidade) |
 
 Avaliação de 1 a 5 em: requisitos, estimativas, arquitetura, aprofundamento, trade-offs e comunicação.
 
@@ -30,6 +31,7 @@ Avaliação de 1 a 5 em: requisitos, estimativas, arquitetura, aprofundamento, t
 - *System Design Interview* (Alex Xu), vol. 2: "Payment system", "S3-like object storage", "Proximity service", "Nearby friends"
 - *System Design Interview* (Alex Xu), vol. 1: "Design YouTube", "Design a web crawler"
 - *Designing Data-Intensive Applications*: capítulos ligados ao caso da semana
+- RAG (caso 12): *AI Engineering* (Chip Huyen), capítulo de RAG e agentes; documentação do pgvector (índices HNSW e IVFFlat); artigo "Contextual Retrieval" da Anthropic (busca híbrida BM25 + embeddings e reranking)
 
 ## Riscos e pontos de atenção
 

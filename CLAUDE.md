@@ -60,6 +60,7 @@ Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
 - Animações: `site/animacoes/index.html` (um tema por objeto no array `T`); roadmap gerado em `site/roadmap/` por `tools/roadmap/gerar.py`.
 - Vídeos: `videos/NN-id.mp4`, fora do git; as cópias publicadas no site ficam versionadas em `site/animacoes/videos/<id>.mp4`.
 - PDF acumulado: `pdf/estudo-acumulado.pdf`, gerado a partir de todas as `specs/*/notas/` em ordem.
+- Notion: a base "Notas de estudo" é só uma cópia de leitura do repo, para busca; sincronizada por `tools/notion/exportar.py` ao encerrar a sessão.
 
 ## Commits
 
