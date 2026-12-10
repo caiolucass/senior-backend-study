@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Valida a mensagem de commit. Padrões em GUARDRAILS.md.
+msg="$(grep -v '^#' "$1" | head -1)"
+case "$msg" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+escopos='semana [0-9]{2} - sessão [0-9]{2}|spec [0-9]{3}|system design|simulação|specs|skills|site|animações|roadmap|tools|guardrails|docs|chore|refactor|fix'
+if printf '%s' "$msg" | grep -Eq "^($escopos): .{3,}$"; then
+  [ "${#msg}" -le 100 ] && exit 0
+  echo "commit-msg: título com ${#msg} caracteres; o limite é 100." >&2
+  exit 1
+fi
+cat >&2 <<MSG
+commit-msg: mensagem fora do padrão: "$msg"
+Use "<escopo>: <o que mudou>", com escopo entre:
+  semana XX - sessão YY | spec NNN | system design | simulação
+  specs | skills | site | animações | roadmap | tools | guardrails | docs | chore | refactor | fix
+Ex.: "semana 01 - sessão 02: TCP handshake e TIME_WAIT"
+MSG
+exit 1

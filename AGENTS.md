@@ -46,4 +46,4 @@ Os procedimentos ficam em `.claude/skills/<nome>/SKILL.md`. Agentes que não car
 - Mudança de escopo volta para a spec primeiro, depois para o plan e as tasks.
 - Não crie laboratórios ou projetos de código sem pedido explícito.
 - Não apague notas antigas; corrija acrescentando.
-- Um commit por sessão na `master`, mensagem `semana XX - sessão YY: tema` (ou `spec NNN: tema`). Nunca force-push, nunca commitar segredos.
+- Nada direto na `master`: branch `feature/<nome>`, um commit por sessão (`semana XX - sessão YY: tema` ou `spec NNN: tema`) e PR. Nunca force-push, nunca pular hooks, nunca commitar segredos. Regras em [GUARDRAILS.md](GUARDRAILS.md).

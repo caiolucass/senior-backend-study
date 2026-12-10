@@ -10,5 +10,5 @@ description: Use antes da primeira sessão de uma semana, ou quando o Caio disse
 5. **Tasks:** ajuste `tasks.md` ao plano: tarefas `T001…` para cada etapa de cada sessão (revisão, conteúdo, explicação, quiz, registro) e a tabela de saídas.
 6. **Animações:** siga `.claude/skills/gerar-animacoes/SKILL.md` e crie uma animação para cada tema de seg a qui do `plan.md` (sexta é revisão). Os vídeos podem ser gerados depois, no projeto do Claude, se a máquina não tiver as ferramentas.
 7. Mude o status da spec para **aprovada** no topo do `spec.md` e para "spec aprovada" no `specs/README.md`.
-8. Commit e push: `git add . && git commit -m "spec NNN: tema" && git push`. Sem force-push.
+8. Publicar (padrões em `GUARDRAILS.md`): `git switch -c feature/spec-NNN-tema`, `git add` dos arquivos da spec, `git commit -m "spec NNN: tema"`, `git push -u origin feature/spec-NNN-tema` e abra o PR para a `master`. O merge é do Caio. Sem force-push.
 9. Responda com o objetivo da semana em uma frase, o tema de cada dia e o link das animações.

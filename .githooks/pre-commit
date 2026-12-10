@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Hook de git: roda antes de cada commit (humano ou agente).
+# Ativação: bash tools/git/instalar-guardrails.sh
+set -u
+erro=0
+falha() { echo "pre-commit: $1" >&2; erro=1; }
+
+branch="$(git symbolic-ref --short -q HEAD 2>/dev/null)"
+if [ "$branch" = "master" ] || [ "$branch" = "main" ]; then
+  falha "commit direto na $branch. Crie a branch antes: git switch -c feature/<nome>"
+fi
+
+# Arquivos proibidos pelo nome.
+proibidos="$(git diff --cached --name-only --diff-filter=ACMR | grep -Ei '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|.*\.pem|.*\.key|.*\.p12|.*\.pfx|credentials(\.json)?|\.npmrc)$' | grep -v '\.env\.example$')"
+[ -n "$proibidos" ] && falha "arquivos com cara de segredo no commit:
+$proibidos"
+
+# Segredos no conteúdo adicionado.
+padroes='AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|gh[ousr]_[A-Za-z0-9]{36}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|xox[abprs]-[A-Za-z0-9-]{10,}|sk_live_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|ntn_[A-Za-z0-9]{40,}|secret_[A-Za-z0-9]{43}'
+achados="$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+[^+]' | grep -Eo "$padroes" | head -5)"
+[ -n "$achados" ] && falha "possível segredo no conteúdo (primeiros caracteres):
+$(printf '%s\n' "$achados" | cut -c1-12 | sed 's/$/…/')"
+
+# Arquivos grandes (GitHub recusa acima de 100 MB; aqui o limite é 25 MB).
+limite=$((25 * 1024 * 1024))
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  tam=$(wc -c < "$f" | tr -d ' ')
+  [ "$tam" -gt "$limite" ] && falha "$f tem $((tam / 1024 / 1024)) MB (limite 25 MB). Vídeos grandes ficam em /videos/, fora do git."
+done <<< "$(git diff --cached --name-only --diff-filter=ACMR)"
+
+# Marcadores de conflito esquecidos.
+git diff --cached -U0 --diff-filter=ACMR | grep -Eq '^\+(<<<<<<< |>>>>>>> |=======$)' \
+  && falha "marcador de conflito de merge no conteúdo."
+
+[ "$erro" = 0 ] || { echo "Commit recusado. Padrões em GUARDRAILS.md." >&2; exit 1; }
+exit 0
