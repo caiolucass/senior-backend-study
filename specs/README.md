@@ -10,7 +10,7 @@ Status: **não iniciada** · **spec aprovada** · **em andamento** · **concluí
 |---|---|---|---|
 | 000 | Diagnóstico | concluída | [000-diagnostico](000-diagnostico/spec.md) |
 | 001 | Fundamentos de redes e SO | spec aprovada | [001-redes-e-so](001-redes-e-so/spec.md) |
-| 002 | Concorrência em Java | não iniciada | [002-concorrencia-java](002-concorrencia-java/spec.md) |
+| 002 | Concorrência em Java | spec aprovada | [002-concorrencia-java](002-concorrencia-java/spec.md) |
 | 003 | JVM, GC e virtual threads | não iniciada | [003-jvm-gc-virtual-threads](003-jvm-gc-virtual-threads/spec.md) |
 | 004 | Banco de dados I: modelagem, índices, planos de execução | não iniciada | [004-banco-de-dados-i](004-banco-de-dados-i/spec.md) |
 | 005 | Banco de dados II: transações, isolamento, replicação, sharding, NoSQL | não iniciada | [005-banco-de-dados-ii](005-banco-de-dados-ii/spec.md) |
