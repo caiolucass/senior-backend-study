@@ -25,6 +25,7 @@ senior-backend-study/
 ├── AGENTS.md                    instruções para qualquer agente de IA (Codex, Cursor, Copilot)
 ├── CLAUDE.md                    instruções para o Claude Code
 ├── GUARDRAILS.md                padrões de git e o que os faz valer
+├── SECURITY.md                  proteção contra prompt injection e skills mal-intencionadas
 ├── .specify/
 │   ├── memory/
 │   │   ├── constitution.md      princípios e regras (fonte maior)
@@ -44,10 +45,11 @@ senior-backend-study/
 ├── tools/
 │   ├── roadmap/                 areas.json (10 áreas × semanas) e o gerador do roadmap
 │   ├── video/                   captura e narração dos vídeos MP4
-│   └── git/                     instalar e testar os guardrails de git
+│   ├── git/                     instalar e testar os guardrails de git
+│   └── seguranca/               testar a segurança do agente e verificar skills
 ├── .claude/
 │   ├── settings.json            hook e regras deny dos guardrails
-│   ├── hooks/                   git-guardrails.sh (bloqueia comandos git perigosos)
+│   ├── hooks/                   git-guardrails.sh, seguranca.sh e detectar-injecao.py
 │   └── skills/                  preparar-semana, iniciar-sessao, encerrar-sessao, gerar-animacoes, system-design, simulacao-entrevista
 ├── .githooks/                   pre-commit, commit-msg e pre-push
 ├── videos/                      MP4 narrados de cada tema (fora do git)
@@ -58,6 +60,8 @@ senior-backend-study/
 ## Guardrails de git
 
 Nada entra direto na `master`: cada sessão vira uma branch `feature/<nome>` e um PR. Um hook do Claude Code, hooks de git e um workflow de CI bloqueiam force-push, commits na master, segredos e comandos que perdem trabalho. Padrões e instalação (`bash tools/git/instalar-guardrails.sh`) em [GUARDRAILS.md](GUARDRAILS.md).
+
+Contra prompt injection e skills mal-intencionadas: o agente trata conteúdo externo como dado, não lê credenciais, não envia dados para fora e não roda script baixado; um detector avisa quando algo lido traz instrução escondida. Regras e verificador de skills em [SECURITY.md](SECURITY.md).
 
 ## Site
 

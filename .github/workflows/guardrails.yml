@@ -43,6 +43,12 @@ jobs:
       - name: Testes do guardrail do Claude Code
         run: bash tools/git/testar-guardrails.sh
 
+      - name: Testes da segurança do agente
+        run: bash tools/seguranca/testar-seguranca.sh
+
+      - name: Verificar skills do repositório
+        run: bash tools/seguranca/verificar-skills.sh
+
   segredos:
     runs-on: ubuntu-latest
     steps:

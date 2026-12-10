@@ -23,7 +23,33 @@
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./**/*.pem)",
-      "Read(./**/*.key)"
+      "Read(./**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.config/gh/**)",
+      "Read(~/AppData/Roaming/GitHub CLI/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.claude.json)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.pfx)",
+      "Edit(./SECURITY.md)",
+      "Write(./SECURITY.md)",
+      "Edit(./tools/seguranca/**)",
+      "Write(./tools/seguranca/**)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Bash(gh auth token:*)"
     ]
   },
   "hooks": {
@@ -34,9 +60,25 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-guardrails.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/seguranca.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch|Read|Bash|Grep|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detectar-injecao.sh\""
           }
         ]
       }
     ]
-  }
+  },
+  "enableAllProjectMcpServers": false
 }
