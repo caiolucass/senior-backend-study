@@ -1,0 +1,55 @@
+name: Guardrails
+
+# Rede de segurança no servidor: vale mesmo se alguém pular os hooks locais.
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  padroes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Nome da branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if ! printf '%s' "$BRANCH" | grep -Eq '^(feature/[a-z0-9][a-z0-9._-]*|claude/[A-Za-z0-9._/-]+)$'; then
+            echo "::error::Branch '$BRANCH' fora do padrão. Use feature/<nome-em-kebab-case>."
+            exit 1
+          fi
+
+      - name: Mensagens de commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          erro=0
+          while IFS= read -r sha; do
+            git log -1 --format=%B "$sha" > /tmp/msg
+            if ! bash .githooks/commit-msg /tmp/msg; then
+              echo "::error::Commit $sha fora do padrão."
+              erro=1
+            fi
+          done < <(git rev-list --no-merges "$BASE..$HEAD")
+          exit $erro
+
+      - name: Testes do guardrail do Claude Code
+        run: bash tools/git/testar-guardrails.sh
+
+  segredos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false

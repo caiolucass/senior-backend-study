@@ -11,4 +11,4 @@ description: Use quando o Caio for fazer ou trouxer o resultado de uma simulaç�
    Acrescente o foco: "foque em <tema da semana>", "me peça para desenhar <caso>" ou "foque em decisões técnicas, conflitos e impacto, cobrando números concretos".
 3. Quando o Caio voltar com a transcrição ou o feedback, extraia as lacunas e transforme cada uma em 1 ou 2 exercícios.
 4. Registre em `specs/020-simulacoes-entrevista/registros/NN-formato.md` (data, formato, notas, lacunas, exercícios), marque as tarefas como `[x]` com a data em `tasks.md` e adicione as lacunas em `.specify/memory/lacunas.md`.
-5. Commit (`simulação: formato`) e push.
+5. Publique numa branch `feature/simulacao-NN-formato` com commit `simulação: formato` e abra o PR (padrões em `GUARDRAILS.md`).

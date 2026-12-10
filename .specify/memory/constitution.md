@@ -86,9 +86,10 @@ Regras:
 
 ## Commits
 
-- Um commit por sessão, direto na `master`.
-- Mensagem: `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`).
-- Nunca usar force-push. Nunca commitar segredos.
+- A `master` é protegida: tudo entra por pull request de uma branch `feature/<nome>`, e o merge é do Caio.
+- Um commit por sessão, com mensagem `<escopo>: <o que mudou>` (`semana XX - sessão YY: tema`, `spec NNN: tema`, `system design: caso`, `simulação: formato`).
+- Nunca force-push, nunca reescrever histórico publicado, nunca descartar trabalho sem volta, nunca pular hooks, nunca commitar segredos.
+- As regras completas e o que as faz valer (hook do Claude Code, hooks de git e CI) estão em [GUARDRAILS.md](../../GUARDRAILS.md).
 
 ## Governança
 
@@ -101,3 +102,4 @@ Regras:
 |---|---|---|
 | 1.0.0 | 2026-12-06 | Ratificação: adoção do Spec-Driven Development |
 | 1.1.0 | 2026-12-08 | Regras novas do diagnóstico: estimativa de carga no aquecimento e uma história comportamental por sexta |
+| 1.2.0 | 2026-12-10 | Commits via PR de `feature/<nome>` (não mais direto na master) e guardrails de git aplicados por hooks e CI |

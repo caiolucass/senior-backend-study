@@ -64,6 +64,7 @@ Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
 
 ## Commits
 
-- Um commit por sessão, direto na `master`.
-- Mensagem: `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`).
-- Nunca usar force-push. Nunca commitar segredos.
+- Nunca commit nem push na `master`. Crie `feature/<nome>`, commite, suba e abra o PR; o merge é do Caio.
+- Um commit por sessão. Mensagem: `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`).
+- Nunca force-push, `reset --hard`, `clean -f`, `branch -D`, `--no-verify` ou merge de PR. Nunca commitar segredos.
+- O hook `.claude/hooks/git-guardrails.sh` bloqueia esses comandos. Se bloquear, não contorne: explique ao Caio e deixe que ele decida. Regras completas em [GUARDRAILS.md](GUARDRAILS.md).

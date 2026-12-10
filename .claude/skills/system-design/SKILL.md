@@ -10,4 +10,4 @@ description: Use aos sábados ou quando o Caio pedir "system design" para conduz
 5. Nos casos 07 e 08, cronometre 45 min e não dê dicas.
 6. No fim, avalie de 1 a 5: requisitos, estimativas, arquitetura, aprofundamento, trade-offs, comunicação.
 7. Salve em `specs/019-system-design/casos/NN-caso.md`: enunciado, solução do Caio, solução de referência, diagrama em Mermaid, avaliação e lacunas.
-8. Marque as tarefas do caso como `[x]` com a data em `specs/019-system-design/tasks.md`, registre lacunas em `.specify/memory/lacunas.md`, faça commit (`system design: caso`) e push.
+8. Marque as tarefas do caso como `[x]` com a data em `specs/019-system-design/tasks.md`, registre lacunas em `.specify/memory/lacunas.md`, publique numa branch `feature/system-design-NN-caso` com commit `system design: caso` e abra o PR (padrões em `GUARDRAILS.md`).
