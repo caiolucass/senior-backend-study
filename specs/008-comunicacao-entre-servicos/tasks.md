@@ -2,18 +2,18 @@
 
 Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento · `[x]` feito (com data, ex.: `[x] 2026-12-07`).
 
-## Sessão 01 — REST: design, versionamento e erros
+## Sessão 01 — REST: design, versionamento e erros; GraphQL (N+1 e custo de consulta)
 
 - [ ] T001 Revisão ativa da sessão anterior (10 min)
-- [ ] T002 Conteúdo: REST: design, versionamento e erros (45 min)
+- [ ] T002 Conteúdo: REST: design, versionamento e erros; GraphQL (N+1 e custo de consulta) (45 min)
 - [ ] T003 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T004 Quiz da sessão (10 min)
 - [ ] T005 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 02 — gRPC e Protobuf
+## Sessão 02 — gRPC e Protobuf; tempo real: WebSockets, SSE e long polling
 
 - [ ] T006 Revisão ativa da sessão anterior (10 min)
-- [ ] T007 Conteúdo: gRPC e Protobuf (45 min)
+- [ ] T007 Conteúdo: gRPC e Protobuf; tempo real: WebSockets, SSE e long polling (45 min)
 - [ ] T008 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T009 Quiz da sessão (10 min)
 - [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)

@@ -18,10 +18,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [ ] T009 Quiz da sessão (10 min)
 - [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 03 — Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB
+## Sessão 03 — Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB; multi-região active-active e failover por DNS
 
 - [ ] T011 Revisão ativa da sessão anterior (10 min)
-- [ ] T012 Conteúdo: Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB (45 min)
+- [ ] T012 Conteúdo: Storage e bancos gerenciados: S3, EBS, RDS/Aurora, DynamoDB; multi-região active-active e failover por DNS (45 min)
 - [ ] T013 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T014 Quiz da sessão (10 min)
 - [ ] T015 Registro: notas, quiz, lacunas e commit (10 min)

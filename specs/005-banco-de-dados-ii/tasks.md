@@ -18,10 +18,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 - [ ] T009 Quiz da sessão (10 min)
 - [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
 
-## Sessão 03 — Replicação e lag de réplica
+## Sessão 03 — Replicação e lag de réplica; quórum (W + R > N) e eleição de líder
 
 - [ ] T011 Revisão ativa da sessão anterior (10 min)
-- [ ] T012 Conteúdo: Replicação e lag de réplica (45 min)
+- [ ] T012 Conteúdo: Replicação e lag de réplica; quórum (W + R > N) e eleição de líder (45 min)
 - [ ] T013 Explicação em voz alta, com perguntas de entrevistador (15 min)
 - [ ] T014 Quiz da sessão (10 min)
 - [ ] T015 Registro: notas, quiz, lacunas e commit (10 min)

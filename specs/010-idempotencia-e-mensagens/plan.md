@@ -13,7 +13,7 @@ Partir das garantias reais de entrega, mostrar que a duplicidade é inevitável 
 | Seg | 01 | Garantias de entrega: at-most-once, at-least-once, exactly-once |
 | Ter | 02 | Idempotência em APIs e chaves de idempotência |
 | Qua | 03 | Consumidores idempotentes e deduplicação |
-| Qui | 04 | DLQ, poison messages, ordem e exactly-once no Kafka |
+| Qui | 04 | DLQ, poison messages, ordem e exactly-once no Kafka; backpressure e consumer lag |
 | Sex | 05 | Casos de falha e perguntas de entrevista: cobrança dupla, poison message travando a partição, reprocessamento duplicado |
 
 ## Materiais

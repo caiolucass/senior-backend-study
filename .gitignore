@@ -27,4 +27,4 @@ __pycache__/
 *.key
 
 # vídeos narrados (gerados, grandes)
-videos/
+/videos/
