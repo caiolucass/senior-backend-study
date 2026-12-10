@@ -11,4 +11,5 @@ description: Use quando o Caio for fazer ou trouxer o resultado de uma simulaç�
    Acrescente o foco: "foque em <tema da semana>", "me peça para desenhar <caso>" ou "foque em decisões técnicas, conflitos e impacto, cobrando números concretos".
 3. Quando o Caio voltar com a transcrição ou o feedback, extraia as lacunas e transforme cada uma em 1 ou 2 exercícios.
 4. Registre em `specs/020-simulacoes-entrevista/registros/NN-formato.md` (data, formato, notas, lacunas, exercícios), marque as tarefas como `[x]` com a data em `tasks.md` e adicione as lacunas em `.specify/memory/lacunas.md`.
-5. Commit (`simulação: formato`) e push.
+5. Sincronize o registro com o Notion (`python tools/notion/exportar.py <registro> .specify/memory/lacunas.md`) e abra o PR numa branch `feature/<nome>` (commit `simulação: formato`).
+6. Nas semanas 17 e 18, se o Caio quiser, use um agente de voz no ElevenLabs com a base do Notion como knowledge base, no lugar do modo de voz do app.

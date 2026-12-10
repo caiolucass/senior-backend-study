@@ -4,7 +4,7 @@ Instruções para qualquer agente de IA (Claude Code, Codex, Cursor, Copilot) qu
 
 ## Propósito
 
-Repositório de estudos do Caio, engenheiro backend pleno (Java, Spring, AWS, Redis, Kubernetes), na preparação para nível sênior. Não há código de aplicação: o conteúdo é Markdown, quizzes e um PDF acumulado.
+Repositório de estudos do Caio, engenheiro backend pleno (Java, Spring, AWS, Redis, Kubernetes), na preparação para nível sênior. Não há código de aplicação: o conteúdo é Markdown, quizzes, um PDF acumulado, o site com animações e vídeos e scripts de apoio em `tools/`.
 
 ## Spec-Driven Development
 
@@ -25,6 +25,8 @@ Antes de uma sessão, leia nesta ordem:
 5. `specs/NNN-tema/tasks.md`: passos. Tarefas `T001…` de cada sessão, com status.
 6. `.specify/memory/lacunas.md`: pontos fracos abertos.
 
+O Notion (base "Notas de estudo") é uma cópia de leitura destes arquivos, para busca semântica. Nunca edite lá o que não veio do repo. A sincronização é feita por `tools/notion/exportar.py` (ver `tools/notion/README.md`).
+
 Templates para novas specs: `.specify/templates/`.
 
 ## Comandos e skills
@@ -38,6 +40,7 @@ Os procedimentos ficam em `.claude/skills/<nome>/SKILL.md`. Agentes que não car
 | "encerrar sessão" | `.claude/skills/encerrar-sessao/SKILL.md` |
 | "system design" | `.claude/skills/system-design/SKILL.md` |
 | "simulação" | `.claude/skills/simulacao-entrevista/SKILL.md` |
+| "animação" ou "vídeo" | `.claude/skills/gerar-animacoes/SKILL.md` |
 
 ## Regras
 
@@ -45,5 +48,7 @@ Os procedimentos ficam em `.claude/skills/<nome>/SKILL.md`. Agentes que não car
 - Siga as convenções da constituição: notas em `specs/NNN-tema/notas/sessao-YY.md`, quizzes em `specs/NNN-tema/quizzes/sessao-YY.md`, casos em `specs/019-system-design/casos/`, simulações em `specs/020-simulacoes-entrevista/registros/`.
 - Mudança de escopo volta para a spec primeiro, depois para o plan e as tasks.
 - Não crie laboratórios ou projetos de código sem pedido explícito.
+- Faça uma pergunta por vez nas sessões, no quiz e nas simulações.
+- Ao encerrar uma sessão, sincronize as notas novas com o Notion; ao começar, busque lá os erros recorrentes do tema.
 - Não apague notas antigas; corrija acrescentando.
-- Um commit por sessão na `master`, mensagem `semana XX - sessão YY: tema` (ou `spec NNN: tema`). Nunca force-push, nunca commitar segredos.
+- Uma branch `feature/<nome>` por entrega e PR para a `master` (o Caio faz o merge). Mensagem `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`). Nunca force-push, nunca commitar segredos.

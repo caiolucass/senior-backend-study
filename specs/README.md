@@ -37,6 +37,12 @@ Aprovados ao fim da spec 000 (ver [notas da sessão 02](000-diagnostico/notas/se
 - **Mais tempo e profundidade:** 001 (redes), 007 (escala e estimativa de carga), 009 a 011 (resiliência, idempotência, consistência).
 - **Menos tempo:** 013 (AWS), com foco só em falhas e limites.
 - **Comportamental desde a semana 1:** uma história escrita toda sexta (registrada na spec 017).
-- **Aquecimento diário:** 2 minutos de estimativa de carga antes da revisão ativa.
+- **Aquecimento diário:** 2 minutos de estimativa de carga antes da revisão ativa (pausado a pedido do Caio em 2026-12-09).
+
+## Ajustes de 2026-12-10
+
+- **Caso 12 de system design:** RAG / busca semântica, no sábado da semana 15 ([spec 019](019-system-design/spec.md)).
+- **Notion como base de consulta:** cópia de leitura do repo, sincronizada ao encerrar cada sessão e usada ao começar a próxima para achar erros recorrentes ([tools/notion](../tools/notion/README.md)).
+- **Sessões:** uma pergunta por vez; o bloco de conceito começa pelo vídeo do tema.
 
 Lacunas abertas: [.specify/memory/lacunas.md](../.specify/memory/lacunas.md).

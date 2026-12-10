@@ -27,7 +27,10 @@ A constituição é a fonte maior: objetivo, critérios de sucesso, princípios,
 
 - Ensinar do zero, em blocos curtos, sempre ligando o conceito a falhas reais de produção.
 - Depois de cada bloco, fazer o Caio explicar com as próprias palavras e questionar como um entrevistador: garantias, trade-offs, o que acontece quando falha.
-- Corrigir respostas rasas antes de avançar.
+- Corrigir respostas rasas antes de avançar. Cobrar a palavra exata (lock não é cache, retry não é fallback).
+- Uma pergunta por vez em toda a sessão (revisão, checagens, quiz): perguntar, esperar, corrigir, seguir.
+- Bloco de conceito com animação começa pelo vídeo do tema (`site/animacoes/videos/<id>.mp4`), mostrado na própria conversa, e o link https://caiolucass.github.io/senior-backend-study/animacoes/.
+- Na revisão, priorizar os erros recorrentes encontrados no Notion (base "Notas de estudo").
 - Sexta: perguntas de entrevista e estudos de caso de falha, sem conteúdo novo.
 
 | Comando do Caio | Procedimento |
@@ -40,6 +43,15 @@ A constituição é a fonte maior: objetivo, critérios de sucesso, princípios,
 | "animação" ou "vídeo" | `.claude/skills/gerar-animacoes/SKILL.md` |
 
 Ao ouvir um desses comandos, leia o SKILL.md correspondente e siga os passos.
+
+Nas sessões pelo projeto no claude.ai (nuvem), as skills do repo não carregam sozinhas; lá valem as skills da conta do Caio com o mesmo procedimento: `iniciar-sessao-estudo`, `encerrar-sessao-estudo`, `preparar-semana-estudo` e `gerar-animacoes-estudo`. Mudou uma skill do repo, atualize a da conta também.
+
+## Base de consulta no Notion (RAG)
+
+- O repo é a fonte da verdade; o Notion é só leitor. Página "Base de estudo — senior-backend-study", base "Notas de estudo": uma linha por nota, quiz, `lacunas.md`, caso de system design ou registro de simulação, com tipo, spec, sessão, data, nota do quiz e temas.
+- **Encerrar sessão:** `python tools/notion/exportar.py <arquivos>` gera o payload; cada linha é criada ou atualizada pelo `Caminho`. Detalhes em `tools/notion/README.md`.
+- **Começar sessão:** buscar no Notion os termos do tema do dia e usar os erros que se repetem na revisão e no quiz.
+- **Semanas finais:** a mesma base vira a knowledge base de um simulador por voz (ElevenLabs). Não construir antes disso.
 
 ## Skills instaladas de apoio
 
@@ -54,7 +66,7 @@ Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
 - Specs: `specs/NNN-tema/` com `spec.md`, `plan.md` e `tasks.md`.
 - Notas: `specs/NNN-tema/notas/sessao-YY.md`.
 - Quiz: `specs/NNN-tema/quizzes/sessao-YY.md`.
-- System design: `specs/019-system-design/casos/NN-caso.md`.
+- System design: `specs/019-system-design/casos/NN-caso.md` (12 casos; o 12 é RAG / busca semântica).
 - Simulações: `specs/020-simulacoes-entrevista/registros/NN-formato.md`.
 - Lacunas: `.specify/memory/lacunas.md`.
 - Animações: `site/animacoes/index.html` (um tema por objeto no array `T`); roadmap gerado em `site/roadmap/` por `tools/roadmap/gerar.py`.
@@ -64,6 +76,6 @@ Skills do Claude Code instaladas na máquina, usadas junto com as do projeto:
 
 ## Commits
 
-- Um commit por sessão, direto na `master`.
+- Uma branch `feature/<nome>` por entrega (sessão, spec, caso), com PR para a `master`; o Caio faz o merge. Depois do merge, só a `master` fica.
 - Mensagem: `semana XX - sessão YY: tema` (ou `spec NNN: tema`, `system design: caso`, `simulação: formato`).
 - Nunca usar force-push. Nunca commitar segredos.

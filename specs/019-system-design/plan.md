@@ -23,7 +23,9 @@ O Caio conduz e a IA faz o papel de entrevistador. Cada caso reaproveita o conte
 | Semana 14 | 11 — Ride-hailing (45 min, sem consulta) | 005 (índice geográfico, sharding), 008 (tempo real), 011 (consistência) |
 | Semana 15 | 12 — RAG / busca semântica (45 min, sem consulta) | 004 (índices, aqui vetoriais), 006 (cache de embeddings e respostas), 008 (pipeline de ingestão), 012 (avaliação e observabilidade) |
 
-Avaliação de 1 a 5 em: requisitos, estimativas, arquitetura, aprofundamento, trade-offs e comunicação.
+Avaliação de 1 a 5 em: requisitos, estimativas, arquitetura, aprofundamento, trade-offs e comunicação. Ao registrar o caso, ele também é sincronizado com o Notion (base "Notas de estudo").
+
+No caso 12 (RAG), o aprofundamento esperado é: tamanho e sobreposição dos chunks, modelo de embedding e dimensão dos vetores, índice vetorial (HNSW vs. IVFFlat, pgvector vs. banco dedicado), busca híbrida (palavra-chave + similaridade) com reranking, filtro de permissão por usuário antes do retrieval, reindexação quando o documento muda, avaliação (recall@k do retrieval e respostas fiéis ao contexto) e custo/latência por pergunta.
 
 ## Materiais
 

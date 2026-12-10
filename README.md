@@ -15,7 +15,7 @@ constituição  →  spec  →  plan  →  tasks  →  sessão
 
 - A [constituição](.specify/memory/constitution.md) define objetivo, critérios de sucesso, princípios, rotina e convenções.
 - Cada semana é uma pasta em [specs/](specs/README.md) com `spec.md`, `plan.md` e `tasks.md`. As notas e quizzes das sessões ficam dentro da mesma pasta.
-- System design (spec 019) e simulações de entrevista (spec 020) são trilhas de sábado com a mesma estrutura.
+- System design (spec 019, 12 casos, do encurtador de URL ao RAG) e simulações de entrevista (spec 020) são trilhas de sábado com a mesma estrutura.
 
 ## Estrutura
 
@@ -42,6 +42,7 @@ senior-backend-study/
 │   └── roadmap/                 roadmap de system design (gerado por tools/roadmap/gerar.py)
 ├── tools/
 │   ├── roadmap/                 areas.json (10 áreas × semanas) e o gerador do roadmap
+│   ├── notion/                  exportar.py: sincroniza notas, quizzes e lacunas com o Notion
 │   └── video/                   captura e narração dos vídeos MP4
 ├── .claude/skills/              preparar-semana, iniciar-sessao, encerrar-sessao, gerar-animacoes, system-design, simulacao-entrevista
 ├── videos/                      MP4 narrados de cada tema (fora do git)
@@ -61,6 +62,23 @@ O plano também existe como site navegável em [`site/`](site/README.md): trilha
 
 O procedimento está na skill `gerar-animacoes` (diga "animação" ou "vídeo").
 
+## Base de consulta no Notion (RAG)
+
+O repositório é a fonte da verdade. Ao encerrar cada sessão, as notas, o quiz e as lacunas novas são copiados para a base "Notas de estudo" no Notion (uma linha por arquivo, com tipo, spec, sessão, data, nota do quiz e temas), por meio de [`tools/notion/exportar.py`](tools/notion/README.md). O Notion indexa e faz a busca semântica, então não é preciso montar banco vetorial.
+
+- **Começar sessão:** a IA busca na base os erros que se repetem sobre o tema do dia e monta a revisão e o quiz em cima deles.
+- **Semanas finais:** a mesma base vira a knowledge base de um simulador de entrevista por voz (ElevenLabs).
+- Se a ferramenta mudar, nada se perde: a base continua aqui no repo.
+
+RAG (Retrieval-Augmented Generation) também virou tema de estudo: é o caso 12 de system design (chunking, embeddings, banco vetorial, retrieval e geração).
+
+## Como as sessões funcionam
+
+- Uma pergunta por vez em toda a sessão (revisão, checagens, quiz e simulações).
+- O bloco de conceito começa pelo vídeo do tema, mostrado na própria sessão.
+- Revisão e quiz priorizam os erros recorrentes encontrados no Notion e as lacunas abertas.
+- Cada entrega vai numa branch `feature/<nome>` com PR para a `master`.
+
 ## Workflow com IA
 
 - `AGENTS.md`: contexto em formato aberto, lido por Codex, Cursor e outros agentes.
@@ -68,7 +86,7 @@ O procedimento está na skill `gerar-animacoes` (diga "animação" ou "vídeo").
 - `.specify/memory/constitution.md` → `specs/NNN/spec.md` → `plan.md` → `tasks.md`: a ordem em que a IA lê antes de cada sessão.
 - `.claude/skills/`: procedimentos reutilizáveis. Diga "preparar semana", "começar sessão", "encerrar sessão", "system design", "simulação" ou "animação" e a skill correspondente é seguida.
 
-As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as reconhece sozinho, inclusive como comandos (`/iniciar-sessao`, `/encerrar-sessao`…); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente.
+As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as reconhece sozinho, inclusive como comandos (`/iniciar-sessao`, `/encerrar-sessao`…); o CLAUDE.md e o AGENTS.md apontam para elas, então funcionam em qualquer agente. No projeto do claude.ai, as mesmas rotinas estão salvas como skills da conta (`iniciar-sessao-estudo`, `encerrar-sessao-estudo`, `preparar-semana-estudo`, `gerar-animacoes-estudo`).
 
 ## Índice das sessões
 

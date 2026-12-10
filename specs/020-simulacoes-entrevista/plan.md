@@ -10,7 +10,9 @@ Feita no modo de voz do app Claude, com este prompt:
 
 Acrescente o foco conforme o formato: "foque em <tema da semana>", "me peça para desenhar <caso>" ou "foque em decisões técnicas, conflitos e impacto, cobrando números concretos".
 
-Depois de cada simulação, os pontos onde travei viram exercícios para as semanas seguintes e entram em `.specify/memory/lacunas.md`.
+Depois de cada simulação, os pontos onde travei viram exercícios para as semanas seguintes e entram em `.specify/memory/lacunas.md`. O registro também é sincronizado com o Notion (base "Notas de estudo").
+
+Nas semanas finais (17 e 18), a opção é um agente de voz no ElevenLabs com a base do Notion como knowledge base, para que o entrevistador pergunte justamente sobre os meus erros recorrentes. Depende de créditos, por isso fica para o fim.
 
 ## Distribuição
 

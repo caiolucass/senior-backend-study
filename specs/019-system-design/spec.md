@@ -48,7 +48,7 @@ Casos, em ordem de dificuldade:
 - [ ] Consigo fazer estimativas de ordem de grandeza em menos de 5 minutos
 - [ ] Consigo escolher 2 ou 3 pontos para aprofundar e justificar a escolha
 - [ ] Consigo apontar o principal modo de falha de cada componente
-- [ ] Consigo resolver os casos 07 e 08 em 45 minutos, sem consulta
+- [ ] Consigo resolver os casos 07 a 12 em 45 minutos, sem consulta (incluindo o caso 12, RAG)
 - [ ] Consigo nota ≥ 4 de 5 em todos os critérios da avaliação nos dois últimos casos
 
 ## Perguntas de entrevista-alvo
