@@ -36,11 +36,11 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 
 ## Sessão 05 — Reforço: histórias de 3 min (discordância técnica e incidente)
 
-- [ ] T021 Revisão ativa da sessão anterior (10 min)
-- [ ] T022 Conteúdo: histórias de 3 min, discordância técnica e incidente, com números consistentes (45 min)
-- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
-- [ ] T024 Quiz da sessão (10 min)
-- [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-11 T021 Revisão ativa da sessão anterior (10 min)
+- [x] 2026-12-11 T022 Conteúdo: histórias de 3 min, discordância técnica e incidente, com números consistentes (45 min)
+- [x] 2026-12-11 T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [x] 2026-12-11 T024 Quiz da sessão (10 min)
+- [x] 2026-12-11 T025 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Saídas
 
@@ -52,3 +52,4 @@ Geradas pela skill `encerrar-sessao`.
 | 02 | [notas/sessao-02.md](notas/sessao-02.md) | [quizzes/sessao-02.md](quizzes/sessao-02.md) |
 | 03 | [notas/sessao-03.md](notas/sessao-03.md) | [quizzes/sessao-03.md](quizzes/sessao-03.md) |
 | 04 | [notas/sessao-04.md](notas/sessao-04.md) | [quizzes/sessao-04.md](quizzes/sessao-04.md) |
+| 05 | [notas/sessao-05.md](notas/sessao-05.md) | [quizzes/sessao-05.md](quizzes/sessao-05.md) |
