@@ -92,6 +92,7 @@ As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as
 | 00 | 02 | Calibragem e ajuste do plano | [notas](specs/000-diagnostico/notas/sessao-02.md) | [quiz](specs/000-diagnostico/quizzes/sessao-02.md) |
 | 00 | 03 | Reforço: transactional outbox | [notas](specs/000-diagnostico/notas/sessao-03.md) | [quiz](specs/000-diagnostico/quizzes/sessao-03.md) |
 | 00 | 04 | Reforço: at-least-once, consumidor idempotente, SET NX EX e retry storm | [notas](specs/000-diagnostico/notas/sessao-04.md) | [quiz](specs/000-diagnostico/quizzes/sessao-04.md) |
+| 00 | 05 | Reforço: histórias de 3 min (discordância técnica e incidente) | [notas](specs/000-diagnostico/notas/sessao-05.md) | [quiz](specs/000-diagnostico/quizzes/sessao-05.md) |
 
 ## Progresso
 

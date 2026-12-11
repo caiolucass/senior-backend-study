@@ -187,7 +187,7 @@ filter:(x,y)=>`<path class="ic" d="M${x+1},${y+3} h20 l-8,9 v8 l-4,2 v-10 z"/>`,
 doc:(x,y)=>`<path class="ic" d="M${x+3},${y+1} h11 l5,5 v16 h-16 z M${x+7},${y+11} h8 M${x+7},${y+15} h8 M${x+7},${y+19} h5"/>`,
 code:(x,y)=>`<path class="ic" d="M${x+7},${y+5} l-6,7 l6,7 M${x+15},${y+5} l6,7 l-6,7"/>`,
 apps:(x,y)=>[0,1,2,3].map(k=>`<rect class="${k===3?'ic':'icf'}" x="${x+1+(k%2)*11}" y="${y+2+Math.floor(k/2)*11}" width="9" height="9" rx="2"/>`).join('')};
-const KIND=[[/Postgres|Banco/,'db'],[/Índice/,'db'],[/EXPLAIN/,'doc'],[/Kafka|Partição/,'queue'],[/Redis|Nó \d/,'cache'],[/LB/,'lb'],[/Navegador/,'browser'],[/Pod/,'pod'],[/Relay/,'relay'],[/Consumidor/,'gear'],[/Breaker/,'breaker'],[/DNS/,'globe'],[/TCP/,'link'],[/TLS/,'lock'],[/Filtros/,'filter'],[/Controller|Dispatcher/,'code'],[/Apps/,'apps']];
+const KIND=[[/Postgres|Banco/,'db'],[/Índice/,'db'],[/EXPLAIN/,'doc'],[/Kafka|Partição|SQS/,'queue'],[/Redis|Nó \d/,'cache'],[/LB/,'lb'],[/Navegador/,'browser'],[/Pod/,'pod'],[/Relay/,'relay'],[/Consumidor/,'gear'],[/Breaker/,'breaker'],[/DNS/,'globe'],[/TCP/,'link'],[/TLS/,'lock'],[/Filtros/,'filter'],[/Controller|Dispatcher/,'code'],[/Apps/,'apps']];
 const kindOf=t=>(KIND.find(k=>k[0].test(t))||[0,'svc'])[1];
 const box=(x,y,w,h,t,o={})=>{const k=o.k||kindOf(t),bh=h<=100?30:36;return `<g class="node"${A(o)}><rect class="sh" x="${x+4}" y="${y+5}" width="${w}" height="${h}" rx="8"/><rect class="bd" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><path class="bn" d="M${x+1},${y+bh} V${y+8} a7,7 0 0 1 7,-7 H${x+w-8} a7,7 0 0 1 7,7 V${y+bh} z"/><line class="hl" x1="${x+8}" y1="${y+2.5}" x2="${x+w-8}" y2="${y+2.5}"/>${ICON[k](x+9,y+(bh-24)/2+1)}<text class="t" x="${x+40}" y="${y+bh/2+6}">${t}</text>${o.sub?`<text class="s" x="${x+12}" y="${y+bh+19}">${o.sub}</text>`:''}</g>`};
 const tbl=(x,y,w,n,rows,o={})=>`<g class="tb"${A(o)}><rect class="h" x="${x}" y="${y}" width="${w}" height="24"/><text class="n" x="${x+8}" y="${y+17}">${n}</text><rect class="b" x="${x}" y="${y+24}" width="${w}" height="${(o.h||3)*26+8}"/>${rows.map(r=>`<text class="r"${A(r)} x="${x+8}" y="${y+48+(r.i||0)*26}">${r.t}</text>`).join('')}</g>`;
@@ -421,7 +421,48 @@ steps:[
 ['Reentrega','Ao reiniciar, lê a 7 de novo e baixa o estoque outra vez. Nunca perde, pode duplicar.','Ao voltar, lê a sete de novo e baixa o estoque outra vez. At least once: nunca perde, mas pode duplicar.'],
 ['Idempotência fecha a conta','Com o <code>event_id</code> gravado com chave única na mesma transação do efeito, a segunda vez não faz nada. At-least-once + idempotência = efeito exactly-once.','A solução é idempotência: gravar o id do evento com chave única, na mesma transação. At least once mais idempotência dá efeito exactly once.']],
 take:['At-most-once: commit antes de processar. Pode perder, nunca duplica.','At-least-once: processa antes do commit. Nunca perde, pode duplicar.','Entrega exactly-once não existe; efeito exactly-once sim, com idempotência.'],
-slip:['Trocar a definição de at-most-once no quiz (3 sessões seguidas).','Dizer que a mensagem se perde quando o efeito vem antes do commit: ela é reentregue e duplica.']},
+slip:['Trocar a definição de at-most-once no quiz (3 sessões seguidas).','Dizer que a mensagem se perde quando o efeito vem antes do commit: ela é reentregue e duplica.','Dizer que “estabelecer at-least-once” resolve duplicata: at-least-once é a causa.','Descrever o visibility timeout do SQS como tempo em que a mensagem fica disponível: é o tempo em que fica invisível depois de recebida.']},
+
+{id:'visibility',name:'Visibility timeout do SQS e duplicata',ses:'S05',spec:'000',code:{a:`@SqsListener("outbound")
+void on(Mensagem m) {
+  // banco lento: às vezes 45 s
+  var c = comprovante.gerar(m);
+  whatsapp.enviar(c);
+} // só aqui a mensagem é apagada`,b:`# fila SQS
+VisibilityTimeout: 30    # < p99 (45 s)
+# correção: acima do p99
+VisibilityTimeout: 120`,c:`@Transactional
+void on(Mensagem m) {
+  // event_id gerado no produtor
+  if (enviados.inserirSeNovo(m.eventId()) == 0)
+    return;          // duplicata: só ack
+  whatsapp.enviar(comprovante.gerar(m));
+}`},cm:['a:1-2','a:3-4','b:2','a:5','b:3-4','c:1-7'],
+scene:()=>
+box(20,20,250,110,'Fila SQS')+
+txt(32,90,'m1 invisível por 30 s',{v:'0-1'})+txt(32,90,'m1 visível de novo',{v:'2-3',bad:'2-3'})+txt(32,90,'m1 invisível por 120 s',{v:'4',cls:'ok'})+txt(32,90,'m1 visível de novo',{v:'5'})+
+box(20,200,250,120,'Consumidor A',{bad:'2'})+
+txt(32,258,'recebeu m1',{v:'0'})+txt(32,258,'processando… 45 s',{v:'1-3',bad:'2'})+txt(32,258,'termina em 45 s',{v:'4',cls:'ok'})+txt(32,258,'enviou e gravou e1',{v:'5'})+
+box(330,200,250,120,'Consumidor B',{v:'2-3,5'})+
+txt(342,258,'recebe a mesma m1',{v:'2-3'})+txt(342,258,'e1 já existe: só ack',{v:'5',cls:'ok'})+
+box(330,20,250,110,'Banco e cliente',{v:'3,5'})+
+txt(342,90,'A e B: 2 comprovantes de Pix',{v:'3',bad:'3'})+txt(342,90,'1 comprovante',{v:'5',cls:'ok'})+
+arr(145,130,145,196,'recebe',{dx:34,dy:4})+arr(250,130,350,196,'recebe de novo',{v:'2-3,5',dx:60,dy:-2})+
+arr(470,200,470,134,'envia',{v:'3',dx:26,dy:4})+
+note(580,346,'o relógio é por mensagem, não pelo volume',{v:'2',bad:'2',a:'end'})+
+note(580,346,'at-least-once: pode duplicar',{v:'3',bad:'3',a:'end'})+
+note(580,346,'timeout > p99 só reduz a chance',{v:'4',a:'end'})+
+note(580,346,'efeito uma vez só: chave única',{v:'5',a:'end'})+
+tok('m1','0:145,292|1:145,292|2:145,292|3:145,292|4:145,292|5:145,292')+tok('m1','0:-|1:-|2:455,292|3:455,292|4:-|5:455,292',{dup:1}),
+steps:[
+['Recebe e esconde','O consumidor A recebe a mensagem m1. O SQS a deixa <b>invisível</b> por 30 s (visibility timeout) e só a apaga quando A der delete.','O consumidor A recebe a mensagem. O SQS esconde ela por trinta segundos e só apaga quando A confirmar.'],
+['Processamento lento','O banco está lento e o processamento de m1 leva 45 s. O relógio já está correndo desde o recebimento.','O banco está lento. Processar essa mensagem leva quarenta e cinco segundos, e o relógio já está correndo.'],
+['O prazo estoura','Aos 30 s, sem delete, m1 volta a ficar <b>visível</b> e o consumidor B a recebe. Ninguém republicou: é a mesma mensagem.','Aos trinta segundos, sem confirmação, a mensagem volta a ficar visível. O consumidor B pega a mesma mensagem.'],
+['Duplicata','A e B enviam: o cliente recebe dois comprovantes de Pix. Sem exceção nem erro, uma falha silenciosa. At-least-once: nunca perde, pode duplicar.','A e B enviam. O cliente recebe dois comprovantes. Não deu erro nenhum: é uma falha silenciosa.'],
+['Correção 1: prazo','Visibility timeout acima do p99 do processamento (30 s → 120 s). Reduz a chance, mas não garante: um processamento ainda pode passar.','Primeira correção: visibility timeout acima do p noventa e nove. Isso reduz a chance, mas não garante.'],
+['Correção 2: chave única','O <code>event_id</code> é gerado no produtor, igual em toda reentrega. O consumidor grava com chave única na mesma transação do envio: B viola a chave e só dá ack.','A garantia: o id do evento vem do produtor e o consumidor grava com chave única. A duplicata vira só uma confirmação.']],
+take:['Visibility timeout: tempo em que a mensagem fica invisível depois de recebida; sem delete no prazo, outro consumidor a recebe.','Estoura pelo tempo de processar uma mensagem, não pelo volume da fila.','Timeout acima do p99 reduz a chance; a garantia é o mesmo event_id com chave única no consumidor.'],
+slip:['Descrever o visibility timeout como o tempo em que a mensagem fica disponível.','Dizer que “estabelecer at-least-once” resolve duplicata: at-least-once é a causa.','Atribuir o estouro ao volume da fila em vez do tempo de processamento.','Pôr retry dentro do consumidor, o que aumenta o tempo de processamento.']},
 
 {id:'navegador',name:'Do navegador ao controller',ses:'S02',spec:'000',code:{d:`// cache de DNS da JVM (segundos)
 Security.setProperty(

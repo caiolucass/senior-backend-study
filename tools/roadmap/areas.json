@@ -234,7 +234,7 @@
    [
     "Semânticas de entrega (at-most, at-least, exactly-once)",
     "010",
-    "entrega",
+    "entrega,visibility",
     ""
    ],
    [
