@@ -31,3 +31,8 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Lock com TTL vencido: dois pods trabalham juntos; liberar com compare-and-delete; chave única/fencing como garantia | 000 · sessão 04 | 006, 010 |
 | Downstream lento: diminuir timeout (não aumentar); threads presas por espera esgotam o pool; CB abre | 000 · sessão 04 | 009 |
 | Responder só o que foi perguntado (lista de termos dilui a resposta) | 000 · sessão 04 | 017, 020 |
+| Visibility timeout do SQS: tempo invisível após o recebimento (não "disponível"); estoura por tempo de processamento de uma mensagem, não por volume | 000 · sessão 05 | 008, 013 |
+| "At-least-once" como solução de duplicata (é a causa); dedup FIFO (5 min) + chave única no consumidor | 000 · sessão 05 | 008, 010 |
+| Chave de dedup determinística: ID gerado na origem, mesmo ID em toda reentrega (sem timestamp do reenvio) | 000 · sessão 05 | 010 |
+| SQS delay vai até 15 min (trocou pela regra de 24h da Meta) | 000 · sessão 05 | 013 |
+| Histórias: números fixos e coerentes (33 mil vivas ≠ 40 mil travadas/mês); sempre citar alternativas pesadas; alerta por métrica de negócio | 000 · sessão 05 | 017 |
