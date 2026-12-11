@@ -35,4 +35,4 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | "At-least-once" como solução de duplicata (é a causa); dedup FIFO (5 min) + chave única no consumidor | 000 · sessão 05 | 008, 010 |
 | Chave de dedup determinística: ID gerado na origem, mesmo ID em toda reentrega (sem timestamp do reenvio) | 000 · sessão 05 | 010 |
 | SQS delay vai até 15 min (trocou pela regra de 24h da Meta) | 000 · sessão 05 | 013 |
-| Histórias: números fixos e coerentes (33 mil vivas ≠ 40 mil travadas/mês); sempre citar alternativas pesadas; alerta por métrica de negócio | 000 · sessão 05 | 017 |
+| Histórias: números fixos, sempre com a unidade ("40 mil", não "40"); sempre citar alternativas pesadas; alerta por métrica de negócio | 000 · sessão 05 | 017 |
