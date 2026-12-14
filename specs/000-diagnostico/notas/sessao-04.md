@@ -6,7 +6,7 @@ Data: 2026-12-10 · Spec: [000-diagnostico](../spec.md) · Sessão extra de refo
 
 Segunda sessão extra de reforço. Tema: de onde vem a duplicata em at-least-once, como o consumidor idempotente a neutraliza, chamada idempotente a um provedor de pagamento externo, lock com `SET NX EX` (TTL que vence no meio do trabalho) e retry storm.
 
-Resultado: explicação em voz alta 2,5 → 2 → **4 de 5** na terceira tentativa, depois de trocar a "lista de termos" por uma resposta em 3 partes. Quiz **5,5 de 8**. Pontos a reforçar: a ordem efeito/commit e a definição de at-most-once. Padrão atual: acerta o raciocínio, erra a palavra exata ("cache" no lugar de lock, "volume" no lugar de espera, "fallback" no lugar de retry).
+Resultado: explicação em voz alta **4 de 5**, com a resposta organizada em 3 partes em vez de uma lista de termos. Quiz **5,5 de 8**. Pontos a reforçar: a ordem efeito/commit e a definição de at-most-once. Padrão atual: acerta o raciocínio, erra a palavra exata ("cache" no lugar de lock, "volume" no lugar de espera, "fallback" no lugar de retry).
 
 ## Conceitos-chave
 
