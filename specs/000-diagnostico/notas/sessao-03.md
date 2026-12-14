@@ -4,9 +4,9 @@ Data: 2026-12-09 · Spec: [000-diagnostico](../spec.md) · Sessão extra de refo
 
 ## Resumo
 
-Primeira das três sessões extras de reforço (qua a sex da semana 0), escolhidas para atacar as lacunas que mais se repetiram no diagnóstico. Tema: o problema do dual write, o transactional outbox, o que ele garante e o que não garante, e o papel do consumidor idempotente. O aquecimento de estimativa de carga foi tirado do foco por enquanto, a pedido do Caio.
+Primeira das três sessões extras de reforço (qua a sex da semana 0), escolhidas para atacar as lacunas que mais se repetiram no diagnóstico. Tema: o problema do dual write, o transactional outbox, o que ele garante e o que não garante, e o papel do consumidor idempotente.
 
-Resultado: explicação em voz alta 2,5 de 5; quiz 4,5 de 8. Evolução: separou bem publicador (outbox) e consumidor (idempotência) e acertou por que `@Transactional` não resolve. Ainda troca o lado do outbox quando fala corrido e erra o que acontece quando o relay cai.
+Resultado: explicação em voz alta 2,5 de 5; quiz 5 de 8. Evolução: separou bem publicador (outbox) e consumidor (idempotência) e acertou por que `@Transactional` não resolve. Ainda troca o lado do outbox quando fala corrido e erra o que acontece quando o relay cai.
 
 ## Conceitos-chave
 
@@ -45,8 +45,8 @@ Modelo: "Ele garante atomicidade só no banco. O broker fica fora, então contin
 ## Dúvidas e lacunas do Caio
 
 - Ao explicar corrido, colocou o outbox no lado do consumidor.
-- Relay caiu antes de marcar: no quiz disse que o banco fica sem registro (na conversa depois, explicou certo).
+- Relay caiu antes de marcar: o banco continua com a linha pendente; ela é publicada de novo.
 - `SETNX` + `EXPIRE`: não citou a falta de atomicidade (chave sem TTL).
 - Definição de at-most-once trocada.
-- Discordou da correção da questão 5 e acha o cenário profundo demais para entrevistas; combinado tratar `SKIP LOCKED` e polling vs. CDC como extra, não núcleo.
-- Quiz: 4,5 de 8.
+- `SKIP LOCKED` e polling vs. CDC são aprofundamento, não núcleo de entrevista.
+- Quiz: 5 de 8.

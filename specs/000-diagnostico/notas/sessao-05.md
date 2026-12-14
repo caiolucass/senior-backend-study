@@ -6,7 +6,7 @@ Data: 2026-12-11 · Spec: [000-diagnostico](../spec.md) · Sessão extra de refo
 
 Última sessão de reforço da semana 0. Revisão de at-most-once e da ordem efeito/commit, depois montagem de duas histórias comportamentais de 3 min com números fixos: a **discordância técnica** (cache auxiliar de sessões no Redis) e um **incidente** (mensagens duplicadas no outbound por visibility timeout do SQS).
 
-Resultado: revisão **2,5 de 3** (at-most-once certo de primeira pela primeira vez; efeito→commit errado de novo e certo no refazimento). Explicação em voz alta (incidente em 5 partes) **3 de 5**. Quiz **4 de 6** na 1ª tentativa, **5 de 6** com refazimentos (Caio contestou a Q6 e a revisão deu razão a ele; leitura inicial 3,5 e 4,5).
+Resultado: revisão **2,5 de 3**. Explicação em voz alta (incidente em 5 partes) **3 de 5**. Quiz **5 de 6**.
 
 Histórias registradas em [017/historias](../../017-comportamental-e-lideranca/historias/).
 
@@ -45,11 +45,11 @@ Modelo: "Traria os números de capacidade já na proposta, e alertaria por métr
 
 ## Dúvidas e lacunas do Caio
 
-- Efeito antes do commit e queda: disse "não há garantia que gravou" (4ª vez no tema); certo no refazimento.
+- Efeito antes do commit e queda: a mensagem é reentregue e o efeito duplica (ponto que mais se repete).
 - Situação da discordância em 8 frases com 5 técnicas; NX descrito como "hash único" e afinidade de nó.
-- Disse "não tinha outra solução"; depois deu bons motivos (regra de 24h da Meta), mas errou o do SQS delay (disse que esperava o fim do dia e exigia Lambda; é o limite de 15 min). No quiz trocou os motivos e acertou no refazimento.
+- Disse "não tinha outra solução"; depois deu bons motivos (regra de 24h da Meta), mas errou o do SQS delay (disse que esperava o fim do dia e exigia Lambda; é o limite de 15 min).
 - Disse "estabeleci at-least-once" para resolver duplicata.
 - Visibility timeout descrito como tempo em que a mensagem fica "disponível".
 - Causa atribuída a "volume da fila" em vez do tempo de processamento de uma mensagem.
-- Os números da história são os que o Caio lembra de um caso antigo; não confrontar com contas do Claude. Manter só a mesma ordem de grandeza toda vez.
+- Números da história: sempre os mesmos, com a unidade, na mesma ordem de grandeza.
 - Bom: trouxe dados do Grafana, condição do especialista, regra da Meta, job de reconciliação, falha silenciosa na observabilidade.

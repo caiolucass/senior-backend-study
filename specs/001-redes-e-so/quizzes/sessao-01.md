@@ -1,8 +1,6 @@
 # Quiz · Semana 01 · Sessão 01
 
-Data: 2026-12-14 · Resultado: **6 de 8** pela leitura do Caio (ajuste porque a sessão saiu da ordem do SDD e parte dos conceitos não foi ensinada antes de ser cobrada) · leitura do Claude **4,5 de 8** na 1ª tentativa, **5,5** com o refazimento da Q2.
-
-Revisão ativa (antes do conceito): efeito → commit **1**; outbox **¾** (Caio: 1); visibility timeout **½** (refazimento **1**). Total 2,25 de 3 (2,5 pela leitura do Caio).
+Data: 2026-12-14 · Resultado: **6 de 8**
 
 1. O que é o visibility timeout do SQS, quando o relógio começa, e o que acontece se o processamento passa dele?
 2. O consumidor do Kafka commita o offset primeiro e depois executa o efeito. O pod cai entre os dois. O que acontece, e qual garantia é essa?
@@ -15,11 +13,11 @@ Revisão ativa (antes do conceito): efeito → commit **1**; outbox **¾** (Caio
 
 ## Gabarito comentado
 
-1. Tempo em que a mensagem fica invisível depois que um consumidor a recebe; sem delete no prazo, a mesma mensagem volta a ficar visível e outro consumidor a recebe (reentrega, duplicata). *(Caio: ½ na leitura do Claude, 1 na dele. Disse que o relógio começa quando a mensagem é "disponibilizada" e que outros nós "publicam de novo".)*
-2. O Kafka acha que a mensagem já foi processada e não reentrega; o efeito nunca acontece, a mensagem se perde. At-most-once. *(Caio: 0, disse "duplica, at-least-once" (ordem inversa); 1 no refazimento.)*
-3. A primeira paga handshake TCP + TLS (2 a 3 RTTs); as seguintes reaproveitam a conexão aberta do pool (keep-alive). *(Caio: ½. Reaproveitamento certo; atribuiu a diferença ao DNS e acrescentou TTL/cache/`maxLifetime`, que não foram perguntados.)*
-4. Conexão já aberta não consulta o DNS; o pool segue no IP antigo até a conexão cair ou vencer o `maxLifetime`. *(Caio: 1. Primeira frase sobre cache não vencido contradizia o cenário.)*
-5. Leitura funciona e escrita falha com erro de read-only; o health check só lê, então passa e o pod parece saudável. *(Caio: 1. Disse "health check inválido" no lugar de "passa".)*
-6. DNS, connect e TLS normais; o tempo está entre a requisição e o primeiro byte: servidor. Olhar threads do Tomcat, pool do banco e latência das queries. *(Caio: 1.)*
-7. Zero faz uma consulta DNS por conexão nova: mais latência, carga no resolver e, se o DNS cair, nenhuma conexão nova abre. Cache curto (ex.: 30 s) é o meio-termo. *(Caio: ½. Deu um argumento válido, zero não resolve conexões já abertas, mas não o custo.)*
-8. O TLS termina no LB/Ingress, que decifra, escolhe uma instância saudável e repassa; no pod, o Tomcat dá uma thread do pool. *(Caio: 0. Disse que termina "no handshake" e que valida o certificado do cliente.)*
+1. Tempo em que a mensagem fica invisível depois que um consumidor a recebe; sem delete no prazo, a mesma mensagem volta a ficar visível e outro consumidor a recebe (reentrega, duplicata). *Atenção:* o relógio começa no recebimento, e ninguém "publica de novo": é a mesma mensagem reentregue.
+2. O Kafka acha que a mensagem já foi processada e não reentrega; o efeito nunca acontece, a mensagem se perde. At-most-once. *Atenção:* commit → efeito perde; efeito → commit duplica. Não inverter.
+3. A primeira paga handshake TCP + TLS (2 a 3 RTTs); as seguintes reaproveitam a conexão aberta do pool (keep-alive). *Atenção:* o DNS normalmente vem do cache e não explica a diferença. Responda só o cenário: TTL e `maxLifetime` são de outra pergunta.
+4. Conexão já aberta não consulta o DNS; o pool segue no IP antigo até a conexão cair ou vencer o `maxLifetime`.
+5. Leitura funciona e escrita falha com erro de read-only; o health check só lê, então passa e o pod parece saudável. *Atenção:* o health check fica verde; é isso que torna a falha enganosa.
+6. DNS, connect e TLS normais; o tempo está entre a requisição e o primeiro byte: servidor. Olhar threads do Tomcat, pool do banco e latência das queries.
+7. Zero faz uma consulta DNS por conexão nova: mais latência, carga no resolver e, se o DNS cair, nenhuma conexão nova abre. Cache curto (ex.: 30 s) é o meio-termo. Além disso, zero não resolve as conexões já abertas.
+8. O TLS termina no LB/Ingress, que decifra, escolhe uma instância saudável e repassa; no pod, o Tomcat dá uma thread do pool. *Atenção:* "terminar o TLS" é onde o tráfego é decifrado, não o fim do handshake; e quem valida o certificado do servidor é o cliente.

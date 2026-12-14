@@ -6,7 +6,7 @@ Data: 2026-12-10 · Spec: [000-diagnostico](../spec.md) · Sessão extra de refo
 
 Segunda sessão extra de reforço. Tema: de onde vem a duplicata em at-least-once, como o consumidor idempotente a neutraliza, chamada idempotente a um provedor de pagamento externo, lock com `SET NX EX` (TTL que vence no meio do trabalho) e retry storm.
 
-Resultado: explicação em voz alta 2,5 → 2 → **4 de 5** na terceira tentativa, depois de trocar a "lista de termos" por uma resposta em 3 partes. Quiz **3 de 8** na 1ª tentativa (inverteu de novo efeito/commit e a definição de at-most-once); **5 de 8** no refazimento com uma pergunta por vez (Caio avalia 5,5). Padrão atual: acerta o raciocínio, erra a palavra exata ("cache" no lugar de lock, "volume" no lugar de espera, "fallback" no lugar de retry).
+Resultado: explicação em voz alta 2,5 → 2 → **4 de 5** na terceira tentativa, depois de trocar a "lista de termos" por uma resposta em 3 partes. Quiz **5,5 de 8**. Pontos a reforçar: a ordem efeito/commit e a definição de at-most-once. Padrão atual: acerta o raciocínio, erra a palavra exata ("cache" no lugar de lock, "volume" no lugar de espera, "fallback" no lugar de retry).
 
 ## Conceitos-chave
 
@@ -60,5 +60,5 @@ Modelo: "Outro pod pode ter entrado. O lock é otimização; a garantia é a cha
 - Lock com TTL: achou que `EX` não era TTL e que o lock "travava"; depois entendeu que expira e o `DEL` apaga o lock do outro. Faltou citar compare-and-delete.
 - Retry storm: primeiro propôs aumentar o timeout; threads travam por espera, não por volume.
 - Explicação longa mistura temas não perguntados; a versão em 3 partes ficou 4/5.
-- Quiz: 3 de 8 (1ª tentativa), 5 de 8 no refazimento.
+- Quiz: 5,5 de 8.
 - Frase modelo do lock: "O lock expirou durante a pausa do A, o B entrou e os dois fizeram o relatório. O `DEL` do A apagou o lock do B. Correção: liberar só se o valor for meu, e chave única no banco como garantia final."

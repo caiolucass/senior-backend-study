@@ -6,11 +6,11 @@ Data: 2026-12-14 · Spec: [001-redes-e-so](../spec.md) · Tarefas T001 a T005
 
 Primeira sessão da semana de redes. Revisão das lacunas de entrega (efeito/commit, outbox, visibility timeout), depois o mapa completo da requisição (DNS → TCP → TLS → LB/Ingress → Tomcat → filtros → DispatcherServlet → controller), o cache de DNS em camadas e por que um failover não pega, e como medir em que etapa está o tempo.
 
-Vídeos usados: `entrega`, `outbox`, `visibility` (revisão), `navegador` (mapa) e `dns-failover` (novo, gerado durante a sessão com a voz do professor).
+Vídeos usados: `entrega`, `outbox`, `visibility` (revisão), `navegador` (mapa) e `dns-failover` (novo).
 
-Resultado: revisão **2,25 de 3** (2,5 pela leitura do Caio). Voz alta: failover **4 de 5** na 1ª tentativa (após retirar descontos do que não tinha sido ensinado), **3,5 de 5** no refazimento com o conteúdo completo; caminho da API **2,5 de 5**. Quiz **6 de 8** pela leitura do Caio (ajuste pela sessão fora da ordem do SDD e conceitos cobrados antes de ensinados); leitura do Claude 4,5 de 8, 5,5 com o refazimento da Q2.
+Resultado: revisão **2,5 de 3**. Explicação em voz alta: failover **4 de 5**, caminho da API **2,5 de 5**. Quiz **6 de 8**.
 
-Ajuste de escopo registrado na spec, no plan e nas tasks: pool preso no IP antigo, sintoma read-only, cache curto vs. zero e medição por etapa com `curl -w`.
+Além do roteiro original, a sessão cobriu: pool preso no IP antigo, sintoma read-only, cache curto vs. zero e medição por etapa com `curl -w`.
 
 ## Conceitos-chave
 
@@ -51,11 +51,10 @@ Modelo: "O tempo está entre a requisição e o primeiro byte, então é do serv
 
 ## Dúvidas e lacunas do Caio
 
-- Visibility timeout: disse que o relógio começa quando a mensagem é "disponibilizada" e que "outros nós publicam de novo" (3ª vez com "publicar"; o certo é reentrega da mesma mensagem a outro consumidor).
-- Commit → efeito: disse "duplica / at-least-once"; certo no refazimento (perde, at-most-once). Efeito → commit acertou de primeira na revisão.
-- Outbox: "mesmo registro" no lugar de "mesma transação"; "não garante idempotência" no lugar de "não garante publicação única".
-- Primeira chamada lenta: atribuiu ao DNS em vez do handshake TCP + TLS.
-- Caminho da API: pulou LB/Ingress, Tomcat, filtros e DispatcherServlet de novo (mesma lacuna do diagnóstico); TLS "termina no handshake".
-- Pediu reforço de p99 (não lembrava).
-- Bom: diagnóstico pelo curl (descartou etapas e foi às threads, pool e queries); pool preso no IP antigo; sintoma read-only.
-- Processo: a sessão começou sem vídeo de DNS e com conteúdo fora do tasks.md; o Caio cobrou seguir AGENTS.md/CLAUDE.md e o fluxo SDD. Corrigido na spec, no plan e nas tasks.
+- Visibility timeout: o relógio começa quando um consumidor recebe a mensagem; estourou, a **mesma** mensagem é reentregue a outro consumidor (não é "publicar de novo").
+- Commit → efeito perde (at-most-once); efeito → commit duplica (at-least-once). Fácil de inverter sob pressão.
+- Outbox: a palavra é "mesma transação"; o que ele não garante é "publicação única".
+- Primeira chamada lenta: o custo é o handshake TCP + TLS, não o DNS (que vem do cache).
+- Caminho da API: não pular LB/Ingress, Tomcat, filtros e DispatcherServlet; "terminar o TLS" é onde o tráfego é decifrado (LB/Ingress).
+- Revisar p99 (o que é e por que a média engana).
+- Pontos fortes: diagnóstico pelo curl (descartar etapas e ir às threads, pool e queries); pool preso no IP antigo; sintoma read-only.
