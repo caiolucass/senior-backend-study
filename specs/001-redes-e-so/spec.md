@@ -16,6 +16,7 @@ No diagnóstico (spec 000, sessão 02), a resposta "do navegador até o controll
 
 - Caminho completo: DNS → TCP → TLS → HTTP → LB/Ingress → Tomcat → filtros → DispatcherServlet → controller
 - DNS: resolução recursiva, TTL, cache da JVM (`networkaddress.cache.ttl`) e do SO, efeito no failover
+  - Ajuste de 2026-12-14 (sessão 01): o que é failover (réplica promovida, endpoint DNS aponta para ela); pool de conexões preso no IP antigo (`maxLifetime`); sintoma quando o antigo vira réplica (leitura funciona, escrita falha com read-only, health check passa); por que cache curto e não zero; medir o tempo por etapa (`curl -w`: dns, connect, tls, primeiro byte)
 - TCP: handshake de 3 vias e custo em RTT, retransmissão, controle de fluxo e de congestionamento (slow start), TIME_WAIT, portas efêmeras, backlog
 - TLS 1.2 e 1.3: handshake e custo em RTT, certificados e cadeia, terminação de TLS, mTLS, expiração de certificado
 - HTTP/1.1, HTTP/2 e HTTP/3: keep-alive, multiplexação, head-of-line blocking, connection pooling no cliente

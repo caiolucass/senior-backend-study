@@ -6,11 +6,12 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 
 ## Sessão 01 — O caminho da requisição e DNS
 
-- [ ] T001 Revisão ativa: estimativa (3 mi de requisições/dia, pico 5x → req/s) e revisão do diagnóstico: o que é outbox e o que ele não garante (10 min)
-- [ ] T002 Conteúdo: mapa completo da requisição (DNS → TCP → TLS → HTTP → LB → Tomcat → filtros → controller); DNS recursivo, TTL, cache da JVM e do SO; failover atrasado por cache (45 min)
-- [ ] T003 Explicação em voz alta: "o que acontece quando o cliente chama sua API?" e "fizemos failover e a app seguiu no IP antigo, por quê?" (15 min)
-- [ ] T004 Quiz da sessão (10 min)
-- [ ] T005 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-14 T001 Revisão ativa: estimativa (3 mi de requisições/dia, pico 5x → req/s) e revisão do diagnóstico: o que é outbox e o que ele não garante (10 min)
+- [x] 2026-12-14 T002 Conteúdo: mapa completo da requisição (DNS → TCP → TLS → HTTP → LB → Tomcat → filtros → controller); DNS recursivo, TTL, cache da JVM e do SO; failover atrasado por cache (45 min)
+  - Ajuste (spec atualizada): pool preso no IP antigo e `maxLifetime`; sintoma read-only; cache curto vs. zero; medir por etapa com `curl -w`. Vídeo `dns-failover` gerado na sessão.
+- [x] 2026-12-14 T003 Explicação em voz alta: "o que acontece quando o cliente chama sua API?" e "fizemos failover e a app seguiu no IP antigo, por quê?" (15 min)
+- [x] 2026-12-14 T004 Quiz da sessão (10 min)
+- [x] 2026-12-14 T005 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Sessão 02 — TCP: handshake, RTT, congestionamento, TIME_WAIT e portas efêmeras
 

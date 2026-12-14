@@ -93,6 +93,7 @@ As skills ficam em `.claude/skills/` (formato aberto SKILL.md). O Claude Code as
 | 00 | 03 | Reforço: transactional outbox | [notas](specs/000-diagnostico/notas/sessao-03.md) | [quiz](specs/000-diagnostico/quizzes/sessao-03.md) |
 | 00 | 04 | Reforço: at-least-once, consumidor idempotente, SET NX EX e retry storm | [notas](specs/000-diagnostico/notas/sessao-04.md) | [quiz](specs/000-diagnostico/quizzes/sessao-04.md) |
 | 00 | 05 | Reforço: histórias de 3 min (discordância técnica e incidente) | [notas](specs/000-diagnostico/notas/sessao-05.md) | [quiz](specs/000-diagnostico/quizzes/sessao-05.md) |
+| 01 | 01 | O caminho da requisição e DNS | [notas](specs/001-redes-e-so/notas/sessao-01.md) | [quiz](specs/001-redes-e-so/quizzes/sessao-01.md) |
 
 ## Progresso
 

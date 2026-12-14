@@ -36,3 +36,9 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Chave de dedup determinística: ID gerado na origem, mesmo ID em toda reentrega (sem timestamp do reenvio) | 000 · sessão 05 | 010 |
 | SQS delay vai até 15 min (trocou pela regra de 24h da Meta) | 000 · sessão 05 | 013 |
 | Histórias: números fixos, sempre com a unidade ("40 mil", não "40"); sempre citar alternativas pesadas; alerta por métrica de negócio | 000 · sessão 05 | 017 |
+| Visibility timeout: relógio começa quando um consumidor recebe; é reentrega da mesma mensagem, não "publicar de novo" (3ª vez) | 001 · sessão 01 | 008, 013 |
+| Commit → efeito = perde (at-most-once); trocou pela ordem inversa no quiz | 001 · sessão 01 | 008, 010 |
+| Primeira chamada lenta: custo é o handshake TCP + TLS (RTTs), não o DNS (em cache) | 001 · sessão 01 | 001 (sessões 02 e 03) |
+| Caminho do servidor: LB/Ingress termina o TLS → Tomcat → filtros → DispatcherServlet (pulou de novo) | 001 · sessão 01 | 001 (sessão 04) |
+| Cache de DNS curto, não zero: latência, carga no resolver e dependência total do DNS | 001 · sessão 01 | 001 |
+| Responder só o cenário perguntado (colou TTL/cache/maxLifetime fora de contexto) | 001 · sessão 01 | 017, 020 |
