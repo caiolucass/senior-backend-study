@@ -646,7 +646,42 @@ steps:[
 ['Consumidor idempotente','O consumidor grava o <code>event_id</code> numa tabela com chave única, na mesma transação do efeito (baixar estoque).','Por isso o consumidor é idempotente: grava o id do evento com chave única, na mesma transação do efeito.'],
 ['A duplicata não tem efeito','O segundo e42 viola a chave única: o consumidor só faz o ack, sem baixar o estoque de novo. At-least-once + consumidor idempotente = efeito exactly-once.','A duplicata viola a chave e é ignorada. At least once mais consumidor idempotente dá efeito exactly once.']],
 take:['<b>Problema:</b> dual write. <b>Solução no publicador:</b> outbox na mesma transação local + relay.','<b>Garante:</b> at-least-once. <b>Não garante:</b> publicação única, tempo real, ordem global com vários relays, sincronizar Redis.','<b>No consumidor:</b> <code>event_id</code> com chave única na mesma transação do efeito.'],
-slip:['Colocar o outbox no lado do consumidor. Ele é do publicador.','Dizer que, se o relay cai antes de marcar, o banco fica sem registro. A linha está lá, pendente, e é publicada de novo.','Chamar o problema de “transactional outbox”. O problema é dual write.']}
+slip:['Colocar o outbox no lado do consumidor. Ele é do publicador.','Dizer que, se o relay cai antes de marcar, o banco fica sem registro. A linha está lá, pendente, e é publicada de novo.','Chamar o problema de “transactional outbox”. O problema é dual write.']},
+{id:'dns-failover',name:'DNS em cache e failover',ses:'S01',spec:'001',code:{a:`// cache de DNS da JVM (segundos)
+// -1 = para sempre (evite)
+Security.setProperty(
+  "networkaddress.cache.ttl", "30");`,b:`spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      # recicla conexões: resolvem o DNS de novo
+      max-lifetime: 300000  # 5 min`},cm:['a:1-4','b:3-4','a:1-4','a:1-4','b:5-6','b:5-6'],
+scene:()=>
+box(20,20,250,150,'App (JVM + Hikari)')+
+txt(32,90,'cache JVM: db → 10.0.1.5',{v:'0-4',bad:'3'})+txt(32,90,'cache JVM 30 s → 10.0.2.9',{v:'5',cls:'ok'})+
+txt(32,124,'pool: 10 conexões → 10.0.1.5',{v:'1-4',bad:'4'})+txt(32,124,'maxLifetime: pool → 10.0.2.9',{v:'5',cls:'ok'})+
+box(20,230,250,100,'DNS (resolver)',{hi:'2'})+
+txt(32,296,'db → 10.0.1.5 · TTL 60 s',{v:'0-1'})+txt(32,296,'db → 10.0.2.9 · TTL 60 s',{v:'2-5'})+
+box(330,20,250,110,'Banco antigo',{bad:'2-4'})+
+txt(342,90,'primário · 10.0.1.5',{v:'0-1'})+txt(342,90,'caiu (ou virou réplica)',{v:'2-4',bad:'2-4'})+txt(342,90,'fora do tráfego',{v:'5'})+
+box(330,210,250,110,'Banco novo',{v:'2-5'})+
+txt(342,276,'novo primário · 10.0.2.9',{v:'2-4'})+txt(342,276,'recebe as conexões',{v:'5',cls:'ok'})+
+arr(145,170,145,226,'consulta',{v:'0,5',dx:42,dy:4})+
+arr(270,120,326,100,'',{v:'1-4',bad:'4'})+
+arr(270,124,326,250,'',{v:'5'})+
+note(580,346,'failover: o DNS já aponta para o novo',{v:'2',a:'end'})+
+note(580,346,'cache da JVM ainda devolve o IP velho',{v:'3',bad:'3',a:'end'})+
+note(580,346,'conexão aberta não consulta o DNS',{v:'4',bad:'4',a:'end'})+
+note(580,346,'TTL, cache da JVM e maxLifetime curtos',{v:'5',a:'end'}),
+steps:[
+['Resolve uma vez','A app pergunta ao DNS o IP de <code>db.interno</code> e recebe 10.0.1.5 com TTL de 60 s. A JVM guarda essa resposta em cache.','O app pergunta ao DNS o IP do banco e guarda em cache.'],
+['O pool abre conexões','O Hikari abre 10 conexões TCP com 10.0.1.5 e as reaproveita. Conexão aberta não pergunta o DNS de novo.','O pool abre conexões com esse IP e não pergunta de novo.'],
+['Failover','O primário cai. O registro DNS passa a apontar para o novo primário, 10.0.2.9.','O banco cai, e o DNS aponta para o novo.'],
+['Cache da JVM','Conexões novas resolvem pelo cache: até o TTL vencer, a JVM devolve 10.0.1.5. Com <code>networkaddress.cache.ttl=-1</code> (ou security manager), é para sempre.','Mas a JVM segue com o IP velho até o TTL vencer.'],
+['Pool preso no IP antigo','Mesmo com o cache certo, as conexões já abertas seguem em 10.0.1.5 até cair ou vencer o <code>maxLifetime</code>. Se o antigo virou réplica, as escritas falham.','E as conexões abertas continuam no banco antigo.'],
+['Correção','TTL baixo no registro, cache da JVM curto (30 s) e <code>maxLifetime</code> curto no Hikari: conexões novas resolvem de novo e vão para 10.0.2.9.','Correção: TTL baixo, cache da JVM curto e pool com vida curta.']],
+take:['Failover por DNS só pega quando o cache vence: TTL do registro, cache do SO e da JVM (<code>networkaddress.cache.ttl</code>).','Conexão já aberta não consulta o DNS: o pool fica no IP antigo até cair ou vencer o <code>maxLifetime</code>.','Correção: TTL baixo, cache da JVM curto, <code>maxLifetime</code> curto e validação de conexão.'],
+slip:['Atribuir a lentidão da primeira chamada ao DNS: ele vem do cache; o custo é o handshake TCP + TLS.','Chamar o cache de DNS de “cache compartilhado”, que soa como Redis.','Dizer que o TTL “não foi atualizado”: o TTL é o prazo; os caches guardam o IP até ele vencer.','Pular o sintoma: com o antigo virando réplica, a escrita falha com read-only e o health check passa.','Achar que cache zero é a solução: custa latência e deixa tudo dependente do DNS.']}
 ];
 
 const $=id=>document.getElementById(id);

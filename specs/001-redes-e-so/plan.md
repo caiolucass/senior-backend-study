@@ -26,7 +26,7 @@ Semana de 14 a 18/12/2026.
 
 ## Conteúdo por sessão
 
-- **01:** mapa completo da requisição (servirá de índice da semana); DNS recursivo vs. autoritativo, TTL, cache da JVM e do SO; failover que não acontece por causa de cache.
+- **01:** mapa completo da requisição (servirá de índice da semana); DNS recursivo vs. autoritativo, TTL, cache da JVM e do SO; failover que não acontece por causa de cache. Animações: `navegador` (mapa) e `dns-failover` (gerada na sessão 01, voz ElevenLabs). Ajuste de 2026-12-14: incluir pool preso no IP antigo, sintoma read-only, cache curto vs. zero e medição por etapa com `curl -w`.
 - **02:** handshake de 3 vias e custo em RTT; retransmissão e perda de pacote como fonte de p99; slow start; TIME_WAIT (quem fecha primeiro fica com ele); portas efêmeras e o limite por destino; backlog.
 - **03:** handshake TLS 1.2 (2 RTT) vs. 1.3 (1 RTT); certificado e cadeia; terminação de TLS; mTLS e rotação de certificado; HTTP/1.1 keep-alive, HTTP/2 multiplexação, HTTP/3 sobre QUIC; pool de conexões no cliente HTTP.
 - **04:** LB L4 vs. L7 e onde o TLS termina; Ingress; Tomcat: acceptor, `maxConnections`, `acceptCount`, `maxThreads`; filtros e DispatcherServlet; file descriptors e `ulimit -n`; bloqueante vs. epoll (conector NIO).
