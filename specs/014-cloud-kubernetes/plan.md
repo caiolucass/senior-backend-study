@@ -16,6 +16,10 @@ Dos objetos básicos para a operação: como um pod recebe recursos e tráfego, 
 | Qui | 04 | Estratégias de deploy, rollback e custos |
 | Sex | 05 | Casos de falha e perguntas de entrevista: CrashLoopBackOff, CPU throttling, rollout quebrado, readiness errada |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): checkout na Black Friday no Kubernetes: autoscaling, deploy seguro e custo. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - Documentação oficial: Kubernetes (Workloads, Configure Liveness/Readiness/Startup Probes, Horizontal Pod Autoscaling)

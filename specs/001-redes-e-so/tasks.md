@@ -15,11 +15,12 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 
 ## Sessão 02 — TCP: handshake, RTT, congestionamento, TIME_WAIT e portas efêmeras
 
-- [ ] T006 Revisão ativa: estimativa (50 mi de eventos/dia → eventos/s) e revisão do mapa da requisição e do cache de DNS (10 min)
-- [ ] T007 Conteúdo: handshake de 3 vias e custo em RTT; retransmissão e perda como fonte de p99; slow start; TIME_WAIT; portas efêmeras e limite por destino; backlog (45 min)
-- [ ] T008 Explicação em voz alta: "por que abrir conexão nova a cada chamada é caro?" e "o serviço dá erro ao conectar num único destino sob carga, o que é?" (15 min)
-- [ ] T009 Quiz da sessão (10 min)
-- [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-17 T006 Revisão ativa: estimativa (50 mi de eventos/dia → eventos/s) e revisão do mapa da requisição e do cache de DNS (10 min)
+- [x] 2026-12-17 T007 Conteúdo: handshake de 3 vias e custo em RTT; retransmissão e perda como fonte de p99; slow start; TIME_WAIT; portas efêmeras e limite por destino; backlog (45 min)
+  - Ajuste (2026-12-17): animação `tcp` (handshake e RTT, conexão nova vs. pool, TIME_WAIT, portas efêmeras por destino) criada na sessão. Sessão feita na quinta (atrasada 2 dias em relação ao plan).
+- [x] 2026-12-17 T008 Explicação em voz alta: "por que abrir conexão nova a cada chamada é caro?" e "o serviço dá erro ao conectar num único destino sob carga, o que é?" (15 min)
+- [x] 2026-12-17 T009 Quiz da sessão (10 min)
+- [x] 2026-12-17 T010 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Sessão 03 — TLS, mTLS e HTTP/1.1, HTTP/2, HTTP/3, connection pooling
 
@@ -40,10 +41,11 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 ## Sessão 05 — Casos de falha, perguntas de entrevista e história comportamental 1
 
 - [ ] T021 Revisão ativa: estimativa (10 mil usuários, 30 req/min cada → req/s) e revisão rápida das sessões 01 a 04 (10 min)
-- [ ] T022 Casos de falha: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa, certificado mTLS expirado. Para cada um: hipótese, métrica que confirma, correção (30 min)
+- [ ] T022 Casos de falha: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa, certificado mTLS expirado. Para cada um: hipótese, métrica que confirma, correção (20 min)
 - [ ] T023 História comportamental 1: discordância técnica, versão única e real, situação → dados → ouvir → decisão → resultado, em 3 min. Salvar em `specs/017-comportamental-e-lideranca/historias/01-discordancia-tecnica.md` (15 min)
-- [ ] T024 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (15 min)
+- [ ] T024 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (10 min)
 - [ ] T025 Quiz da semana: até 10 perguntas misturando as cinco sessões (10 min)
+- [ ] T025a System design da semana (15 min): checkout de e-commerce (caso 00): caminho da requisição, pool de conexões, provedor externo lento e cobrança única. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T026 Registro: notas, quiz, lacunas, critérios de domínio da spec, status "concluída" e commit (10 min)
 
 ## Saídas

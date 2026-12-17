@@ -30,6 +30,7 @@ Sênior é cobrado pelas decisões que toma e por como as comunica. Saber estrut
 - [ ] Consigo argumentar monólito modular vs microsserviços para um caso
 - [ ] Consigo desenhar um agregado e suas invariantes
 - [ ] Consigo priorizar dívida técnica com argumento de negócio
+- [ ] Consigo conduzir o system design da semana (monólito ou serviços para o checkout) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

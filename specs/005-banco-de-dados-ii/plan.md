@@ -16,6 +16,10 @@ Primeiro as garantias dentro de um nó (transações e isolamento), depois o que
 | Qui | 04 | Particionamento, sharding e modelos NoSQL |
 | Sex | 05 | Casos de falha e perguntas de entrevista: venda dupla, leitura desatualizada em réplica, hot partition |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): carteira com saldo: transação e isolamento, leitura em réplica e o que muda com sharding. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Designing Data-Intensive Applications*: caps. 5, 6 e 7

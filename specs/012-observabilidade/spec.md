@@ -30,6 +30,7 @@ Sem observabilidade, cada incidente vira adivinhação. Um sênior define o que 
 - [ ] Consigo seguir um trace para encontrar a dependência lenta
 - [ ] Consigo criar um alerta por burn rate e explicar por que é melhor que limiar fixo
 - [ ] Consigo conduzir uma investigação e escrever um postmortem blameless
+- [ ] Consigo conduzir o system design da semana (SLOs e alertas do checkout) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

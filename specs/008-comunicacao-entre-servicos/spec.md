@@ -33,6 +33,7 @@ A forma como os serviços conversam define acoplamento, latência e o que aconte
 - [ ] Consigo explicar ordenação e paralelismo por partição no Kafka
 - [ ] Consigo versionar uma API sem quebrar clientes
 - [ ] Consigo explicar consumer lag e como reagir
+- [ ] Consigo conduzir o system design da semana (sistema de notificações (versão curta do caso 03)) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

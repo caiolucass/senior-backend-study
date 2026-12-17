@@ -16,6 +16,10 @@ Começar pela memória e pelo ciclo de vida dos objetos, passar pelos coletores 
 | Qui | 04 | Virtual threads: modelo, pinning e uso no Spring |
 | Sex | 05 | Casos de falha e perguntas de entrevista: pausas longas de GC, leak, OOMKilled em contêiner |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): API de cotação com p99 baixo: pausas de GC, tamanho de heap no contêiner e virtual threads. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - Documentação oficial: HotSpot Garbage Collection Tuning Guide; JEP 444 (Virtual Threads); Spring Boot e virtual threads

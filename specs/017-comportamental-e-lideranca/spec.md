@@ -29,6 +29,7 @@ Em entrevista sênior, a etapa comportamental elimina tanto quanto a técnica. O
 - [ ] Consigo explicar como influenciei uma decisão sem autoridade formal
 - [ ] Consigo descrever como mentorei alguém e o resultado
 - [ ] Consigo responder "por que você é sênior?" em 2 minutos
+- [ ] Consigo conduzir o system design da semana (um sistema real que você desenhou ou operou, contado como system design e como história de 3 min) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

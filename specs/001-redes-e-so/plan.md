@@ -27,10 +27,14 @@ Semana de 14 a 18/12/2026.
 ## Conteúdo por sessão
 
 - **01:** mapa completo da requisição (servirá de índice da semana); DNS recursivo vs. autoritativo, TTL, cache da JVM e do SO; failover que não acontece por causa de cache. Animações: `navegador` (mapa) e `dns-failover` (gerada na sessão 01, voz ElevenLabs). Ajuste de 2026-12-14: incluir pool preso no IP antigo, sintoma read-only, cache curto vs. zero e medição por etapa com `curl -w`.
-- **02:** handshake de 3 vias e custo em RTT; retransmissão e perda de pacote como fonte de p99; slow start; TIME_WAIT (quem fecha primeiro fica com ele); portas efêmeras e o limite por destino; backlog.
+- **02:** handshake de 3 vias e custo em RTT; retransmissão e perda de pacote como fonte de p99; slow start; TIME_WAIT (quem fecha primeiro fica com ele); portas efêmeras e o limite por destino; backlog. Animação: `tcp` (ajuste de 2026-12-17, criada na sessão 02).
 - **03:** handshake TLS 1.2 (2 RTT) vs. 1.3 (1 RTT); certificado e cadeia; terminação de TLS; mTLS e rotação de certificado; HTTP/1.1 keep-alive, HTTP/2 multiplexação, HTTP/3 sobre QUIC; pool de conexões no cliente HTTP.
 - **04:** LB L4 vs. L7 e onde o TLS termina; Ingress; Tomcat: acceptor, `maxConnections`, `acceptCount`, `maxThreads`; filtros e DispatcherServlet; file descriptors e `ulimit -n`; bloqueante vs. epoll (conector NIO).
 - **05:** cinco casos para diagnosticar: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa (threads ou pool esgotados), certificado mTLS expirado. Depois, a história da discordância técnica (versão única, 3 min).
+
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): checkout de e-commerce (caso 00): caminho da requisição, pool de conexões, provedor externo lento e cobrança única. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 
 ## Materiais
 

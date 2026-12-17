@@ -14,6 +14,8 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 
 - [ ] T006 …
 
+Na última sessão da semana, antes do registro: `- [ ] TNNNa System design da semana (15 min): [mini-caso do plan.md]` (o conteúdo e a explicação em voz alta encurtam para caber).
+
 ## Saídas
 
 | Sessão | Notas | Quiz |
