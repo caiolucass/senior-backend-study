@@ -16,6 +16,10 @@ Do modelo para a execução: como os dados são organizados, como os índices fu
 | Qui | 04 | JPA/Hibernate: N+1, fetch e paginação keyset |
 | Sex | 05 | Casos de falha e perguntas de entrevista: índice ignorado, N+1 em produção, paginação profunda |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): encurtador de URL (versão curta do caso 01): modelo de dados, índices e consulta mais frequente. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Designing Data-Intensive Applications*: caps. 2 e 3

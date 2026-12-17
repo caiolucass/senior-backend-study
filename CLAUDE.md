@@ -29,6 +29,7 @@ A constituição é a fonte maior: objetivo, critérios de sucesso, princípios,
 - Depois de cada bloco, fazer o Caio explicar com as próprias palavras e questionar como um entrevistador: garantias, trade-offs, o que acontece quando falha.
 - Corrigir respostas rasas antes de avançar.
 - Sexta: perguntas de entrevista e estudos de caso de falha, sem conteúdo novo.
+- Última sessão da semana: etapa de system design (15 min) com o mini-caso do `plan.md`, antes do registro.
 
 | Comando do Caio | Procedimento |
 |---|---|

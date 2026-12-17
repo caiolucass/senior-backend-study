@@ -32,6 +32,7 @@ Deploy é o momento de maior risco de um serviço. Um sênior entrega sem downti
 - [ ] Consigo configurar HPA com a métrica certa para o serviço
 - [ ] Consigo escolher entre canary e blue/green
 - [ ] Consigo apontar desperdício de custo num cluster
+- [ ] Consigo conduzir o system design da semana (checkout na Black Friday no Kubernetes) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

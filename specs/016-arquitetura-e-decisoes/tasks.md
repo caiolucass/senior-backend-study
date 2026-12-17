@@ -37,9 +37,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 ## Sessão 05 — Casos de falha e perguntas de entrevista: monólito distribuído, decisão sem registro revertida, agregado grande demais
 
 - [ ] T021 Revisão ativa da sessão anterior (10 min)
-- [ ] T022 Conteúdo: Casos de falha e perguntas de entrevista: monólito distribuído, decisão sem registro revertida, agregado grande demais (45 min)
-- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T022 Conteúdo: Casos de falha e perguntas de entrevista: monólito distribuído, decisão sem registro revertida, agregado grande demais (35 min)
+- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (10 min)
 - [ ] T024 Quiz da sessão (10 min)
+- [ ] T024a System design da semana (15 min): monólito ou serviços para o checkout: decisão registrada em ADR, com alternativas e consequências. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Saídas

@@ -16,6 +16,10 @@ Os três sinais (logs, métricas, traces) primeiro, depois SLOs como forma de de
 | Qui | 04 | SLI, SLO, error budget e alertas por burn rate |
 | Sex | 05 | Casos de falha e perguntas de entrevista: incidente simulado do alerta ao postmortem |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): SLOs e alertas do checkout: o que medir, p99, burn rate e o que acorda alguém de madrugada. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Site Reliability Engineering* (Google, gratuito online): caps. de SLO e monitoramento

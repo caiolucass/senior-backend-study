@@ -16,6 +16,10 @@ Uma sessão de revisão dirigida pelas lacunas, três dias de simulação seguid
 | Qui | 04 | Simulação comportamental e revisão do que travou |
 | Sex | 05 | Autoavaliação final contra os critérios de sucesso |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): simulado de 45 min do caso 07 (pagamentos), sem consulta, com o método completo. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - As notas e quizzes de `specs/*/notas` e `specs/*/quizzes`

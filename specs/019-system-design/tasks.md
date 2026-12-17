@@ -2,6 +2,14 @@
 
 Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento · `[x]` feito (com data, ex.: `[x] 2026-12-07`).
 
+## Caso 00 — Revisão integradora: checkout de e-commerce (pedido do Caio, 2026-12-17; é o system design da semana 1, tarefa T025a da spec 001)
+
+- [~] T000a Enunciado, requisitos funcionais e não funcionais
+- [ ] T000b Estimativas só em ordem de grandeza: o que satura com 10x (sem conta)
+- [ ] T000c API, modelo de dados e arquitetura de alto nível
+- [ ] T000d Aprofundamento (cobrança única, chamada ao provedor lento, eventos para estoque e e-mail), falhas, trade-offs e observabilidade
+- [ ] T000e Avaliação de 1 a 5, registro em `casos/00-checkout.md` com diagrama em Mermaid, lacunas e commit
+
 ## Caso 01 — Encurtador de URL
 
 - [ ] T001 Enunciado, requisitos funcionais e não funcionais

@@ -1,6 +1,6 @@
 # Constituição do estudo
 
-Versão 1.3.0 · ratificada em 2026-12-06
+Versão 1.4.0 · ratificada em 2026-12-06
 
 Esta é a fonte maior do repositório. Specs, planos, tarefas e skills seguem o que está aqui. Em caso de conflito, a constituição vence.
 
@@ -50,6 +50,8 @@ Autoavaliação nos quatro critérios a cada 3 semanas, registrada em `.specify/
 | 10 min | Gerar os arquivos da sessão e atualizar o repositório |
 
 Na sexta, no lugar do conceito novo: perguntas de entrevista e estudos de caso (uma falha é descrita e o Caio diagnostica). Toda sexta, a partir da semana 1, o Caio também escreve e treina uma história comportamental (spec 017).
+
+A última sessão de cada semana termina com uma etapa de **system design** (15 min, antes do registro): um mini-caso que usa os temas da semana, conduzido pelo Caio no método da spec 019, com foco em requisitos, arquitetura e falhas e estimativa só em ordem de grandeza. Para caber, os casos de falha (ou o conteúdo) e a explicação em voz alta encurtam. O caso de cada semana fica na seção "System design da semana" do `plan.md`.
 
 Toda sessão começa com 2 minutos de estimativa de carga (ex.: requisições por dia → por segundo), dentro dos 10 min de revisão.
 
@@ -110,3 +112,4 @@ Regras:
 | 1.1.0 | 2026-12-08 | Regras novas do diagnóstico: estimativa de carga no aquecimento e uma história comportamental por sexta |
 | 1.2.0 | 2026-12-10 | Commits via PR de `feature/<nome>` (não mais direto na master) e guardrails de git aplicados por hooks e CI |
 | 1.3.0 | 2026-12-10 | Segurança do agente: proteção contra prompt injection e skills mal-intencionadas (SECURITY.md) |
+| 1.4.0 | 2026-12-17 | Regra nova: etapa de system design no fim da última sessão de cada semana (pedido do Caio) |

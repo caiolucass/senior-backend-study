@@ -30,6 +30,7 @@ Escalar horizontalmente parece só aumentar réplicas, mas estado em memória, h
 - [ ] Consigo desenhar health checks que não causem falha em cascata
 - [ ] Consigo transformar um serviço com sessão em memória em stateless
 - [ ] Consigo estimar quantas instâncias são necessárias para um QPS alvo
+- [ ] Consigo conduzir o system design da semana (rate limiter distribuído (versão curta do caso 02)) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

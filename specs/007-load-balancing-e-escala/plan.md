@@ -16,6 +16,10 @@ Da capacidade para a distribuição: estimar quanto é preciso, como distribuir 
 | Qui | 04 | Health checks, estado e sessões |
 | Sex | 05 | Casos de falha e perguntas de entrevista: deep health check derrubando a frota, sticky session desbalanceando, instância zumbi |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): rate limiter distribuído (versão curta do caso 02): onde fica o estado, balanceamento e réplica lenta. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *System Design Interview* (Alex Xu), vol. 1: "Scale from zero to millions of users" e "Design consistent hashing"

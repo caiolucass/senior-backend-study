@@ -33,6 +33,7 @@ Em microsserviços não existe transação única. Um sênior reconhece dual wri
 - [ ] Consigo desenhar uma saga com compensações
 - [ ] Consigo explicar CDC e quando usar
 - [ ] Consigo justificar por que evitar 2PC entre serviços
+- [ ] Consigo conduzir o system design da semana (pedido, pagamento e estoque em serviços separados) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

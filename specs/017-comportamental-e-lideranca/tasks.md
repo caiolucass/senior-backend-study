@@ -37,9 +37,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 ## Sessão 05 — Simulação comportamental completa e ajustes nas histórias
 
 - [ ] T021 Revisão ativa da sessão anterior (10 min)
-- [ ] T022 Conteúdo: Simulação comportamental completa e ajustes nas histórias (45 min)
-- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T022 Conteúdo: Simulação comportamental completa e ajustes nas histórias (35 min)
+- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (10 min)
 - [ ] T024 Quiz da sessão (10 min)
+- [ ] T024a System design da semana (15 min): um sistema real que você desenhou ou operou, contado como system design e como história de 3 min. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Saídas

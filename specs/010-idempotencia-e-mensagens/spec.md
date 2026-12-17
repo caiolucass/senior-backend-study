@@ -32,6 +32,7 @@ Com retries e mensageria at-least-once, duplicidade é certa. Um sênior desenha
 - [ ] Consigo explicar por que exactly-once de ponta a ponta é difícil
 - [ ] Consigo tratar poison messages com DLQ e reprocessamento
 - [ ] Consigo lidar com mensagens fora de ordem
+- [ ] Consigo conduzir o system design da semana (processamento de webhooks de pagamento sem duplicar) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

@@ -41,10 +41,11 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 ## Sessão 05 — Casos de falha, perguntas de entrevista e história comportamental 1
 
 - [ ] T021 Revisão ativa: estimativa (10 mil usuários, 30 req/min cada → req/s) e revisão rápida das sessões 01 a 04 (10 min)
-- [ ] T022 Casos de falha: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa, certificado mTLS expirado. Para cada um: hipótese, métrica que confirma, correção (30 min)
+- [ ] T022 Casos de falha: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa, certificado mTLS expirado. Para cada um: hipótese, métrica que confirma, correção (20 min)
 - [ ] T023 História comportamental 1: discordância técnica, versão única e real, situação → dados → ouvir → decisão → resultado, em 3 min. Salvar em `specs/017-comportamental-e-lideranca/historias/01-discordancia-tecnica.md` (15 min)
-- [ ] T024 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (15 min)
+- [ ] T024 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (10 min)
 - [ ] T025 Quiz da semana: até 10 perguntas misturando as cinco sessões (10 min)
+- [ ] T025a System design da semana (15 min): checkout de e-commerce (caso 00): caminho da requisição, pool de conexões, provedor externo lento e cobrança única. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T026 Registro: notas, quiz, lacunas, critérios de domínio da spec, status "concluída" e commit (10 min)
 
 ## Saídas

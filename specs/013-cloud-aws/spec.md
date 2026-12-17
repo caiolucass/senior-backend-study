@@ -32,6 +32,7 @@ Em entrevistas e no dia a dia, sênior desenha a infraestrutura junto com o serv
 - [ ] Consigo escrever uma política IAM de menor privilégio
 - [ ] Consigo desenhar RDS multi-AZ e explicar o failover
 - [ ] Consigo explicar os pilares do Well-Architected
+- [ ] Consigo conduzir o system design da semana (upload de arquivos grandes (versão curta do caso 08)) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

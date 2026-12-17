@@ -32,6 +32,10 @@ Semana de 14 a 18/12/2026.
 - **04:** LB L4 vs. L7 e onde o TLS termina; Ingress; Tomcat: acceptor, `maxConnections`, `acceptCount`, `maxThreads`; filtros e DispatcherServlet; file descriptors e `ulimit -n`; bloqueante vs. epoll (conector NIO).
 - **05:** cinco casos para diagnosticar: DNS em cache após failover, portas efêmeras esgotadas, too many open files, timeout com CPU baixa (threads ou pool esgotados), certificado mTLS expirado. Depois, a história da discordância técnica (versão única, 3 min).
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): checkout de e-commerce (caso 00): caminho da requisição, pool de conexões, provedor externo lento e cobrança única. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *High Performance Browser Networking* (Ilya Grigorik, gratuito em hpbn.co): cap. 1 (latência), 2 (TCP), 4 (TLS), 9 a 12 (HTTP/1.1 e HTTP/2)
