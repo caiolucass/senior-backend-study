@@ -42,3 +42,8 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Caminho do servidor: LB/Ingress termina o TLS → Tomcat → filtros → DispatcherServlet (pulou de novo) | 001 · sessão 01 | 001 (sessão 04) |
 | Cache de DNS curto, não zero: latência, carga no resolver e dependência total do DNS | 001 · sessão 01 | 001 |
 | Responder só o cenário perguntado (colou TTL/cache/maxLifetime fora de contexto) | 001 · sessão 01 | 017, 020 |
+| Portas efêmeras esgotadas (cliente, `Cannot assign requested address`) vs. backlog cheio (servidor, `connect timeout`): misturou os dois | 001 · sessão 02 | 001 (sessões 04 e 05) |
+| Confirmar portas esgotadas com `ss -s` (milhares em TIME_WAIT), não pelo p99 | 001 · sessão 02 | 001, 012 |
+| Perda de pacote e p99: dizer o mecanismo (retransmissão do TCP); p99 é a cauda, não a média | 001 · sessão 02 | 001, 012 |
+| Slow start é o começo de toda conexão nova, não servidor lento | 001 · sessão 02 | 001 |
+| Primeira chamada lenta atribuída ao DNS (2ª vez); custo é TCP + TLS, seguintes reusam a conexão do pool | 001 · sessão 02 | 001 |

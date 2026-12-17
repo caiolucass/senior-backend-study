@@ -15,11 +15,12 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 
 ## Sessão 02 — TCP: handshake, RTT, congestionamento, TIME_WAIT e portas efêmeras
 
-- [ ] T006 Revisão ativa: estimativa (50 mi de eventos/dia → eventos/s) e revisão do mapa da requisição e do cache de DNS (10 min)
-- [ ] T007 Conteúdo: handshake de 3 vias e custo em RTT; retransmissão e perda como fonte de p99; slow start; TIME_WAIT; portas efêmeras e limite por destino; backlog (45 min)
-- [ ] T008 Explicação em voz alta: "por que abrir conexão nova a cada chamada é caro?" e "o serviço dá erro ao conectar num único destino sob carga, o que é?" (15 min)
-- [ ] T009 Quiz da sessão (10 min)
-- [ ] T010 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-17 T006 Revisão ativa: estimativa (50 mi de eventos/dia → eventos/s) e revisão do mapa da requisição e do cache de DNS (10 min)
+- [x] 2026-12-17 T007 Conteúdo: handshake de 3 vias e custo em RTT; retransmissão e perda como fonte de p99; slow start; TIME_WAIT; portas efêmeras e limite por destino; backlog (45 min)
+  - Ajuste (2026-12-17): animação `tcp` (handshake e RTT, conexão nova vs. pool, TIME_WAIT, portas efêmeras por destino) criada na sessão. Sessão feita na quinta (atrasada 2 dias em relação ao plan).
+- [x] 2026-12-17 T008 Explicação em voz alta: "por que abrir conexão nova a cada chamada é caro?" e "o serviço dá erro ao conectar num único destino sob carga, o que é?" (15 min)
+- [x] 2026-12-17 T009 Quiz da sessão (10 min)
+- [x] 2026-12-17 T010 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Sessão 03 — TLS, mTLS e HTTP/1.1, HTTP/2, HTTP/3, connection pooling
 

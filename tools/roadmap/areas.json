@@ -42,7 +42,7 @@
    [
     "DNS, TCP/UDP, HTTP/TLS",
     "001",
-    "navegador,dns-failover",
+    "navegador,dns-failover,tcp",
     ""
    ],
    [

@@ -681,7 +681,56 @@ steps:[
 ['Pool preso no IP antigo','Mesmo com o cache certo, as conexões já abertas seguem em 10.0.1.5 até cair ou vencer o <code>maxLifetime</code>. Se o antigo virou réplica, as escritas falham.','E as conexões abertas continuam no banco antigo.'],
 ['Correção','TTL baixo no registro, cache da JVM curto (30 s) e <code>maxLifetime</code> curto no Hikari: conexões novas resolvem de novo e vão para 10.0.2.9.','Correção: TTL baixo, cache da JVM curto e pool com vida curta.']],
 take:['Failover por DNS só pega quando o cache vence: TTL do registro, cache do SO e da JVM (<code>networkaddress.cache.ttl</code>).','Conexão já aberta não consulta o DNS: o pool fica no IP antigo até cair ou vencer o <code>maxLifetime</code>.','Correção: TTL baixo, cache da JVM curto, <code>maxLifetime</code> curto e validação de conexão.'],
-slip:['Atribuir a lentidão da primeira chamada ao DNS: ele vem do cache; o custo é o handshake TCP + TLS.','Chamar o cache de DNS de “cache compartilhado”, que soa como Redis.','Dizer que o TTL “não foi atualizado”: o TTL é o prazo; os caches guardam o IP até ele vencer.','Pular o sintoma: com o antigo virando réplica, a escrita falha com read-only e o health check passa.','Achar que cache zero é a solução: custa latência e deixa tudo dependente do DNS.']}
+slip:['Atribuir a lentidão da primeira chamada ao DNS: ele vem do cache; o custo é o handshake TCP + TLS.','Chamar o cache de DNS de “cache compartilhado”, que soa como Redis.','Dizer que o TTL “não foi atualizado”: o TTL é o prazo; os caches guardam o IP até ele vencer.','Pular o sintoma: com o antigo virando réplica, a escrita falha com read-only e o health check passa.','Achar que cache zero é a solução: custa latência e deixa tudo dependente do DNS.']},
+{id:'tcp',name:'TCP: conexão nova, TIME_WAIT e portas',ses:'S02',spec:'001',code:{a:`// ruim: cliente novo a cada chamada
+// = conexão nova (TCP + TLS) toda vez
+var http = HttpClient.newHttpClient();
+var resp = http.send(req, ofString());`,b:`// bom: um cliente só (bean), com pool
+// e keep-alive: handshake pago uma vez
+@Bean HttpClient http() {
+  return HttpClient.newBuilder()
+    .connectTimeout(Duration.ofSeconds(2))
+    .build();
+}`},cm:['a:3-4','a:3-4','b:1-6','a:1-4','a:1-4','a:1-4','a:1-4','b:1-6','b:1-6'],
+scene:()=>
+box(20,20,200,160,'App (cliente)')+
+txt(32,88,'porta local 51234',{v:'0-4'})+
+txt(32,88,'TIME_WAIT · 60 s',{v:'5-6',bad:'5-6'})+
+txt(32,118,'janela: 10 → 20 → 40',{v:'4'})+
+txt(32,118,'conexão por chamada',{v:'6',bad:'6'})+
+txt(32,118,'pool: reusa conexões',{v:'2,8',cls:'ok'})+
+box(380,20,200,160,'API (servidor)',{hi:'7'})+
+txt(392,88,'escuta na 443',{v:'0-6'})+
+txt(392,88,'backlog cheio',{v:'7',bad:'7'})+
+txt(392,118,'SYN descartado',{v:'7',bad:'7'})+
+txt(392,88,'conexões reusadas',{v:'8',cls:'ok'})+
+arr(220,62,380,78,'SYN',{v:'0-1'})+
+arr(380,100,220,116,'SYN-ACK',{v:'0-1'})+
+arr(220,138,380,154,'ACK',{v:'0-1'})+
+arr(220,100,380,100,'GET (reusa)',{v:'2,8'})+
+arr(220,100,300,100,'',{v:'3',bad:'3'})+xm(310,100,{v:'3'})+
+arr(220,100,380,100,'FIN',{v:'5'})+
+arr(220,100,380,100,'SYN',{v:'7',bad:'7'})+
+tbl(20,205,560,'Custo antes do 1º byte (RTT 50 ms)',[{t:'TCP: 1 RTT = 50 ms',i:0},{t:'TLS 1.3: +1 RTT · TLS 1.2: +2 RTT',i:1},{t:'total: 100 a 150 ms em toda conexão nova',i:2,bad:'1'}],{v:'1'})+
+tbl(20,205,560,'Com pool (keep-alive)',[{t:'handshake pago uma vez',i:0},{t:'chamadas seguintes: 0 RTT de setup',i:1},{t:'direto ao HTTP',i:2}],{v:'2'})+
+tbl(20,205,560,'Pacote perdido',[{t:'o remetente espera o RTO (≥ 200 ms)',i:0},{t:'e retransmite: a média nem mexe',i:1},{t:'mas o p99 sobe',i:2,bad:'3'}],{v:'3'})+
+tbl(20,205,560,'Slow start',[{t:'conexão nova começa com ~14 KB por RTT',i:0},{t:'a janela dobra a cada RTT sem perda',i:1},{t:'resposta grande em conexão nova = vários RTTs',i:2}],{v:'4'})+
+tbl(20,205,560,'TIME_WAIT',[{t:'quem fecha primeiro fica com ele',i:0},{t:'segura a porta local por 60 s',i:1},{t:'evita pacote velho cair numa conexão nova',i:2}],{v:'5'})+
+tbl(20,205,560,'Portas efêmeras → api:443',[{t:'faixa 32768 a 60999 ≈ 28 mil portas',i:0},{t:'28 mil ÷ 60 s ≈ 470 conexões novas/s',i:1},{t:'acabou: Cannot assign requested address',i:2,bad:'6'}],{v:'6'})+
+tbl(20,205,560,'Backlog',[{t:'fila de conexões prontas para o accept()',i:0},{t:'cheia: o kernel descarta o SYN',i:1},{t:'o cliente vê connect timeout',i:2,bad:'7'}],{v:'7'})+
+tbl(20,205,560,'Correção',[{t:'reusar conexão: pool e keep-alive',i:0},{t:'um cliente HTTP compartilhado (bean)',i:1},{t:'tuning de kernel só depois',i:2}],{v:'8'}),
+steps:[
+['Handshake de 3 vias','Antes de enviar dados, o cliente manda SYN, o servidor responde SYN-ACK e o cliente confirma com ACK. Isso custa 1 RTT.','Toda conexão TCP começa com três mensagens. Isso custa uma ida e volta antes do primeiro dado.'],
+['Custo de uma conexão nova','Com RTT de 50 ms: TCP 1 RTT, TLS 1.3 mais 1 (TLS 1.2 mais 2). São 100 a 150 ms antes do primeiro byte, em toda conexão nova.','Somando TCP e TLS, uma conexão nova gasta de cem a cento e cinquenta milissegundos antes de qualquer dado.'],
+['Pool e keep-alive','Conexão reaproveitada já passou pelo handshake: a chamada vai direto ao HTTP. Por isso a primeira chamada é lenta e as seguintes não.','Com pool, o handshake é pago uma vez, e as chamadas seguintes vão direto ao HTTP.'],
+['Perda e retransmissão','Pacote perdido só é reenviado depois do RTO (no mínimo 200 ms no Linux). Poucas perdas não mexem na média, mas sobem o p99.','Um pacote perdido espera pelo menos duzentos milissegundos para ser reenviado. A média nem nota, o p99 sobe.'],
+['Slow start','Conexão nova começa enviando pouco (cerca de 14 KB por RTT) e dobra a janela a cada RTT sem perda. Resposta grande em conexão nova leva vários RTTs.','Conexão nova começa devagar e acelera a cada ida e volta. Mais um motivo para reaproveitar conexões.'],
+['TIME_WAIT','Quem fecha a conexão primeiro fica em TIME_WAIT por 60 s, segurando a porta local. Serve para pacotes atrasados não caírem numa conexão nova.','Quem fecha primeiro fica em TIME_WAIT por sessenta segundos, segurando a porta.'],
+['Portas efêmeras esgotadas','Para o mesmo destino, cada conexão usa uma porta local: cerca de 28 mil. Abrindo conexão nova por chamada, acima de ~470 por segundo elas acabam: Cannot assign requested address.','Para o mesmo destino há umas vinte e oito mil portas. Conexão nova a cada chamada esgota essas portas.'],
+['Backlog cheio','O kernel guarda as conexões prontas numa fila até a aplicação chamar accept(). Fila cheia: o SYN é descartado e o cliente vê connect timeout.','Se a fila de conexões do servidor enche, o SYN é descartado e o cliente vê timeout ao conectar.'],
+['Correção','Reusar conexão: um cliente HTTP compartilhado com pool e keep-alive. Mexer no kernel (faixa de portas, tcp_tw_reuse) vem depois.','A correção é reusar conexões com pool e keep-alive. Mexer no kernel vem depois.']],
+take:['Conexão nova custa 1 RTT de TCP mais 1 (TLS 1.3) ou 2 (TLS 1.2) antes do primeiro byte; o pool paga isso uma vez.','Quem fecha primeiro fica em TIME_WAIT por 60 s; conexão nova por chamada para o mesmo destino esgota as ~28 mil portas efêmeras.','Correção: reusar conexões (cliente compartilhado, pool, keep-alive) antes de qualquer tuning de kernel.'],
+slip:['Atribuir a lentidão da primeira chamada ao DNS: o custo é o handshake TCP + TLS.','Inverter causa e correção: pool com keep-alive corrige as portas esgotadas, não causa.','Juntar backlog (servidor, connect timeout) com portas efêmeras (cliente, Cannot assign requested address).','Confirmar portas esgotadas pelo p99: quem confirma é o <code>ss -s</code> com milhares em TIME_WAIT.','Chamar slow start de servidor lento: é o começo de toda conexão nova.']}
 ];
 
 const $=id=>document.getElementById(id);
