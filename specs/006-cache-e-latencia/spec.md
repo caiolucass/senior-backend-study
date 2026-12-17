@@ -32,6 +32,7 @@ Cache é a otimização mais usada e a que mais causa incidentes: dado velho, st
 - [ ] Consigo prevenir cache stampede (lock, request coalescing, TTL com jitter)
 - [ ] Consigo tratar uma hot key
 - [ ] Consigo explicar o que acontece com o sistema quando o Redis cai e como proteger o banco
+- [ ] Consigo conduzir o system design da semana (catálogo de produtos com cache) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

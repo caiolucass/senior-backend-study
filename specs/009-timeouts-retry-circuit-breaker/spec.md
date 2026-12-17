@@ -31,6 +31,7 @@ A maioria das grandes quedas começa com uma dependência lenta e termina com re
 - [ ] Consigo configurar um circuit breaker e explicar o estado meio-aberto
 - [ ] Consigo usar bulkhead para isolar uma dependência lenta
 - [ ] Consigo desenhar degradação graciosa para uma funcionalidade
+- [ ] Consigo conduzir o system design da semana (integração com provedor de pagamento lento) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

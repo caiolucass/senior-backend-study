@@ -31,6 +31,7 @@ O banco é o gargalo mais comum de um backend. Um sênior mede antes de otimizar
 - [ ] Consigo explicar por que o planner ignora um índice
 - [ ] Consigo identificar e corrigir N+1 no Hibernate
 - [ ] Consigo trocar paginação por offset por keyset e explicar o ganho
+- [ ] Consigo conduzir o system design da semana (encurtador de URL (versão curta do caso 01)) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

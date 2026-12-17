@@ -16,6 +16,10 @@ Montar o inventário de histórias no primeiro dia, lapidar duas por dia com per
 | Qui | 04 | Liderança sem autoridade, mentoria e influência |
 | Sex | 05 | Simulação comportamental completa e ajustes nas histórias |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): um sistema real que você desenhou ou operou, contado como system design e como história de 3 min. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *The Staff Engineer's Path* (Tanya Reilly)

@@ -31,10 +31,11 @@ Semana de 4 sessões (25/12 é feriado). O drill diário de estimativa segue pau
 ## Sessão 04 — Casos de falha, perguntas de entrevista e história comportamental 2
 
 - [ ] T016 Revisão ativa: revisão rápida das sessões 01 a 03 (10 min)
-- [ ] T017 Casos de falha: contador perdendo incrementos, cadastro duplicado por check-then-act, deadlock com thread dump, pool com fila ilimitada e OOM, `CompletableFuture` no `commonPool`. Para cada um: hipótese, evidência, correção (30 min)
+- [ ] T017 Casos de falha: contador perdendo incrementos, cadastro duplicado por check-then-act, deadlock com thread dump, pool com fila ilimitada e OOM, `CompletableFuture` no `commonPool`. Para cada um: hipótese, evidência, correção (20 min)
 - [ ] T018 História comportamental 2: incidente de sessões (TTL de 24h, cache auxiliar), versão única com números consistentes, situação → dados → decisão → resultado, em 3 min. Salvar em `specs/017-comportamental-e-lideranca/historias/02-incidente-sessoes.md` (15 min)
-- [ ] T019 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (15 min)
+- [ ] T019 Explicação em voz alta: simulação curta com as perguntas de entrevista-alvo da spec (10 min)
 - [ ] T020 Quiz da semana: até 10 perguntas misturando as quatro sessões (10 min)
+- [ ] T020a System design da semana (15 min): reserva de estoque sem vender o mesmo item duas vezes: check-then-act, lock otimista e SET NX EX. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T021 Registro: notas, quiz, lacunas, critérios de domínio da spec, status "concluída" e commit (10 min)
 
 ## Saídas

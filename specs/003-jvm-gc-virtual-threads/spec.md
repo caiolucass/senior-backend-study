@@ -31,6 +31,7 @@ Picos de p99, consumo de memória e pods mortos por OOMKilled muitas vezes vêm 
 - [ ] Consigo explicar pinning em virtual threads e como evitar
 - [ ] Consigo explicar por que um pod é morto com OOMKilled sem lançar `OutOfMemoryError`
 - [ ] Consigo investigar um memory leak a partir de um heap dump
+- [ ] Consigo conduzir o system design da semana (API de cotação com p99 baixo) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

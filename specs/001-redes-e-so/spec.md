@@ -39,6 +39,7 @@ No diagnóstico (spec 000, sessão 02), a resposta "do navegador até o controll
 - [ ] Consigo explicar onde o TLS termina (LB, Ingress ou pod) e a diferença entre TLS e autenticação
 - [ ] Consigo explicar o que acontece no Tomcat quando as 200 threads estão ocupadas (fila de `acceptCount`, recusa de conexão, timeout)
 - [ ] Consigo explicar "too many open files" e como corrigir
+- [ ] Consigo conduzir o system design da semana (checkout de e-commerce (caso 00)) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

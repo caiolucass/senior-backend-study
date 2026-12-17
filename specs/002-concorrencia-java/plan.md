@@ -31,6 +31,10 @@ Semana de 21 a 24/12/2026 (25/12 feriado).
 - **03:** `ThreadPoolExecutor` por dentro (core, max, fila, quando cria thread nova, política de rejeição); por que `newFixedThreadPool` com fila ilimitada vira memória cheia e latência alta num pico; `CallerRunsPolicy` como backpressure; dimensionamento CPU-bound (≈ núcleos) e I/O-bound (Little's Law: vazão × tempo de espera); bulkhead por dependência; `CompletableFuture` (`thenCompose`, `thenCombine`, `allOf`, `exceptionally`, `orTimeout`) e o risco do `commonPool`. Ponte: pool do Tomcat (semana 1) e pool de conexões do banco (HikariCP) como o mesmo problema.
 - **04:** cinco casos para diagnosticar: contador de métrica perdendo incrementos, cadastro duplicado por check-then-act, deadlock entre dois serviços internos (thread dump dado), pool com fila ilimitada e OOM num pico, `CompletableFuture` no `commonPool` travando chamadas não relacionadas. Para cada um: hipótese, evidência (métrica ou thread dump), correção. Depois, história 2: incidente de sessões (TTL de 24h, cache auxiliar), versão única com números consistentes, 3 min.
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): reserva de estoque sem vender o mesmo item duas vezes: check-then-act, lock otimista e SET NX EX. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Java Concurrency in Practice* (Brian Goetz): cap. 2 (thread safety), 3 (compartilhamento de objetos), 5 (blocos de construção), 8 (thread pools), 10 (deadlock) e 16 (Java Memory Model)

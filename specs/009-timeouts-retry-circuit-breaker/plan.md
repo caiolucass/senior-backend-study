@@ -16,6 +16,10 @@ Construir as defesas em camadas: timeout limita a espera, retry recupera falhas 
 | Qui | 04 | Rate limiting, load shedding, fallback e Resilience4j |
 | Sex | 05 | Casos de falha e perguntas de entrevista: retry storm, pool esgotado por dependência lenta, falha em cascata |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): integração com provedor de pagamento lento: timeouts, retry com backoff e jitter, circuit breaker. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Release It!* (Michael Nygard): padrões de estabilidade

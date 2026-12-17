@@ -16,6 +16,10 @@ Dois blocos: segurança (riscos, identidade, segredos) nas primeiras sessões e 
 | Qui | 04 | Testes de carga e leitura de resultados |
 | Sex | 05 | Casos de falha e perguntas de entrevista: IDOR, JWT sem validação de assinatura, gargalo em serialização |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): API pública: autenticação, autorização, rate limit, mTLS entre serviços e gargalo de performance. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - OWASP Top 10 e OWASP API Security Top 10

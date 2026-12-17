@@ -16,6 +16,10 @@ Do código para a organização: estrutura interna de um serviço, fronteiras en
 | Qui | 04 | ADRs, RFCs e dívida técnica |
 | Sex | 05 | Casos de falha e perguntas de entrevista: monólito distribuído, decisão sem registro revertida, agregado grande demais |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): monólito ou serviços para o checkout: decisão registrada em ADR, com alternativas e consequências. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Fundamentals of Software Architecture* (Mark Richards e Neal Ford)

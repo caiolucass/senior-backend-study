@@ -30,6 +30,7 @@ Vulnerabilidades e regressões de performance passam em code review quando ningu
 - [ ] Consigo explicar como gerenciar segredos sem expô-los
 - [ ] Consigo ler um flame graph e apontar o gargalo
 - [ ] Consigo planejar um teste de carga e interpretar o resultado
+- [ ] Consigo conduzir o system design da semana (API pública) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

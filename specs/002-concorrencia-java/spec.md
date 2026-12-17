@@ -42,6 +42,7 @@ No diagnóstico (spec 000), o erro recorrente foi o mesmo padrão em outra escal
 - [ ] Consigo dimensionar um pool para trabalho CPU-bound e para I/O-bound, com números
 - [ ] Consigo explicar o que acontece com um pool de fila ilimitada num pico de tráfego, e qual configuração eu usaria
 - [ ] Consigo explicar por que `CompletableFuture` sem executor próprio pode travar a aplicação
+- [ ] Consigo conduzir o system design da semana (reserva de estoque sem vender o mesmo item duas vezes) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

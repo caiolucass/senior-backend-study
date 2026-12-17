@@ -8,8 +8,12 @@ O Caio conduz e a IA faz o papel de entrevistador. Cada caso reaproveita o conte
 
 ## Distribuição
 
+Mini-casos semanais (15 min, última sessão de cada semana): definidos no `plan.md` de cada spec, seção "System design da semana". O caso 00 (checkout) é o da semana 1.
+
+
 | Sábado | Caso | Temas das specs que ele exercita |
 |---|---|---|
+| Extra (2026-12-17) | 00 — Revisão integradora: checkout de e-commerce (estimativas só em ordem de grandeza) | 000 (entrega, outbox, SET NX, hot key, réplica lenta, retry, índice, cache), 001 (DNS, failover, TCP, TIME_WAIT, backlog) |
 | Semana 4 | 01 — Encurtador de URL | 004 (índices), 006 (cache) |
 | Semana 5 | 02 — Rate limiter distribuído | 006 (Redis), 007 (balanceamento) |
 | Semana 6 | 03 — Sistema de notificações | 008 (filas), 009 (retry) |

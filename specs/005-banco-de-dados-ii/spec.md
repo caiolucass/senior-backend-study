@@ -32,6 +32,7 @@ Dinheiro cobrado duas vezes, estoque negativo e leituras desatualizadas vêm de 
 - [ ] Consigo explicar os efeitos do lag de réplica e como garantir read-your-writes
 - [ ] Consigo escolher uma chave de partição e apontar risco de hot partition
 - [ ] Consigo justificar PostgreSQL vs DynamoDB num caso concreto
+- [ ] Consigo conduzir o system design da semana (carteira com saldo) dizendo requisitos, arquitetura e onde falha
 
 ## Perguntas de entrevista-alvo
 

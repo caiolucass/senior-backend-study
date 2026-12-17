@@ -22,6 +22,10 @@ Método fixo, treinado até virar automático:
 6. Falhas, gargalos e trade-offs
 7. Observabilidade e evolução
 
+Caso 00 (revisão integradora, pedido do Caio em 2026-12-17): checkout de e-commerce (pagamento externo, Kafka para estoque, SQS para e-mail, 10x na Black Friday, nunca cobrar duas vezes) que junta tudo o que já foi estudado nas semanas 0 e 1. Conduzido pelo Caio no método fixo, com estimativas só em ordem de grandeza (sem conta); não substitui os casos 01 a 12.
+
+Além dos sábados, toda semana termina com um mini-caso de 15 min na última sessão (ver a seção "System design da semana" no `plan.md` de cada spec 001 a 018). Ele treina o método com os temas da semana; os casos abaixo continuam completos aos sábados.
+
 Casos, em ordem de dificuldade:
 
 1. Encurtador de URL

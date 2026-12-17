@@ -37,9 +37,10 @@ Deriva do [plan.md](plan.md). Marcadores: `[ ]` a fazer · `[~]` em andamento ·
 ## Sessão 05 — Casos de falha e perguntas de entrevista: evento publicado sem commit, saga sem compensação, split brain
 
 - [ ] T021 Revisão ativa da sessão anterior (10 min)
-- [ ] T022 Conteúdo: Casos de falha e perguntas de entrevista: evento publicado sem commit, saga sem compensação, split brain (45 min)
-- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (15 min)
+- [ ] T022 Conteúdo: Casos de falha e perguntas de entrevista: evento publicado sem commit, saga sem compensação, split brain (35 min)
+- [ ] T023 Explicação em voz alta, com perguntas de entrevistador (10 min)
 - [ ] T024 Quiz da sessão (10 min)
+- [ ] T024a System design da semana (15 min): pedido, pagamento e estoque em serviços separados: saga, transactional outbox e CDC. O Caio conduz no método da spec 019, focando em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
 - [ ] T025 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Saídas

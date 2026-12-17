@@ -16,6 +16,10 @@ Partir das garantias reais de entrega, mostrar que a duplicidade é inevitável 
 | Qui | 04 | DLQ, poison messages, ordem e exactly-once no Kafka; backpressure e consumer lag |
 | Sex | 05 | Casos de falha e perguntas de entrevista: cobrança dupla, poison message travando a partição, reprocessamento duplicado |
 
+## System design da semana
+
+Na última sessão, 15 minutos antes do registro (casos de falha ou conteúdo e explicação em voz alta encurtam para caber): processamento de webhooks de pagamento sem duplicar: chave de idempotência e consumidor idempotente. O Caio conduz e a IA entrevista, no método da [spec 019](../019-system-design/spec.md), com foco em requisitos, arquitetura e falhas; estimativa só em ordem de grandeza, sem conta.
+
 ## Materiais
 
 - *Designing Data-Intensive Applications*: cap. 11
