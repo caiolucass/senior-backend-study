@@ -18,6 +18,7 @@ main>.wrap{grid-template-columns:minmax(0,1fr) 440px!important}
 #endc h2{font-size:40px!important;margin:0 0 24px}#endc li{font-size:24px;line-height:1.45;margin:0 0 14px}`});
 await p.evaluate(()=>{for(const a of document.querySelectorAll('audio'))a.muted=true;const t=document.querySelector('nav a[aria-current=true]');document.querySelector('h1').textContent=t.firstChild.textContent});
 await p.evaluate(()=>{const o=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return Promise.resolve()}});
+await p.waitForTimeout(1200);
 const n=await p.evaluate(()=>document.querySelectorAll('#bar i').length);
 const steps=[];
 for(let k=0;k<n;k++){

@@ -47,3 +47,10 @@ Pontos fracos vindos de quizzes e simulações, para revisar.
 | Perda de pacote e p99: dizer o mecanismo (retransmissão do TCP); p99 é a cauda, não a média | 001 · sessão 02 | 001, 012 |
 | Slow start é o começo de toda conexão nova, não servidor lento | 001 · sessão 02 | 001 |
 | Primeira chamada lenta atribuída ao DNS (2ª vez); custo é TCP + TLS, seguintes reusam a conexão do pool | 001 · sessão 02 | 001 |
+| Portas efêmeras vs. backlog: trocou de novo na revisão (3ª vez); certo no refazimento e no quiz | 001 · sessão 03 | 001 (sessões 04 e 05) |
+| Nomear os dois handshakes antes do HTTP (TCP abre a conexão; TLS combina chaves e valida o certificado) | 001 · sessão 03 | 001 |
+| TIME_WAIT segura a porta depois do fechamento (não "por processamento") | 001 · sessão 03 | 001 |
+| TLS 1.2 = 2 RTT, 1.3 = 1 RTT (unidade é a ida e volta); LB termina o TLS para ler o HTTP (L7) | 001 · sessão 03 | 001, 007 |
+| mTLS: os dois lados mostram certificado; prova o serviço, não o usuário | 001 · sessão 03 | 001, 015 |
+| Pool esgotado: causa é o parceiro lento com o pool cheio; dizer a causa antes da correção | 001 · sessão 03 | 001, 009 |
+| Responder só o cenário perguntado: colou a resposta do pool na pergunta do certificado vencido | 001 · sessão 03 | 017, 020 |

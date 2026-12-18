@@ -730,7 +730,80 @@ steps:[
 ['Backlog cheio','O kernel guarda as conexões prontas numa fila até a aplicação chamar accept(). Fila cheia: o SYN é descartado e o cliente vê connect timeout.','Se a fila de conexões do servidor enche, o SYN é descartado e o cliente vê timeout ao conectar.'],
 ['Correção','Reusar conexão: um cliente HTTP compartilhado com pool e keep-alive. Mexer no kernel (faixa de portas, tcp_tw_reuse) vem depois.','A correção é reusar conexões com pool e keep-alive. Mexer no kernel vem depois.']],
 take:['Conexão nova custa 1 RTT de TCP mais 1 (TLS 1.3) ou 2 (TLS 1.2) antes do primeiro byte; o pool paga isso uma vez.','Quem fecha primeiro fica em TIME_WAIT por 60 s; conexão nova por chamada para o mesmo destino esgota as ~28 mil portas efêmeras.','Correção: reusar conexões (cliente compartilhado, pool, keep-alive) antes de qualquer tuning de kernel.'],
-slip:['Atribuir a lentidão da primeira chamada ao DNS: o custo é o handshake TCP + TLS.','Inverter causa e correção: pool com keep-alive corrige as portas esgotadas, não causa.','Juntar backlog (servidor, connect timeout) com portas efêmeras (cliente, Cannot assign requested address).','Confirmar portas esgotadas pelo p99: quem confirma é o <code>ss -s</code> com milhares em TIME_WAIT.','Chamar slow start de servidor lento: é o começo de toda conexão nova.']}
+slip:['Atribuir a lentidão da primeira chamada ao DNS: o custo é o handshake TCP + TLS.','Inverter causa e correção: pool com keep-alive corrige as portas esgotadas, não causa.','Juntar backlog (servidor, connect timeout) com portas efêmeras (cliente, Cannot assign requested address).','Confirmar portas esgotadas pelo p99: quem confirma é o <code>ss -s</code> com milhares em TIME_WAIT.','Chamar slow start de servidor lento: é o começo de toda conexão nova.']},
+{id:'tls-http',name:'TLS, mTLS e HTTP/1.1, 2 e 3',ses:'S03',spec:'001',code:{a:`# mTLS no cliente (Spring Boot SSL bundle)
+# keystore: o certificado DESTE serviço
+# truststore: as CAs em que ele confia
+spring.ssl.bundle.jks.api.keystore.location=classpath:cliente.p12
+spring.ssl.bundle.jks.api.truststore.location=classpath:ca.p12
+spring.ssl.bundle.jks.api.reload-on-update=true`,b:`// um cliente só (bean): HTTP/2, mTLS e pool
+@Bean RestClient api(RestClient.Builder b, SslBundles ssl) {
+  var http = HttpClient.newBuilder()
+    .version(HttpClient.Version.HTTP_2)
+    .sslContext(ssl.getBundle("api").createSslContext())
+    .connectTimeout(Duration.ofSeconds(2))
+    .build();
+  return b.requestFactory(new JdkClientHttpRequestFactory(http)).build();
+}`},cm:['b:3-7','a:1-5','b:1-9','a:1-5','a:6','b:1-9','b:4','b:4','b:1-9'],
+scene:()=>
+box(20,20,200,160,'Cliente (app)')+
+txt(32,88,'confere nome e validade',{v:'1'})+
+txt(32,118,'sobe a cadeia até a CA',{v:'1'})+
+txt(32,88,'manda o próprio certificado',{v:'3',cls:'ok'})+
+txt(32,88,'certificado vencido',{v:'4',bad:'4'})+
+txt(32,118,'todo mundo cai junto',{v:'4',bad:'4'})+
+txt(32,88,'1 requisição por vez',{v:'5'})+
+txt(32,118,'GET /b espera o /a',{v:'5',bad:'5'})+
+txt(32,88,'várias streams juntas',{v:'6-7'})+
+txt(32,118,'perda trava todas',{v:'6',bad:'6'})+
+txt(32,118,'perda trava só uma',{v:'7',cls:'ok'})+
+txt(32,88,'pool: reusa conexões',{v:'8',cls:'ok'})+
+txt(32,118,'cliente compartilhado',{v:'8',cls:'ok'})+
+box(380,20,200,160,'LB / Ingress (TLS)',{hi:'2'})+
+txt(392,88,'escolhe as chaves',{v:'0'})+
+txt(392,88,'folha + intermediário',{v:'1'})+
+txt(392,88,'decifra e lê o HTTP',{v:'2',cls:'ok'})+
+txt(392,118,'roteia para o pod',{v:'2',cls:'ok'})+
+txt(392,88,'valida o cliente',{v:'3',cls:'ok'})+
+txt(392,88,'handshake recusado',{v:'4',bad:'4'})+
+txt(392,118,'a app nem vê a chamada',{v:'4',bad:'4'})+
+txt(392,88,'responde em ordem',{v:'5'})+
+txt(392,88,'1 conexão TCP',{v:'6'})+
+txt(392,88,'QUIC sobre UDP',{v:'7'})+
+txt(392,88,'conexão já aberta',{v:'8',cls:'ok'})+
+arr(220,62,380,78,'ClientHello',{v:'0'})+
+arr(380,100,220,116,'ServerHello + cert',{v:'0'})+
+arr(220,138,380,154,'Finished',{v:'0'})+
+arr(380,100,220,100,'cadeia de certificados',{v:'1'})+
+arr(220,100,380,100,'HTTPS',{v:'2'})+
+arr(220,100,380,100,'cert do cliente',{v:'3'})+
+arr(220,100,330,100,'cert do cliente',{v:'4',bad:'4'})+xm(345,100,{v:'4'})+
+arr(220,100,380,100,'GET /a, depois /b',{v:'5'})+
+arr(220,100,380,100,'streams 1, 3, 5',{v:'6'})+
+arr(220,100,380,100,'streams independentes',{v:'7'})+
+arr(220,100,380,100,'GET (reusa)',{v:'8'})+
+tbl(20,205,560,'Handshake TLS (depois do TCP)',[{t:'TLS 1.2: 2 idas e voltas',i:0},{t:'TLS 1.3: 1 ida e volta',i:1},{t:'combina as chaves e prova a identidade',i:2}],{v:'0'})+
+tbl(20,205,560,'Certificado e cadeia',[{t:'folha → intermediário → CA raiz (truststore)',i:0},{t:'nome (SAN) e validade conferidos',i:1},{t:'intermediário faltando: PKIX path building failed',i:2,bad:'1'}],{v:'1'})+
+tbl(20,205,560,'Terminação de TLS',[{t:'o LB/Ingress decifra a conexão',i:0},{t:'lê o HTTP e roteia (L7)',i:1},{t:'atrás: HTTP puro ou re-cifrado',i:2}],{v:'2'})+
+tbl(20,205,560,'mTLS',[{t:'os dois lados mostram certificado',i:0},{t:'prova a identidade do serviço cliente',i:1},{t:'TLS comum: só o servidor prova',i:2}],{v:'3'})+
+tbl(20,205,560,'Certificado expirou',[{t:'falha no handshake, sem log na app',i:0},{t:'todos os clientes ao mesmo tempo',i:1,bad:'4'},{t:'rotação automática + alerta antes de vencer',i:2}],{v:'4'})+
+tbl(20,205,560,'HTTP/1.1 keep-alive',[{t:'reusa a conexão, mas uma requisição por vez',i:0},{t:'resposta lenta bloqueia as de trás',i:1,bad:'5'},{t:'o cliente abre várias conexões',i:2}],{v:'5'})+
+tbl(20,205,560,'HTTP/2',[{t:'multiplexa streams numa conexão',i:0},{t:'resolve o bloqueio do HTTP',i:1},{t:'mas a perda no TCP trava todas as streams',i:2,bad:'6'}],{v:'6'})+
+tbl(20,205,560,'HTTP/3 (QUIC)',[{t:'sobre UDP, streams independentes',i:0},{t:'perda trava só a stream afetada',i:1},{t:'transporte e TLS 1.3 no mesmo handshake',i:2}],{v:'7'})+
+tbl(20,205,560,'Pool no cliente',[{t:'um cliente HTTP compartilhado (bean)',i:0},{t:'limite de conexões por destino',i:1},{t:'pool esgotado: a chamada espera e dá timeout',i:2,bad:'8'}],{v:'8'}),
+steps:[
+['Handshake TLS','Depois do handshake TCP vem o TLS: cliente e servidor combinam as chaves e o servidor prova quem é com o certificado. TLS 1.2 gasta 2 idas e voltas; TLS 1.3, uma.','Depois do TCP vem o TLS. Ele combina as chaves e prova a identidade do servidor. No TLS um ponto três, isso custa uma ida e volta.'],
+['Certificado e cadeia','O servidor manda o certificado folha e os intermediários. O cliente sobe a cadeia até uma CA raiz do truststore e confere nome e validade. Intermediário faltando quebra o handshake.','O cliente confere o nome, a validade e a cadeia até uma autoridade em que confia. Se falta um intermediário, o handshake quebra.'],
+['Terminação de TLS','O LB ou o Ingress decifra a conexão, lê o HTTP e roteia para o pod. Atrás dele vai HTTP puro ou uma nova conexão cifrada.','Normalmente o load balancer decifra a conexão. Só assim ele consegue ler o HTTP e escolher o pod.'],
+['mTLS','No mTLS o cliente também apresenta certificado e o servidor valida. Prova a identidade do serviço que chama, não só a do servidor.','No TLS mútuo, os dois lados mostram certificado. O servidor sabe qual serviço está chamando.'],
+['Certificado expirou','Certificado vencido falha no handshake: todos os clientes caem ao mesmo tempo e a aplicação não vê a chamada. Correção: rotação automática, alerta de validade e recarga sem restart.','Certificado vencido derruba todos os clientes de uma vez, e a aplicação nem vê a chamada. Rotação automática e alerta antes de vencer.'],
+['HTTP/1.1 keep-alive','HTTP/1.1 reusa a conexão, mas cada conexão leva uma requisição por vez. Uma resposta lenta bloqueia as de trás (head-of-line blocking), e o cliente abre várias conexões.','No HTTP um ponto um, cada conexão leva uma requisição por vez. Uma resposta lenta segura as que vêm atrás.'],
+['HTTP/2','HTTP/2 multiplexa várias streams numa conexão só e resolve o bloqueio do HTTP. Mas tudo passa por um TCP: um pacote perdido trava todas as streams.','O HTTP dois manda várias requisições juntas na mesma conexão. Mas, se um pacote se perde no TCP, todas esperam.'],
+['HTTP/3 (QUIC)','HTTP/3 roda sobre QUIC, em UDP: cada stream é independente, então uma perda trava só a stream afetada. Transporte e TLS 1.3 fazem um handshake só.','O HTTP três roda sobre QUIC, em UDP. Uma perda trava só a requisição afetada.'],
+['Pool no cliente','Um cliente HTTP compartilhado mantém conexões abertas por destino. Pool pequeno demais: a chamada espera uma conexão livre e dá timeout, com o destino saudável.','Use um cliente compartilhado com pool. Se o pool esgota, a chamada espera uma conexão livre e dá timeout.']],
+take:['TLS vem depois do TCP: combina chaves e prova a identidade; o 1.3 gasta uma ida e volta, o 1.2 duas. No mTLS, o cliente também prova quem é.','Certificado vencido quebra o handshake para todos os clientes de uma vez, sem log na aplicação: rotação automática e alerta de validade.','HTTP/2 multiplexa numa conexão TCP (perda trava todas as streams); HTTP/3 usa QUIC sobre UDP e isola a perda por stream.'],
+slip:['Não nomear os dois handshakes: primeiro o TCP abre a conexão, depois o TLS combina as chaves e valida o certificado.','Dizer que no mTLS só o cliente mostra certificado: os dois mostram (autenticação mútua).','Dizer que o LB decifra para estabelecer a conexão HTTP: ele decifra para ler o HTTP e rotear (L7).','Achar que o HTTP/2 elimina todo bloqueio: a perda no TCP ainda trava todas as streams.','Responder o pool numa pergunta de certificado vencido: leia as pistas (mTLS, horário exato, sem log).','Dizer que o pool está lento: ele está cheio, e a causa é o parceiro lento.']}
+
 ];
 
 const $=id=>document.getElementById(id);
