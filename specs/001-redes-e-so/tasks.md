@@ -24,11 +24,12 @@ A revisão de toda sessão começa com 2 minutos de estimativa de carga (dividir
 
 ## Sessão 03 — TLS, mTLS e HTTP/1.1, HTTP/2, HTTP/3, connection pooling
 
-- [ ] T011 Revisão ativa: estimativa (200 req/s com payload de 20 KB → banda em MB/s) e revisão de TCP, TIME_WAIT e portas efêmeras (10 min)
-- [ ] T012 Conteúdo: handshake TLS 1.2 vs. 1.3; certificado e cadeia; terminação de TLS; mTLS e rotação; HTTP/1.1 keep-alive, HTTP/2 multiplexação, HTTP/3 sobre QUIC; head-of-line blocking; pool de conexões no cliente (45 min)
-- [ ] T013 Explicação em voz alta: "quantos RTTs custa a primeira chamada HTTPS?", "HTTP/2 vs. HTTP/3" e "o certificado do mTLS expirou, o que acontece?" (15 min)
-- [ ] T014 Quiz da sessão (10 min)
-- [ ] T015 Registro: notas, quiz, lacunas e commit (10 min)
+- [x] 2026-12-18 T011 Revisão ativa: estimativa (200 req/s com payload de 20 KB → banda em MB/s) e revisão de TCP, TIME_WAIT e portas efêmeras (10 min)
+- [x] 2026-12-18 T012 Conteúdo: handshake TLS 1.2 vs. 1.3; certificado e cadeia; terminação de TLS; mTLS e rotação; HTTP/1.1 keep-alive, HTTP/2 multiplexação, HTTP/3 sobre QUIC; head-of-line blocking; pool de conexões no cliente (45 min)
+  - Ajuste (2026-12-18): animação `tls-http` (handshake TLS, cadeia, terminação, mTLS, certificado vencido, HTTP/1.1, HTTP/2, HTTP/3, pool) criada antes da sessão; MP4 sem voz até o reset da ElevenLabs. Sessão feita na sexta (atrasada 2 dias em relação ao plan). Estimativa do aquecimento pulada (sem contas, pedido do Caio).
+- [x] 2026-12-18 T013 Explicação em voz alta: "quantos RTTs custa a primeira chamada HTTPS?", "HTTP/2 vs. HTTP/3" e "o certificado do mTLS expirou, o que acontece?" (15 min)
+- [x] 2026-12-18 T014 Quiz da sessão (10 min)
+- [x] 2026-12-18 T015 Registro: notas, quiz, lacunas e commit (10 min)
 
 ## Sessão 04 — Do load balancer ao controller: Tomcat, threads, file descriptors e epoll
 
